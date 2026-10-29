@@ -76,7 +76,7 @@ Each step is one file with one main function. The evals and the app call the sam
 2. **Retrieval scores** on the 182 questions only, against the qrels: Recall@5, MRR, nDCG@10.
 3. **Answer scores:** judge pass rate (verdict is `pass`, `fail` or `error`; errors are counted separately and stay out of the rate); citation match (a cited page is an evidence page; a cited page not in the hits counts as wrong); refusal rate on the unanswerable questions; cost and time per question. For the web-search row, a search that returns no results is an `error`, and any URL from a blocked domain is flagged.
 4. **The guard is scored on its own, not inside the rows,** so each row still changes one thing: its block rate on the injection questions, and its false-block rate on the 182 answerable questions.
-5. **Output:** `results/<row>.json` with every question's answer, verdict, pages and scores, plus a summary. MLflow (local) logs the row settings and the summary scores.
+5. **Output:** `results/<row>.json` with every question's answer, verdict, pages and scores, plus a summary.
 6. **Resume:** the results file stores a hash of the row settings, the prompt version, the judge model and the parser output. A re-run with the same hash skips finished pairs and always re-runs pairs marked `error`; a different hash refuses to resume.
 7. **Keys:** the evals use their own OpenRouter key, so the app's $2 daily cap cannot stop a row halfway.
 8. **Speed:** a thread pool of about 8 concurrent calls.
@@ -108,7 +108,7 @@ Streamlit; `app.py` lists four pages with `st.navigation`.
 
 ## Tracking
 
-- MLflow, local, for eval runs.
+- Eval runs: the `results/*.json` files only; no MLflow for now.
 - Langfuse, live traces through OpenRouter Broadcast, no code.
 
 ## Secrets and boundaries
@@ -141,4 +141,3 @@ If the work falls behind, the hybrid and re-ranker rows move to after 6 Nov. The
 - The parser for the full run, after the 20-page test.
 - The guard model, after research.
 - The layout inside each page.
-- From the spec review, for Bex to decide: cut the parser test from 5 parsers to 3 (text layer, Gemini 3 Flash, one local parser), since Sun and Tue are heavy at 2–3 hours a day; drop MLflow, since `results/*.json` already holds the settings and scores.

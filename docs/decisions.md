@@ -57,7 +57,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 
 ## Tracking
 
-1. **MLflow** (local, free) logs each eval run's settings and scores.
+1. **No MLflow for now.** Each eval run's `results/*.json` file holds its settings and scores, and the Evaluations page shows them publicly, so a local tracker adds a second record that nobody else can see.
 2. **Langfuse** receives live traces from OpenRouter's Broadcast feature, with no code.
 
 ## Not decided yet
