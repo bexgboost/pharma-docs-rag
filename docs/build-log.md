@@ -38,3 +38,8 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Checked public repos by Jason Liu (`systematically-improving-rag`, `n-levels-of-rag`), the AI Evals course (`recipe-chatbot`, Hamel Husain contributes), Alexey Grigorev (`fitness-assistant`, LLM Zoomcamp) and Paul Iusztin (`LLM-Engineers-Handbook`, `second-brain-ai-assistant-course`).
 - All but one use flat folders with no `src/`, mostly managed with uv. Pipeline code sits in one package; evals and the app import it. Liu, the Evals course and Grigorev commit eval data and results as plain files (JSON, JSONL, CSV) under `data/` or `results/`. Iusztin uses a layered `domain/application/infrastructure` structure with ZenML and sends results to an external dashboard; it is built for a course on production systems.
 - Most of these are course repos with notebooks. Only one uses Streamlit. Neither Liu nor Husain has written advice on repo structure that we found.
+
+## 2026-10-29: Spec review
+
+- Two review passes on the design spec. The biggest find: the qrels name pages by `corpus_id`, and the map to document and page lives only in the `corpus` config we skipped, so retrieval scores need a small `corpus_map.csv` first.
+- Other fixes: an `error` state for every failed step, kept out of the scores; a settings hash so a resumed run cannot reuse stale answers; the guard scored on its own so each row still changes one thing; the LanceDB index committed so the deploy needs no embedding key; a separate eval key; a hello-world deploy on day one.
