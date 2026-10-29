@@ -43,3 +43,9 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 
 - Two review passes on the design spec. The biggest find: the qrels name pages by `corpus_id`, and the map to document and page lives only in the `corpus` config we skipped, so retrieval scores need a small `corpus_map.csv` first.
 - Other fixes: an `error` state for every failed step, kept out of the scores; a settings hash so a resumed run cannot reuse stale answers; the guard scored on its own so each row still changes one thing; the LanceDB index committed so the deploy needs no embedding key; a separate eval key; a hello-world deploy on day one.
+
+## 2026-10-29: Dirty exploration
+
+- Ran hands-on probes of the dataset, the PDFs, three local parsers, OpenRouter, LanceDB, Streamlit, Docker and the deploy tools before the build. Report: `explorations/2026-10-29-dirty-exploration.md`. Live OpenRouter calls cost $0.03, all with made-up questions.
+- Biggest finds: the dataset's page numbers are 0-based and its page ids are sorted as text; the two books are CC BY 4.0, not public domain; pypdfium2 crashes when threads render at once; a spent OpenRouter key returns 403, not 402; a fully quoted question breaks LanceDB's full-text search.
+- Running two parser models on the Mac's GPU at once, under memory pressure, broke the Metal compiler service until a logout or restart.
