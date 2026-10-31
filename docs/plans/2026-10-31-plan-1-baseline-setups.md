@@ -30,7 +30,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 
 1. **Citations by source number (Task 8).** The 5 pages in the prompt can come from different documents, so a bare page number is ambiguous. Recommendation: label the pages "Source 1" to "Source 5"; the model cites those numbers; the code maps each number to its document and PDF page. The user still sees the document and PDF page. This changes the spec's `cited_pages` to `cited_sources` in the model's JSON.
 2. **Web-search setup in plain text (Task 8), decided:** the models ignore JSON output when the web tool is on (tested 31 Oct), so the answer is plain text and its citations are the returned URLs. Task 8 must also remove luna's hidden citation markers (`decisions.md`, Approach 3); the plan revision does it.
-3. **Blocked domains for the web setup (Task 8):** `huggingface.co`, `hf.co`, `arxiv.org`, `alphaxiv.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net`.
+3. **Blocked domains for the web setup (Task 8), decided:** `huggingface.co`, `hf.co`, `hf-mirror.com`, `modelscope.cn`, `arxiv.org`, `alphaxiv.org`, `aclanthology.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net` and `wizwand.com`. After the run, Task 18 flags any URL that contains "vidore" and gives Bex the list of returned sites.
 4. **Judge effort `medium` (Task 10).** It is the default, the $0.001 per call estimate was measured at it, and judge accuracy matters more than its cost.
 5. **Hand labels after the naive RAG setup, 15 passes and 15 fails (Task 17).** Closed-book answers are mostly fails, so a sample from that setup alone would test the judge on one kind of answer. Bex labels blind: the file shows no verdict.
 6. **Added questions in the setups (Task 15).** The ~20 unanswerable questions run in the RAG setups only (closed-book and web search have no "not in the documents"). The injection questions wait for the guard score in Plan 2.
@@ -935,8 +935,8 @@ from rag import llm
 PROMPT_VERSION = 1  # bump on any prompt change; it is part of the eval resume hash
 
 # Sites that hold the dataset or its gold answers; fda.gov and the source documents stay open
-BLOCKED = ["huggingface.co", "hf.co", "arxiv.org", "alphaxiv.org", "github.com", "paperswithcode.com",
-           "semanticscholar.org", "researchgate.net", "openreview.net"]
+BLOCKED = ["huggingface.co", "hf.co", "hf-mirror.com", "modelscope.cn", "arxiv.org", "alphaxiv.org", "aclanthology.org",
+           "github.com", "paperswithcode.com", "semanticscholar.org", "researchgate.net", "openreview.net", "wizwand.com"]
 WEB_TOOL = {"type": "openrouter:web_search", "parameters": {"engine": "exa", "max_results": 5, "excluded_domains": BLOCKED}}
 
 SCHEMA = {
@@ -1937,7 +1937,23 @@ Expected: verdict lines; in `results/web_search.json`, each item has `searches` 
 Run: `uv run python -m evals.run web_search`
 Expected: 546 items. Re-run while `errors` is above 0. List every item with a non-empty `blocked_urls` and show Bex.
 
-- [ ] **Step 4: Commit**
+- [ ] **Step 4: Check for leaks the block list missed**
+
+Run:
+
+```bash
+uv run python -c "
+import json, collections, urllib.parse
+items = json.load(open('results/web_search.json'))['items'].values()
+urls = [u for i in items for u in i.get('urls') or []]
+print('vidore URLs:', [u for u in urls if 'vidore' in u.lower()])
+for host, n in collections.Counter(urllib.parse.urlparse(u).hostname for u in urls).most_common(): print(n, host)
+"
+```
+
+Expected: `vidore URLs: []`. Show Bex the list of sites; he reads it once for any site that copies the dataset.
+
+- [ ] **Step 5: Commit**
 
 ```bash
 git add results/web_search.json
