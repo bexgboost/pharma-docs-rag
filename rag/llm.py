@@ -3,7 +3,6 @@ import json
 import os
 import time
 
-import httpx2
 import openai
 from dotenv import load_dotenv
 
@@ -33,6 +32,8 @@ def check(raw: dict, want_json: bool):
     message = choice.get("message") or {}
     if choice.get("finish_reason") == "length":
         raise CallError("finish_reason length: the token budget ran out")
+    if choice.get("finish_reason") in (None, "error"):
+        raise CallError(f"stream ended without a normal finish: {choice.get('finish_reason')}")
     if choice.get("finish_reason") == "content_filter" or message.get("refusal"):
         raise CallError(f"content filter: {message.get('refusal')}")
     text = message.get("content") or ""
@@ -99,8 +100,8 @@ def call(model, messages, *, schema=None, effort=None, max_tokens=4000, on_text=
                 time.sleep(float(e.response.headers.get("retry-after", 5)))
                 continue
             _status_error(e)
-        except (openai.APIError, httpx2.HTTPError) as e:  # httpx2: the connection broke during the stream
-            raise CallError(f"{type(e).__name__}: {e}") from e
+        except openai.APIError as e:  # also a broken connection or an `error` chunk mid-stream; the body names the provider
+            raise CallError(f"{type(e).__name__}: {e} {e.body or ''}".strip()) from e
         reply = check(raw, want_json=schema is not None)
         usage = raw.get("usage") or {}
         meta = {

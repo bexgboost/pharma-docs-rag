@@ -21,6 +21,8 @@ def test_good_text_reply():
         ({"error": {"message": "upstream failed"}}, "error in 200"),
         ({"choices": []}, "no choices"),
         (reply("", finish="length"), "length"),
+        (reply(finish=None), "without a normal finish"),
+        (reply(finish="error"), "without a normal finish"),
         (reply(None, finish="content_filter", refusal="no"), "content filter"),
         (reply("   "), "empty"),
         (reply('{"a": 1'), "not JSON"),

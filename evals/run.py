@@ -141,9 +141,9 @@ def run(name, limit=None):
                     with lock:
                         save()
         except llm.BudgetExhausted as e:
-            pool.shutdown(cancel_futures=True)
             print(f"stopped: key limit reached ({e}). Raise the limit and run again to resume.")
         finally:
+            pool.shutdown(cancel_futures=True)  # on any stop (Ctrl-C too): drop queued questions, wait for the ones in flight
             with lock:
                 save()
     print(json.dumps(res["summary"], indent=1))
