@@ -32,7 +32,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 2. **Web-search setup in plain text (Task 8), decided:** the models ignore JSON output when the web tool is on (tested 31 Oct), so the answer is plain text and its citations are the returned URLs. Task 8 must also remove luna's hidden citation markers (`decisions.md`, Approach 3); the plan revision does it.
 3. **Blocked domains for the web setup (Task 8), decided:** `huggingface.co`, `hf.co`, `hf-mirror.com`, `modelscope.cn`, `arxiv.org`, `alphaxiv.org`, `aclanthology.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net` and `wizwand.com`. After the run, Task 18 flags any URL that contains "vidore" and gives Bex the list of returned sites.
 4. **Judge effort `medium` (Task 10), decided:** the ViDoRe V3 paper's judge uses medium; the $0.001 per call estimate was measured at it. The faithfulness judge uses the same effort.
-5. **Hand labels after the naive RAG setup, 15 passes and 15 fails (Task 17).** Closed-book answers are mostly fails, so a sample from that setup alone would test the judge on one kind of answer. Bex labels blind: the file shows no verdict.
+5. **Hand labels after the naive RAG setup (Task 17), decided:** 30 random closed-book and naive RAG answers before 6 Nov, 70 more after it (about 100, as in Hamel Husain's evals guide). Bex labels blind: the file shows no verdict. The check reports two numbers with 95% ranges: when Bex says pass, how often the judge agrees, and the same for fail. Under 90% on either moves the judge to the stronger model.
 6. **Added questions in the setups (Task 15).** The ~20 unanswerable questions run in the RAG setups only (closed-book and web search have no "not in the documents"). The injection questions wait for the guard score in Plan 2.
 7. **Book page titles (Task 13).** Book pages have no slide title. Recommendation: the last outline entry at or before the page (the section title).
 8. **Cloud Run region (Task 5):** `europe-west1`, a low-price region.
@@ -58,7 +58,7 @@ Two users touch this plan's output.
 1. Bex runs `uv run python -m evals.run naive_rag --limit 5` (the smoke run). He sees one line per question with the verdicts, then a summary with cost per question. Built in Task 11.
 2. Bex checks the cost and runs `uv run python -m evals.run naive_rag`. A crash or a 403 stops the run; the same command resumes it and re-runs only unfinished and failed pairs. Built in Task 11.
 3. Bex opens `results/naive_rag.json` and reads `summary`: per model the pass rate, errors, citation match, refusal rate, cost and time, plus the retrieval scores. Built in Task 11.
-4. Bex fills the `label` column of `evals/hand_labels.csv` and runs `uv run python -m evals.judge agree`. He sees the agreement and each disagreement. Built in Tasks 10 and 17.
+4. Bex fills the `label` column of `evals/hand_labels.csv` and runs `uv run python -m evals.judge agree`. He sees the two agreement numbers and each disagreement. Built in Tasks 10 and 17.
 
 **A visitor opens the URL:**
 
@@ -1150,7 +1150,7 @@ git commit -m "Retrieval scores: recall, capped recall, hit, MRR, graded nDCG"
 """judge(question, gold, answer) → pass or fail against the gold answer.
 
 Hand-label check: `python -m evals.judge sample <setup> [<setup> ...]` writes evals/hand_labels.csv;
-Bex fills the `label` column with pass or fail; `python -m evals.judge agree` prints the agreement.
+Bex fills the `label` column with pass or fail; `python -m evals.judge agree` prints the two agreement numbers.
 """
 import csv
 import json
@@ -1195,14 +1195,9 @@ def _items(setup):
 
 
 def sample(setups, n=30):
-    """Half passes, half fails where possible, so the check sees both. The file shows no verdict."""
+    """A random sample of judged answers, so Bex's labels show the real mix. The file shows no verdict."""
     judged = [(r, k, i) for r in setups for k, i in _items(r).items() if i["verdict"] in ("pass", "fail")]
-    rng = random.Random(0)
-    passes = [x for x in judged if x[2]["verdict"] == "pass"]
-    fails = [x for x in judged if x[2]["verdict"] == "fail"]
-    pick = rng.sample(passes, min(n // 2, len(passes)))
-    pick += rng.sample(fails, min(n - len(pick), len(fails)))
-    rng.shuffle(pick)
+    pick = random.Random(0).sample(judged, min(n, len(judged)))
     with LABELS.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["setup", "key", "question", "gold", "answer", "label"])
@@ -1211,24 +1206,40 @@ def sample(setups, n=30):
     print(f"wrote {len(pick)} rows to {LABELS}")
 
 
+def _wilson(k, n, z=1.96):
+    """95% range for k agreements out of n (Wilson score interval)."""
+    if n == 0:
+        return 0.0, 1.0
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return c - h, c + h
+
+
 def agree():
+    """Two numbers: when Bex says pass, how often the judge says pass; the same for fail."""
     labels = list(csv.DictReader(LABELS.open()))
     items = {r: _items(r) for r in {x["setup"] for x in labels}}
-    same = 0
-    for x in labels:
-        verdict = items[x["setup"]][x["key"]]["verdict"]
-        if verdict == x["label"].strip().lower():
-            same += 1
-        else:
-            print(f"DISAGREE {x['setup']} {x['key']}: judge {verdict}, Bex {x['label']}\n  Q: {x['question']}\n")
-    print(f"agreement: {same}/{len(labels)}")
+    for side in ("pass", "fail"):
+        mine = [x for x in labels if x["label"].strip().lower() == side]
+        same = 0
+        for x in mine:
+            verdict = items[x["setup"]][x["key"]]["verdict"]
+            if verdict == side:
+                same += 1
+            else:
+                print(f"DISAGREE {x['setup']} {x['key']}: judge {verdict}, Bex {side}\n  Q: {x['question']}\n")
+        lo, hi = _wilson(same, len(mine))
+        print(f"Bex {side}: judge agrees {same}/{len(mine)} (95% range {lo:.0%} to {hi:.0%})")
 
 
 if __name__ == "__main__":
     {"sample": lambda: sample(sys.argv[2:]), "agree": agree}[sys.argv[1]]()
 ```
 
-- [ ] **Step 2: Two live checks with made-up answers (about $0.002)**
+- [ ] **Step 2: Check the agreement range, then two live checks with made-up answers (about $0.002)**
+
+Run: `uv run python -c "from evals.judge import _wilson; lo, hi = _wilson(14, 15); assert round(lo, 2) == 0.70 and round(hi, 2) == 0.99; print('ok')"`
+Expected: `ok`.
 
 Run: `uv run python -c "from evals.judge import judge; print(judge('When was the FDA founded?', '1906', 'It began in 1906 with the Pure Food and Drug Act.')); print(judge('When was the FDA founded?', '1906', 'In 1938.'))"`
 Expected: the first verdict is `pass`, the second `fail`; both have a numeric `judge_cost`.
@@ -1912,7 +1923,7 @@ Bex opens `evals/hand_labels.csv`, reads each question, gold answer and answer, 
 - [ ] **Step 3: Agreement**
 
 Run: `uv run python -m evals.judge agree`
-Expected: `agreement: N/30` and each disagreement. Show Bex. He decides whether the agreement is good enough or every setup moves to `gemini-4-argon` (then: set `JUDGE`, move the results files away, re-run the setups).
+Expected: `Bex pass: judge agrees N/M (95% range …)`, the same line for fail, and each disagreement. Show Bex. If either number is under 90%, every setup moves to `gemini-4-argon`, and Bex decides (then: set `JUDGE`, move the results files away, re-run the setups).
 
 - [ ] **Step 4: Commit**
 

@@ -59,7 +59,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] The visitor drills down from a setup to a question, then to each model's answer, the gold answer, the verdict, the judge's reason, the evidence pages and the pages found (Plan 3).
 - [ ] Each RAG setup shows citation faithfulness per answer model: the share of answered questions where every factual sentence is supported by the page it cites (Plans 1 and 3).
 - [ ] In the drill-down, each answer sentence is coloured by its label (supported, wrong citation, unsupported, no claim) and shows the quote from the page (Plan 3).
-- [ ] The page shows the judge's agreement with Bex's 30 hand labels, and the faithfulness judge's agreement with his ~50 sentence labels and its planted-error test (Plans 1 and 3).
+- [ ] The page shows the judge's agreement with Bex's hand labels as two numbers with 95% ranges (when Bex says pass, how often the judge agrees; the same for fail): 30 labels by 6 Nov, 100 after it, and the faithfulness judge's agreement with his ~50 sentence labels and its planted-error test (Plans 1 and 3).
 - [ ] The page shows the guard's score: its block rate on the injection questions and its false-block rate on the 182 real questions (Plans 2 and 3).
 - [ ] The page shows the 20-page parser test: checks passed, seconds per page and cost per parser (Plans 2 and 3; where it is shown is not decided yet).
 

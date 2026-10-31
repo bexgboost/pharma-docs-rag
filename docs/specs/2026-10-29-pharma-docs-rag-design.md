@@ -158,7 +158,7 @@ Streamlit; `app.py` lists four pages with `st.navigation`, each `st.Page` with a
 Drills come first each day; this work follows, in this order:
 
 1. Repo and uv setup; `corpus_map.csv`, `doc_titles.csv`; added questions; a hello-world app deployed through GitHub Actions.
-2. Judge and the closed-book setup; Bex's 30 hand labels.
+2. Judge and the closed-book setup; Bex's hand labels (30 by 6 Nov, 100 after it).
 3. Naive RAG, dataset OCR and web-search setups.
 4. 20-page parser test; pick the parser; full parse.
 5. Parser, hybrid and re-ranker setups; guard score.
