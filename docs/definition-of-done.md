@@ -41,6 +41,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
+- [ ] The cold start (how long the page takes to open after the app has been idle) is measured and recorded in the build log (Plan 3).
 
 ## Documents page (the visitor)
 
@@ -96,7 +97,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 - [ ] A push to `main` runs the tests, builds the image and deploys to Cloud Run, with no stored key (Plan 1).
 - [ ] The app's OpenRouter key comes from Secret Manager and has a daily cap of about $2 (Plan 3).
-- [ ] Cloud Run scales to zero and runs at most 2 instances, with session affinity and a 1-hour timeout (Plan 1).
+- [ ] Cloud Run scales to zero, except on the days Bex picks to keep one instance running, and runs at most 2 instances, with session affinity and a 1-hour timeout (Plan 1).
 - [ ] Langfuse shows a trace of every live chat call through OpenRouter Broadcast; the eval key is left out (Plan 3).
 - [ ] The total spend stays under $100, and the build log records it (Plans 1–4).
 
