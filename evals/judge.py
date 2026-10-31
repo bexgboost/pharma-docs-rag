@@ -1,0 +1,87 @@
+"""judge(question, gold, answer) → pass or fail against the gold answer.
+
+Hand-label check: `python -m evals.judge sample <setup> [<setup> ...]` writes evals/hand_labels.csv;
+Bex fills the `label` column with pass or fail; `python -m evals.judge agree` prints the two agreement numbers.
+"""
+import csv
+import json
+import random
+import sys
+from pathlib import Path
+
+from rag import llm
+
+JUDGE = "google/gemini-3.8-flash"
+JUDGE_EFFORT = "medium"  # its reasoning cannot be turned off; the effort is fixed and saved in the results
+JUDGE_VERSION = 1  # bump on any prompt change; it is part of the eval resume hash
+LABELS = Path("evals/hand_labels.csv")
+RESULTS = Path("results")
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"verdict": {"type": "string", "enum": ["pass", "fail"]}, "reason": {"type": "string"}},
+    "required": ["verdict", "reason"],
+    "additionalProperties": False,
+}
+
+SYSTEM = """You grade an answer to a question about FDA documents against a gold answer written by an expert.
+Return pass when the answer gives the key facts of the gold answer and contradicts none of them. Extra correct detail is fine.
+Different wording, units or number formats are fine when the values are equal (for example, 35 per 100,000 equals 0.035%).
+Return fail when the answer misses a key fact, gives a wrong value, contradicts the gold answer, or does not answer.
+Give a one-sentence reason."""
+
+
+def judge(question, gold, answer):
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"Question: {question}\n\nGold answer: {gold}\n\nAnswer to grade: {answer}"}]
+    try:
+        reply, meta, _ = llm.call(JUDGE, messages, schema=SCHEMA, effort=JUDGE_EFFORT)
+    except llm.CallError as e:
+        return {"verdict": "error", "judge_reason": str(e), "judge_cost": None}
+    return {"verdict": reply["verdict"], "judge_reason": reply["reason"], "judge_cost": meta["cost"]}
+
+
+def _items(setup):
+    return json.loads((RESULTS / f"{setup}.json").read_text())["items"]
+
+
+def sample(setups, n=30):
+    """A random sample of judged answers, so Bex's labels show the real mix. The file shows no verdict."""
+    judged = [(r, k, i) for r in setups for k, i in _items(r).items() if i["verdict"] in ("pass", "fail")]
+    pick = random.Random(0).sample(judged, min(n, len(judged)))
+    with LABELS.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["setup", "key", "question", "gold", "answer", "label"])
+        for r, k, i in pick:
+            w.writerow([r, k, i["question"], i["gold"], i["answer"], ""])
+    print(f"wrote {len(pick)} rows to {LABELS}")
+
+
+def _wilson(k, n, z=1.96):
+    """95% range for k agreements out of n (Wilson score interval)."""
+    if n == 0:
+        return 0.0, 1.0
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return c - h, c + h
+
+
+def agree():
+    """Two numbers: when Bex says pass, how often the judge says pass; the same for fail."""
+    labels = list(csv.DictReader(LABELS.open()))
+    items = {r: _items(r) for r in {x["setup"] for x in labels}}
+    for side in ("pass", "fail"):
+        mine = [x for x in labels if x["label"].strip().lower() == side]
+        same = 0
+        for x in mine:
+            verdict = items[x["setup"]][x["key"]]["verdict"]
+            if verdict == side:
+                same += 1
+            else:
+                print(f"DISAGREE {x['setup']} {x['key']}: judge {verdict}, Bex {side}\n  Q: {x['question']}\n")
+        lo, hi = _wilson(same, len(mine))
+        print(f"Bex {side}: judge agrees {same}/{len(mine)} (95% range {lo:.0%} to {hi:.0%})")
+
+
+if __name__ == "__main__":
+    {"sample": lambda: sample(sys.argv[2:]), "agree": agree}[sys.argv[1]]()
