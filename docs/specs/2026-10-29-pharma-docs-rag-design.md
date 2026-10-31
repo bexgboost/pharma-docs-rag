@@ -49,7 +49,7 @@ pharma-docs-rag/
   app.py          Streamlit entry; lists the pages with st.navigation
   pages/          chat.py, documents.py, evaluations.py, about.py
   rag/            parse.py, index.py, search.py, answer.py, guard.py
-  evals/          run.py, judge.py, added questions, parser test checks
+  evals/          run.py, judge.py, faithfulness.py, added questions, parser test checks
   results/        committed eval outputs (JSON), read by the Evaluations page
   data/           PDFs, labels, corpus_map.csv, doc_titles.csv, parsed pages (data/parsed/<parser>/), LanceDB index (data/index/)
   .streamlit/     config.toml
@@ -98,7 +98,7 @@ Each step is one file with one main function. The evals and the app call the sam
    - Hit@5 and hit@10: the share of questions with at least one evidence page in the top 5 or 10.
    - MRR: the average of 1 ÷ the rank of the first evidence page.
    - nDCG@10 with the qrels' grades as gains (2 for a page with the full answer, 1 for a page with part of it).
-3. **Answer scores:** judge pass rate (verdict is `pass`, `fail` or `error`; errors are counted separately and stay out of the rate); citation match (a cited page is an evidence page; a cited page not in the hits counts as wrong); refusal rate on the unanswerable questions; cost and time per question. For the web-search setup, a search that returns no results is an `error`, and any URL from a blocked domain is flagged.
+3. **Answer scores:** judge pass rate (verdict is `pass`, `fail` or `error`; errors are counted separately and stay out of the rate); citation match (a cited page is an evidence page; a cited page not in the hits counts as wrong); refusal rate on the unanswerable questions; cost and time per question; citation faithfulness on the setups with pages (see `decisions.md`, Approach 10): `evals/faithfulness.py` labels each answer sentence `supported`, `other_page`, `unsupported` or `no_claim` against its cited pages, in one judge call per answer, and the score is the share of answered questions with every factual sentence `supported`. For the web-search setup, a search that returns no results is an `error`, and any URL from a blocked domain is flagged.
 4. **The guard is scored on its own, not inside the setups,** so each setup still changes one thing: its block rate on the injection questions, and its false-block rate on the 182 answerable questions.
 5. **Output:** `results/<setup>.json` with every question's answer, verdict, pages and scores, plus a summary.
 6. **Resume:** the results file stores a hash of the setup settings (reasoning effort included), the prompt version, the judge model and the parser output. A re-run with the same hash skips finished pairs and always re-runs pairs marked `error`; a different hash refuses to resume.
@@ -169,5 +169,4 @@ If the work falls behind, the hybrid and re-ranker setups move to after 6 Nov. T
 - The parser for the full run, after the 20-page test.
 - The guard model, after research.
 - The layout inside each page.
-- Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

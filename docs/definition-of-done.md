@@ -36,7 +36,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 ## Speed (the visitor)
 
-- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 2.
+- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 1.
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
@@ -55,7 +55,9 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] A short text explains each metric in plain words, including why plain recall cannot reach 1.0 on the 42 questions with more than 5 evidence pages, and the best possible plain recall (Plan 3).
 - [ ] A chart compares the setups (Plan 3).
 - [ ] The visitor drills down from a setup to a question, then to each model's answer, the gold answer, the verdict, the judge's reason, the evidence pages and the pages found (Plan 3).
-- [ ] The page shows the judge's agreement with Bex's 30 hand labels (Plans 1 and 3).
+- [ ] Each RAG setup shows citation faithfulness per answer model: the share of answered questions where every factual sentence is supported by the page it cites (Plans 1 and 3).
+- [ ] In the drill-down, each answer sentence is coloured by its label (supported, wrong citation, unsupported, no claim) and shows the quote from the page (Plan 3).
+- [ ] The page shows the judge's agreement with Bex's 30 hand labels, and the faithfulness judge's agreement with his ~50 sentence labels and its planted-error test (Plans 1 and 3).
 - [ ] The page shows the guard's score: its block rate on the injection questions and its false-block rate on the 182 real questions (Plans 2 and 3).
 - [ ] The page shows the 20-page parser test: checks passed, seconds per page and cost per parser (Plans 2 and 3; where it is shown is not decided yet).
 
@@ -101,5 +103,4 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 Bex decides each one; the answer moves to `decisions.md` and the plans.
 
-1. **A faithfulness score.** Nothing checks that each claim in an answer is supported by the page it cites. Open: whether to measure it, and how.
-2. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
+1. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.

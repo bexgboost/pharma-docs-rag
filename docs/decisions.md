@@ -26,6 +26,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 7. **One reasoning effort, `low`, for all answer models,** recorded in each setup. Medium is the default and it caused an empty answer in testing (the reasoning used the whole token budget). Higher effort only if the metrics show reasoning failures. Temperature cannot be set on luna or haiku, so answers are not fully repeatable.
 8. **No Batch API.** It halves the cost but can take up to 24 hours, has no web search, and the whole eval budget is small.
 9. **All 182 questions stay in every setup**, including the ones the closed-book setup already answers. Then every setup is scored on the same questions and can be compared with the closed-book setup.
+10. **Citation faithfulness: does each sentence's cited page say what the sentence claims?** The judge and citation match cannot see this: an answer can be right, cite an evidence page, and still state a fact that page does not hold. Method: ALCE's citation recall (Princeton, 2023), scored by the judge model in one call per answer. The code splits the answer into sentences and reads each sentence's "(Source N)" markers; the judge sees the question and the 5 pages the answer model saw, and labels each sentence `supported`, `other_page` (another shown page supports it: a wrong citation), `unsupported` (no page supports it, or a page contradicts it) or `no_claim`, with a quote from the page. Numbers, years and units must match; partial support does not count. The score per setup and model: the share of answered questions where every factual sentence is `supported`; refusals are skipped. It runs on the 5 setups with pages, needs no gold answer, and costs an estimated $2–3 per setup, measured on 20 answers first. RAGAS and DeepEval were rejected: RAGAS joins all pages into one text, so it cannot see a wrong citation, and DeepEval passes an unsupported claim by default. Whole sentences, not atomic facts: the MiniCheck paper found no steady gain from splitting, at 2–4 times the cost. Checked three ways: 20 answers with one planted wrong number or swapped source number, which the judge must all flag; about 50 sentences hand-labelled by Bex; 50 answers judged twice to count changed labels.
 
 ## Models
 
@@ -82,5 +83,4 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
-- Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.
