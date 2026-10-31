@@ -66,6 +66,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 7. **Deploys run from GitHub Actions from day one.** Every push to `main` builds the image and deploys it to Cloud Run. GitHub signs in to Google Cloud through Workload Identity Federation, set up with the `gcloud` CLI, so no service-account key is stored anywhere. The OpenRouter key lives in Google Secret Manager, never in the image or the repo.
 8. **Answers stream word by word** in the chat, and the answer stays strict JSON (`answer`, `cited_sources`, `refused`). The JSON streams; jiter reads the unfinished JSON (`partial_mode="trailing-strings"`) so the `answer` text grows on screen; the citations and the refusal flag are read at the end. Instructor and the Vercel AI SDK stream structured output the same way. Plain text with `[n]` markers was rejected because it gives up the strict JSON; each provider's own citation stream was rejected because it works with one provider only. The `openai` library's own `.stream()` helper hides the answer until its string is complete, so it is not used for the text. One `answer()` serves the chat and the evals, so the metrics describe what visitors see.
 9. **No screenshots or video of the app** until Bex asks for them.
+10. **Speed target: the pages found appear in under 1 second, and the first answer word in under 2 seconds** (median, on the deployed app, with the default model). A visitor must see progress within 1 second (Nielsen Norman Group's limit for keeping the flow of thought), and established apps such as Perplexity show the sources before the answer text. The first answer word cannot come in under 1 second: in a test on 31 Oct, luna alone needed about 1.07 s to start, and OpenRouter logged 0.73–0.83 s of that on its side. With every step in order, the first word came at about 2.7 s.
 
 ## Guardrails
 
@@ -83,4 +84,4 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
-- The speed target: Bex wants answers in under 1 second; what that measures and how to get close.
+- How to reach the speed target (App 10).

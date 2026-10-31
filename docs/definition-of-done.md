@@ -36,7 +36,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 ## Speed (the visitor)
 
-- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 1.
+- [ ] The pages found appear in under 1 second after the visitor presses Enter, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). How to reach it is open question 1.
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
@@ -103,4 +103,4 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 Bex decides each one; the answer moves to `decisions.md` and the plans.
 
-1. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
+1. **How to reach the speed target.** Which changes get the pages found under 1 second and the first answer word under 2 seconds, and which of them change the eval results.
