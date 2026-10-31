@@ -34,7 +34,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 4. **Judge effort `medium` (Task 10), decided:** the ViDoRe V3 paper's judge uses medium; the $0.001 per call estimate was measured at it. The faithfulness judge uses the same effort.
 5. **Hand labels after the naive RAG setup (Task 17), decided:** 30 random closed-book and naive RAG answers before 6 Nov, 70 more after it (about 100, as in Hamel Husain's evals guide). Bex labels blind: the file shows no verdict. The check reports two numbers with 95% ranges: when Bex says pass, how often the judge agrees, and the same for fail. Under 90% on either moves the judge to the stronger model.
 6. **Added questions in the setups (Task 15), decided:** 20 unanswerable questions, 10 far from the documents and 10 near misses (a covered drug or topic, a fact no page holds), run in the RAG setups only (closed-book and web search have no "not in the documents"). The refusal rate is reported separately for each kind. The injection questions wait for the guard score in Plan 2.
-7. **Book page titles (Task 13).** Book pages have no slide title. Recommendation: the last outline entry at or before the page (the section title).
+7. **Book page titles (Task 13), decided:** the full heading path from the outline ("Chapter 6: … > References"), as Docling's chunker does; the last entry alone is often just "References". When a book has one top-level entry, it is the book's own title and is skipped.
 8. **Cloud Run region (Task 5):** `europe-west1`, a low-price region.
 9. **Eval key limit (Task 18):** the eval key has about $4.97 left; the four setups need about $8–10, most of it in the web setup. Bex raises the key's limit to $15 in the OpenRouter dashboard before Task 18.
 10. **Streaming (Task 8), decided:** `answer()` streams the JSON and reads it as it arrives (see `decisions.md`, App 8). Task 8's code must change to this before the build; the plan revision does it.
@@ -1525,6 +1525,11 @@ def test_text_layer_records():
     assert r["error"] is None
 
 
+def test_book_pages_get_the_heading_path():
+    title = next(r["slide_title"] for r in parse.parse("drug_resistance_book", "text_layer") if r["page"] == 120)
+    assert title.startswith("Chapter 6: ") and title.endswith(" > References")  # not the book's own title, not "References" alone
+
+
 def test_dataset_ocr_records_match_the_map():
     recs = parse.parse("final_ce_dental_caries", "dataset_ocr")
     assert len(recs) == len(parse.parse("final_ce_dental_caries", "text_layer"))
@@ -1590,17 +1595,22 @@ def slide_titles(pdf, doc_id) -> dict[int, str]:
     """PDF page → title. Call with PDFIUM_LOCK held.
 
     Slides: the top-level outline title, unless it is missing or generic; then the largest-font text.
-    Books: the last outline entry at or before the page (the section title).
+    Books: the heading path at the page, from the outline ("Chapter 6: ... > References"), as Docling's chunker does.
     """
     toc = [(b.level, b.get_title(), d.get_index() + 1)
            for b in pdf.get_toc() if (d := b.get_dest()) is not None and d.get_index() is not None]
     titles = {}
     if dataset.doc_types()[doc_id] == "book":
-        starts = {p: t for _, t, p in toc}  # the last entry on a page wins
-        current = ""
+        one_top = sum(level == 0 for level, _, _ in toc) == 1  # then the top entry is the book's own title
+        starts = {}
+        for level, t, p in toc:
+            if not (one_top and level == 0):
+                starts.setdefault(p, []).append((level, clean(t)))
+        path = {}
         for p in range(1, len(pdf) + 1):
-            current = starts.get(p, current)
-            titles[p] = clean(current)
+            for level, t in starts.get(p, []):  # outline order, so the last entry on a page wins
+                path = {k: v for k, v in path.items() if k < level} | {level: t}
+            titles[p] = " > ".join(path[k] for k in sorted(path))
         return titles
     outline = {}
     for level, t, p in toc:
@@ -1655,7 +1665,7 @@ if __name__ == "__main__":
 - [ ] **Step 4: Run to see them pass**
 
 Run: `uv run pytest tests/test_parse.py -q`
-Expected: `3 passed`.
+Expected: `4 passed`.
 
 - [ ] **Step 5: Parse the corpus both ways**
 
