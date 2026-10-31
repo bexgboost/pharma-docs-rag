@@ -36,7 +36,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 6. **Added questions in the setups (Task 15), decided:** 20 unanswerable questions, 10 far from the documents and 10 near misses (a covered drug or topic, a fact no page holds), run in the RAG setups only (closed-book and web search have no "not in the documents"). The refusal rate is reported separately for each kind. The injection questions wait for the guard score in Plan 2.
 7. **Book page titles (Task 13), decided:** the full heading path from the outline ("Chapter 6: … > References"), as Docling's chunker does; the last entry alone is often just "References". When a book has one top-level entry, it is the book's own title and is skipped.
 8. **Cloud Run region (Task 5), decided:** `europe-west1` (Belgium), in the cheaper price tier and about 80–100 ms nearer to Tashkent than the US regions. After the first real deploy, the time to the first answer word decides whether it moves to `us-east4` (`decisions.md`, App 1).
-9. **Eval key limit (Task 18):** the eval key has about $4.97 left; the four setups need about $8–10, most of it in the web setup. Bex raises the key's limit to $15 in the OpenRouter dashboard before Task 18.
+9. **Eval key limit (Task 0), decided:** $20. The key had a $5 limit with $4.91 left on 31 Oct; Plan 1 needs about $11–16 (the four setups, most of it in the web setup, plus the faithfulness check on the two RAG setups). Only a management key or the dashboard can change a key's limit, so Bex sets it in the OpenRouter dashboard before the build.
 10. **Streaming (Task 8), decided:** `answer()` streams the JSON and reads it as it arrives (see `decisions.md`, App 8). Task 8's code must change to this before the build; the plan revision does it.
 
 ## Cost of this plan (estimates)
@@ -102,6 +102,7 @@ All commands run from the repo root, `~/projects/pharma-docs-rag`.
 - [ ] **Step 1:** The repo `bexgboost/pharma-docs-rag` exists on GitHub with `origin` set. It is private until Bex makes it public.
 - [ ] **Step 2:** Bex runs `! gcloud auth login` and `! gcloud components update` in this session.
 - [ ] **Step 3:** Bex answers the ten choices above, one at a time.
+- [ ] **Step 4:** Bex sets the eval key's limit to $20 in the OpenRouter dashboard (Settings → API Keys → the eval key → Edit). Check: `GET https://openrouter.ai/api/v1/key` shows `limit: 20`.
 
 ### Task 1: uv project, pytest, licence and CLAUDE.md
 
@@ -1940,9 +1941,9 @@ git commit -m "Bex's hand labels for the judge check"
 
 ### Task 18: the web-search setup
 
-- [ ] **Step 1: Bex raises the eval key's limit**
+- [ ] **Step 1: Check the eval key's limit**
 
-Bex sets the eval key's limit to $15 in the OpenRouter dashboard.
+The limit is $20 from Task 0. Check that `limit_remaining` from `GET https://openrouter.ai/api/v1/key` is above the web setup's cost (about $5–8).
 
 - [ ] **Step 2: Smoke run**
 
