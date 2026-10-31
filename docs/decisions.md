@@ -57,7 +57,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 
 ## App
 
-1. **Streamlit on Google Cloud Run**, scaled to zero, with session affinity and a 1-hour request timeout, because each visitor holds a websocket and a reconnect to another instance loses the chat.
+1. **Streamlit on Google Cloud Run**, scaled to zero, with session affinity and a 1-hour request timeout, because each visitor holds a websocket and a reconnect to another instance loses the chat. The region is `europe-west1` (Belgium): it is in the cheaper price tier, and in a test from Tashkent on 31 Oct it answered about 80–100 ms faster than the US regions, which matters because Bex demos from Tashkent. The model providers are mostly in the US, so after the first real deploy, the time to the first answer word decides whether the app moves to `us-east4`; the region is one setting in the deploy workflow.
 2. **Four pages, one job each:** Chat; Documents (browse and preview the 52 PDFs); Evaluations; About (dataset credit, method, limits). An interviewer reaches the evaluations in one click.
 3. **The PDFs and the index ship inside the container image.** Streamlit serves the PDFs as static files and the app opens the LanceDB folder directly, so there is no bucket or access setup. Each deploy carries one index, so the image version is the index version. To re-index, run the ingest script and deploy again. A Cloud Storage bucket comes later if the data grows (for example, the visual index).
 4. **Chat history: one conversation per browser session**, with a "New chat" button. Follow-up questions are rewritten into a full question before search. There is no saved-chat list, because the demo has no login.
