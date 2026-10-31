@@ -37,7 +37,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 7. **Book page titles (Task 13).** Book pages have no slide title. Recommendation: the last outline entry at or before the page (the section title).
 8. **Cloud Run region (Task 5):** `europe-west1`, a low-price region.
 9. **Eval key limit (Task 18):** the eval key has about $4.97 left; the four setups need about $8–10, most of it in the web setup. Bex raises the key's limit to $15 in the OpenRouter dashboard before Task 18.
-10. **How answers stream (Task 8).** Streaming is decided; the answer format is open. It changes choices 1 and 2.
+10. **Streaming (Task 8), decided:** `answer()` streams the JSON and reads it as it arrives (see `decisions.md`, App 8). Task 8's code must change to this before the build; the plan revision does it.
 
 ## Cost of this plan (estimates)
 

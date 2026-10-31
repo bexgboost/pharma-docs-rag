@@ -117,7 +117,7 @@ Streamlit; `app.py` lists four pages with `st.navigation`, each `st.Page` with a
 - **Evaluations:** the metrics table from `results/*.json`, a chart comparing setups, and a drill-down from setup to question to answer, verdict and pages.
 - **About:** the dataset credit (CC BY 4.0), the two books' credit, how the system works, its limits, and that page numbers are PDF pages.
 - **`.streamlit/config.toml`:** `server.enableStaticServing = true`, `client.toolbarMode = "viewer"`.
-- **Streaming:** the answer appears word by word. The method is an open item.
+- **Streaming:** the answer appears word by word. `answer()` streams the JSON reply, reads the unfinished JSON with jiter (`partial_mode="trailing-strings"`) and passes the growing `answer` text to an optional callback, which the chat uses to redraw it. The evals call the same function with no callback. The JSON schema is a Pydantic class with `answer` first. A failure inside the stream arrives as an HTTP 200 chunk with `error`; the evals retry it themselves, because the library's retries do not cover it.
 - **Speed:** Bex's target is an answer in under 1 second. What it measures and how to get close is an open item.
 - The layout inside each page is settled during the build, with Bex reviewing screenshots.
 
@@ -169,7 +169,6 @@ If the work falls behind, the hybrid and re-ranker setups move to after 6 Nov. T
 - The parser for the full run, after the 20-page test.
 - The guard model, after research.
 - The layout inside each page.
-- How answers stream: streaming is decided; the answer format that allows it is not.
 - FastAPI between the pipeline and Streamlit, or the app calling the `rag/` functions directly.
 - Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

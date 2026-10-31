@@ -62,7 +62,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 5. **An Evaluations page** reads the saved eval results and shows the metrics table, a chart, and a drill-down to each question's answer, verdict and pages.
 6. **Under each chat answer, "How this answer was made"** shows the pages found and their scores, the prompt, the model, the tokens, the cost and the time.
 7. **Deploys run from GitHub Actions from day one.** Every push to `main` builds the image and deploys it to Cloud Run. GitHub signs in to Google Cloud through Workload Identity Federation, set up with the `gcloud` CLI, so no service-account key is stored anywhere. The OpenRouter key lives in Google Secret Manager, never in the image or the repo.
-8. **Answers stream word by word** in the chat. The method is not decided yet.
+8. **Answers stream word by word** in the chat, and the answer stays strict JSON (`answer`, `cited_sources`, `refused`). The JSON streams; jiter reads the unfinished JSON (`partial_mode="trailing-strings"`) so the `answer` text grows on screen; the citations and the refusal flag are read at the end. Instructor and the Vercel AI SDK stream structured output the same way. Plain text with `[n]` markers was rejected because it gives up the strict JSON; each provider's own citation stream was rejected because it works with one provider only. The `openai` library's own `.stream()` helper hides the answer until its string is complete, so it is not used for the text. One `answer()` serves the chat and the evals, so the metrics describe what visitors see.
 9. **No screenshots or video of the app** until Bex asks for them.
 
 ## Guardrails
@@ -81,7 +81,6 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
-- How answers stream: streaming is decided; the answer format that allows it is not.
 - FastAPI between the pipeline and Streamlit, or the app calling the `rag/` functions directly.
 - Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

@@ -32,11 +32,11 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] After 20 questions in one browser session, the chat says the limit is reached (Plan 3).
 - [ ] When the day's budget is used up, the chat says "The demo's daily budget is used up. Try again tomorrow, or see the Evaluations page." (Plan 3).
 - [ ] A failed model call shows a short message and lets the visitor try again. The page never shows a stack trace (Plan 3).
-- [ ] The answer appears word by word as the model writes it (Plans 1 and 3; the method is open question 1).
+- [ ] The answer appears word by word as the model writes it (Plans 1 and 3).
 
 ## Speed (the visitor)
 
-- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 4.
+- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 3.
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
@@ -101,7 +101,6 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 Bex decides each one; the answer moves to `decisions.md` and the plans.
 
-1. **How the answer streams.** Streaming is decided. Open: the answer format that allows it, because the citations now come back as structured JSON at the end.
-2. **A FastAPI backend.** The first plan had one between the pipeline and Streamlit. The spec has the app call the `rag/` functions directly. Open: which is the usual practice for a project like this.
-3. **A faithfulness score.** Nothing checks that each claim in an answer is supported by the page it cites. Open: whether to measure it, and how.
-4. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
+1. **A FastAPI backend.** The first plan had one between the pipeline and Streamlit. The spec has the app call the `rag/` functions directly. Open: which is the usual practice for a project like this.
+2. **A faithfulness score.** Nothing checks that each claim in an answer is supported by the page it cites. Open: whether to measure it, and how.
+3. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
