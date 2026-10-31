@@ -56,7 +56,7 @@ def split(answer: str) -> list[dict]:
         line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line)  # list markers
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", line.strip()):
             if s.strip():
-                cites = sorted({int(n) for m in MARKER.findall(s) for n in re.findall(r"\d+", m)})
+                cites = sorted({int(n) for m in MARKER.findall(s) for n in re.findall(r"\d+", re.sub(r"(?i)page\s*\d+", "", m))})  # "(Source 1, PDF page 4)" cites 1 only
                 sents.append({"text": s.strip(), "cites": cites})
     return sents
 
@@ -68,9 +68,10 @@ def label(question, sources, sents):
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\n{pages}\n\nAnswer sentences:\n{lines}"}]
     reply, meta, _ = llm.call(jd.JUDGE, messages, schema=SCHEMA, effort=jd.JUDGE_EFFORT, max_tokens=8000)
+    ns = sorted(x["n"] for x in reply["sentences"])
+    if ns != list(range(1, len(sents) + 1)):
+        raise llm.CallError(f"judge labelled sentences {ns}, expected 1..{len(sents)}")
     got = {x["n"]: x for x in reply["sentences"]}
-    if sorted(got) != list(range(1, len(sents) + 1)):
-        raise llm.CallError(f"judge labelled sentences {sorted(got)}, expected 1..{len(sents)}")
     return [{**s, "label": got[i]["label"], "quote": got[i]["quote"]} for i, s in enumerate(sents, 1)], meta["cost"]
 
 
@@ -96,8 +97,7 @@ def _pages(parser):
 
 def _sources(res, item):
     """The 5 pages the answer model saw, in Source order."""
-    hits = res["retrieval"][str(item["query_id"])]["hits"][:5]
-    return [_pages(SETUPS[res["setup"]]["parser"])[h["doc_id"], h["page"]] for h in hits]
+    return [_pages(SETUPS[res["setup"]]["parser"])[tuple(p)] for p in item["pages"]]
 
 
 def _load(name):
@@ -115,14 +115,15 @@ def _load(name):
 def run(name, limit=None):
     res, out, path = _load(name)
     answered = [k for k, i in res["items"].items() if not i["error"] and not i["refused"] and (i["answer"] or "").strip()]
-    keys = [k for k in answered if k not in out["items"] or out["items"][k].get("error")][:limit]
+    # a re-run in evals.run can replace an answer; its old labels then no longer apply
+    keys = [k for k in answered if out["items"].get(k, {}).get("answer") != res["items"][k]["answer"] or out["items"][k].get("error")][:limit]
     lock = threading.Lock()
 
     def one(k):
         i = res["items"][k]
         try:
             sents, cost = label(i["question"], _sources(res, i), split(i["answer"]))
-            rec = {"sentences": sents, "faithful": faithful(sents), "cost": cost, "error": None}
+            rec = {"answer": i["answer"], "sentences": sents, "faithful": faithful(sents), "cost": cost, "error": None}
         except llm.CallError as e:
             rec = {"error": str(e)}
         with lock:

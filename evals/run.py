@@ -122,7 +122,9 @@ def run(name, limit=None):
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
-                    "verdict": None, "judge_reason": None, "judge_cost": None}
+                    "verdict": None, "judge_reason": None, "judge_cost": None,
+                    # the pages this model saw: a later re-run of another model can search again and change `retrieval`
+                    "pages": [(x["doc_id"], x["page"]) for x in hits[:5]] if hits is not None else None}
             if a["error"]:
                 item["verdict"] = "error"
             elif q["kind"] == "labelled":

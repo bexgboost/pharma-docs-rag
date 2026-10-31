@@ -19,6 +19,14 @@ def test_label_needs_every_sentence(monkeypatch):
     sents = [{"text": "A (Source 1).", "cites": [1]}, {"text": "B (Source 2).", "cites": [2]}]
     with pytest.raises(llm.CallError, match="expected 1..2"):
         fa.label("q?", ["page one", "page two"], sents)
+    twice = [{"n": 1, "label": "supported", "quote": "x"}] * 2 + [{"n": 2, "label": "supported", "quote": "y"}]
+    monkeypatch.setattr(llm, "call", lambda *a, **k: ({"sentences": twice}, {"cost": 0.002}, {}))
+    with pytest.raises(llm.CallError, match="expected 1..2"):
+        fa.label("q?", ["page one", "page two"], sents)
+
+
+def test_split_skips_page_numbers():
+    assert fa.split("Approved in 2015 (Source 1, PDF page 4).")[0]["cites"] == [1]
 
 
 def test_faithful_means_every_factual_sentence_is_supported():

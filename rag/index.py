@@ -36,7 +36,7 @@ def build_index(parser):
     for i in range(0, len(pages), 100):
         vectors += llm.embed([p["text"] for p in pages[i : i + 100]])
     rows = [{k: p[k] for k in ("doc_id", "page", "doc_title", "slide_title", "text")} | {"vector": np.asarray(v, dtype=np.float32)}
-            for p, v in zip(pages, vectors)]
+            for p, v in zip(pages, vectors, strict=True)]
     tbl = write_table(parser, rows)
     print(f"{parser}: {tbl.count_rows()} pages indexed")
 
