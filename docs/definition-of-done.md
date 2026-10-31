@@ -100,4 +100,3 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] Cloud Run scales to zero, except on the days Bex picks to keep one instance running, and runs at most 2 instances, with session affinity and a 1-hour timeout (Plan 1).
 - [ ] Langfuse shows a trace of every live chat call through OpenRouter Broadcast; the eval key is left out (Plan 3).
 - [ ] The total spend stays under $100, and the build log records it (Plans 1–4).
-
