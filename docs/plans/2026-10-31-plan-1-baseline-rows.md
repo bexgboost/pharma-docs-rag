@@ -96,7 +96,7 @@ All commands run from the repo root, `~/projects/pharma-docs-rag`.
 
 ### Task 0: Bex's steps before the build
 
-- [ ] **Step 1:** Bex creates an empty public GitHub repo `BexTuychiev/pharma-docs-rag` (no README, no licence, no .gitignore).
+- [ ] **Step 1:** The repo `bexgboost/pharma-docs-rag` exists on GitHub with `origin` set. It is private until Bex makes it public.
 - [ ] **Step 2:** Bex runs `! gcloud auth login` and `! gcloud components update` in this session.
 - [ ] **Step 3:** Bex answers the nine choices above, one at a time.
 
@@ -501,7 +501,7 @@ This task creates cloud resources. Ask Bex before Step 1 and run nothing until h
 ```bash
 PROJECT=$(gcloud config get-value project)
 REGION=europe-west1
-REPO=BexTuychiev/pharma-docs-rag
+REPO=bexgboost/pharma-docs-rag
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com iamcredentials.googleapis.com sts.googleapis.com
 ```
 
@@ -594,23 +594,20 @@ jobs:
 Run: `git grep -n -i -E "sk-or-|deepgram|jabari|/Users/bexgboost" ; git ls-files | grep -E "^\.env$"`
 Expected: no output. Check every hit by hand if there is one.
 
-- [ ] **Step 3: Commit, then ask Bex before the first push**
+- [ ] **Step 3: Commit and push**
 
 ```bash
 git add .github/workflows/deploy.yml
 git commit -m "Deploy to Cloud Run from GitHub Actions"
 ```
 
-Pushing makes the whole history public. Ask Bex, then:
-
 ```bash
-git remote add origin git@github.com:BexTuychiev/pharma-docs-rag.git
-git push -u origin main
+git push
 ```
 
 - [ ] **Step 4: Watch the run and open the URL**
 
-Run: `gh run watch --repo BexTuychiev/pharma-docs-rag --exit-status`
+Run: `gh run watch --repo bexgboost/pharma-docs-rag --exit-status`
 Expected: all steps green. Then run `gcloud run services describe pharma-docs-rag --region=europe-west1 --format='value(status.url)'`, open the URL, and confirm the hello-world page shows with no Deploy button. Give Bex the URL.
 
 ---

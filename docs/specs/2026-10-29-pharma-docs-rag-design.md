@@ -131,7 +131,7 @@ Streamlit; `app.py` lists four pages with `st.navigation`, each `st.Page` with a
 - GitHub Actions builds and deploys to Cloud Run on every push to `main`: `google-github-actions/auth@v3`, `deploy-cloudrun@v3`, `astral-sh/setup-uv@v10`. GitHub signs in through Workload Identity Federation (no stored service-account key). The OpenRouter key comes from Google Secret Manager.
 - Cloud Run flags: `--session-affinity --timeout=3600 --max-instances=2`, scaled to zero. Each visitor holds a websocket; without affinity and a long timeout, a reconnect loses the chat.
 - Before the setup, Bex runs `gcloud auth login` and `gcloud components update`.
-- Bex creates the public GitHub repo.
+- The repo is `bexgboost/pharma-docs-rag` on GitHub.
 
 ## Tracking
 
