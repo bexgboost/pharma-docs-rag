@@ -37,6 +37,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 ## Speed (the visitor)
 
 - [ ] The pages found appear in under 1 second after the visitor presses Enter, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). How to reach it is open question 1.
+- [ ] The chat shows a status line at once, then the pages found, then the answer as it streams (Plan 3).
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
