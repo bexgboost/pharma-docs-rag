@@ -21,7 +21,7 @@ A public RAG project, built and evaluated like a production system. It must be l
 A setup is one version of the system that the evals score: whether the models get documents, which parser made the page text, which search runs, and whether a re-ranker runs. Each setup changes one thing from the one before, so the metrics table shows what each change is worth. Every setup runs all three answer models.
 
 1. **Closed-book:** the models answer with no documents.
-2. **Web search:** OpenRouter's `openrouter:web_search` server tool with `engine: "exa"` for all three models, with `excluded_domains` `huggingface.co`, `arxiv.org`, `github.com` and paper mirrors.
+2. **Web search:** OpenRouter's `openrouter:web_search` server tool with `engine: "exa"` for all three models, with `excluded_domains` `huggingface.co`, `arxiv.org`, `github.com` and paper mirrors. The answer is plain text, because the models ignore JSON output when the web tool is on; luna's hidden citation markers are removed.
 3. **Naive RAG:** the PDF text layer, one chunk per page, embedding search only (`text-embedding-3-small`, top 5 pages), no keyword search, no re-ranker.
 4. **Dataset OCR:** the same as naive RAG, but the page text is the dataset's own OCR text (`dataset_ocr`). It needs no parsing run.
 5. **Improvements, one per setup:** the chosen parser, hybrid search, the re-ranker.

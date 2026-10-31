@@ -29,7 +29,7 @@ The spec has seven build steps. This plan covers steps 1–3, because their cont
 I recommend; Bex decides. Each item names the task it affects. I bring them one at a time.
 
 1. **Citations by source number (Task 8).** The 5 pages in the prompt can come from different documents, so a bare page number is ambiguous. Recommendation: label the pages "Source 1" to "Source 5"; the model cites those numbers; the code maps each number to its document and PDF page. The user still sees the document and PDF page. This changes the spec's `cited_pages` to `cited_sources` in the model's JSON.
-2. **Web-search setup in plain text (Task 8).** Structured JSON output together with the web search tool was never tested. Recommendation: the web setup asks for a plain-text answer; its citations are the returned URLs.
+2. **Web-search setup in plain text (Task 8), decided:** the models ignore JSON output when the web tool is on (tested 31 Oct), so the answer is plain text and its citations are the returned URLs. Task 8 must also remove luna's hidden citation markers (`decisions.md`, Approach 3); the plan revision does it.
 3. **Blocked domains for the web setup (Task 8):** `huggingface.co`, `hf.co`, `arxiv.org`, `alphaxiv.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net`.
 4. **Judge effort `medium` (Task 10).** It is the default, the $0.001 per call estimate was measured at it, and judge accuracy matters more than its cost.
 5. **Hand labels after the naive RAG setup, 15 passes and 15 fails (Task 17).** Closed-book answers are mostly fails, so a sample from that setup alone would test the judge on one kind of answer. Bex labels blind: the file shows no verdict.
