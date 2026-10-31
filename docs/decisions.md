@@ -32,7 +32,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 
 1. **All models go through OpenRouter**: one API format and one key, with no lock-in to a provider. OpenRouter also serves embeddings and re-ranking.
 2. **Answer models: `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5` and `qwen/qwen3.8-flash`** (open weights). Light models first; move up to `gpt-6.1-terra` or `claude-sonnet-5.5` only if the metrics show reasoning failures.
-3. **Judge: `google/gemini-3.8-flash`**, from a different family than the answer models, so it does not favour its own style. It gives pass or fail against the gold answer. It is checked against about 30 hand labels; if agreement is poor, the judge moves up to `gemini-4-argon`.
+3. **Judge: `google/gemini-3.8-flash`**, from a different family than the answer models, so it does not favour its own style. It gives pass or fail against the gold answer, at medium reasoning effort, as the ViDoRe V3 paper's own judge does (Appendix I); the faithfulness judge uses the same effort. It is checked against about 30 hand labels; if agreement is poor, the judge moves up to `gemini-4-argon`.
 4. **Re-ranker: `cohere/rerank-4-fast`** ($0.002 per search, 32k context). It put the right page first in a live test. `rerank-v3.5` silently cuts input over 4k tokens.
 
 ## Parsing
