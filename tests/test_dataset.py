@@ -22,3 +22,9 @@ def test_questions_have_evidence():
     assert len(qs) == 182
     assert all(q["evidence"] and set(q["evidence"].values()) <= {1, 2} for q in qs)
     assert sum(len(q["evidence"]) > 5 for q in qs) == 42
+
+
+def test_every_document_has_a_title():
+    titles = dataset.doc_titles()
+    assert set(titles) == set(dataset.doc_types())
+    assert all(t.strip() for t in titles.values())
