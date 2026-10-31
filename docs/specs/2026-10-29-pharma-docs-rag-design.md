@@ -94,7 +94,7 @@ Each step is one file with one main function. The evals and the app call the sam
 1. For each question and each answer model: search (RAG rows only; 10 hits, answer from the top 5), answer, judge. The closed-book and web-search rows skip search.
 2. **Retrieval scores** on the 182 questions only, against the qrels:
    - Recall@5 and Recall@10: the share of a question's evidence pages in the top 5 or 10.
-   - Capped recall, R_cap@5 and R_cap@10 (as in the BEIR paper): the same, divided by the smaller of k and the number of evidence pages, so a perfect top k scores 1.0. 38 questions have more than 5 evidence pages, so plain recall cannot reach 1.0 on them; the README explains the difference and states the best possible plain recall.
+   - Capped recall, R_cap@5 and R_cap@10 (as in the BEIR paper): the same, divided by the smaller of k and the number of evidence pages, so a perfect top k scores 1.0. 42 questions have more than 5 evidence pages, so plain recall cannot reach 1.0 on them; the README explains the difference and states the best possible plain recall.
    - Hit@5 and hit@10: the share of questions with at least one evidence page in the top 5 or 10.
    - MRR: the average of 1 ÷ the rank of the first evidence page.
    - nDCG@10 with the qrels' grades as gains (2 for a page with the full answer, 1 for a page with part of it).
