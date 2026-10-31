@@ -52,7 +52,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 ## Evaluations page (the visitor and the reader)
 
 - [ ] The metrics table shows one setup per change: closed-book, web search, naive RAG, dataset OCR, the chosen parser, hybrid search, the re-ranker (Plans 1 and 2). Page images come later as one more setup.
-- [ ] Each setup shows, per answer model: judge pass rate, citation match, refusal rate on the unanswerable questions, errors, cost per question and time per question (Plans 1 and 3).
+- [ ] Each setup shows, per answer model: judge pass rate, citation match, refusal rate on the far and on the near-miss unanswerable questions, errors, cost per question and time per question (Plans 1 and 3).
 - [ ] Each RAG setup shows the retrieval scores: Recall@5 and @10, R_cap@5 and @10, hit@5 and @10, MRR and nDCG@10 (Plans 1 and 3).
 - [ ] A short text explains each metric in plain words, including why plain recall cannot reach 1.0 on the 42 questions with more than 5 evidence pages, and the best possible plain recall (Plan 3).
 - [ ] A chart compares the setups (Plan 3).

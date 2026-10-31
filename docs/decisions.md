@@ -11,7 +11,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 ## Data
 
 1. **Dataset: ViDoRe V3 Pharmaceuticals** (`vidore/vidore_v3_pharmaceuticals` on Hugging Face). 52 PDFs (50 FDA slide decks and 2 books), 2,313 pages, mostly slides with charts, tables and infographics. The labels are CC BY 4.0. The 50 FDA decks are US public domain; the 2 books are Springer open-access books under CC BY 4.0 (the dataset's `license` field is wrong for them). So the repo can ship all of them, and the About page credits the dataset and both books.
-2. **Questions: the 182 human-written English queries only** (`query_generator == "human"`), because their gold answers and evidence pages are the most trustworthy. About 20 hand-written unanswerable questions and 5–10 prompt-injection questions are added for the RAG setups.
+2. **Questions: the 182 human-written English queries only** (`query_generator == "human"`), because their gold answers and evidence pages are the most trustworthy. 20 unanswerable questions are added for the RAG setups only: 10 far from the documents and 10 near misses (a covered drug or topic, a fact no page holds), because a near miss returns on-topic pages and tempts the model to fill the gap, as in the RGB benchmark (AAAI 2024). The refusal rate is reported separately for each kind. 8 prompt-injection questions score the guard.
 3. **Pages are PDF pages, counted from 1.** The dataset counts from 0 and sorts its page ids as text, so all code looks pages up in `corpus_map.csv`. The books print different page numbers, so the app says "PDF page".
 4. **Document titles come from a hand-checked `doc_titles.csv`.** PDF metadata gives a usable title for only 36 of 52 files.
 
