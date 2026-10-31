@@ -118,7 +118,7 @@ Streamlit; `app.py` lists four pages with `st.navigation`, each `st.Page` with a
 - **About:** the dataset credit (CC BY 4.0), the two books' credit, how the system works, its limits, and that page numbers are PDF pages.
 - **`.streamlit/config.toml`:** `server.enableStaticServing = true`, `client.toolbarMode = "viewer"`.
 - **Streaming:** the answer appears word by word. `answer()` streams the JSON reply, reads the unfinished JSON with jiter (`partial_mode="trailing-strings"`) and passes the growing `answer` text to an optional callback, which the chat uses to redraw it. The evals call the same function with no callback. The JSON schema is a Pydantic class with `answer` first. A failure inside the stream arrives as an HTTP 200 chunk with `error`; the evals retry it themselves, because the library's retries do not cover it.
-- **Speed:** the pages found appear in under 1 second, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). When a slower setup or model scores best in the evals, the app uses it and can miss the target. How to reach it is an open item.
+- **Speed:** the pages found appear in under 1 second, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). When a slower setup or model scores best in the evals, the app uses it and can miss the target.
 - **Speed changes:** the guard runs at the same time as the embedding of the question; the search waits for the guard. The chat shows a status line at once, then the pages found, then the streamed answer.
 - **Cold start:** measured once the image holds the PDFs and the index. If the page takes more than a few seconds to open, one instance is kept running on the days Bex picks (about $0.65 per day).
 - **Follow-ups:** when the chat has history, the default answer model, with reasoning off, rewrites the question into a full question before search. The first question goes straight to search.
@@ -172,4 +172,3 @@ If the work falls behind, the hybrid and re-ranker setups move to after 6 Nov. T
 - The parser for the full run, after the 20-page test.
 - The guard model, after research.
 - The layout inside each page.
-- How to reach the speed target.

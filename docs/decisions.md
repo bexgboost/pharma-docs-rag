@@ -71,6 +71,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 12. **Answer quality comes before the speed target.** The app's default setup and model are the ones that score best in the evals, even when they are slower. A live re-rank adds about 0.6 s and haiku about 0.4 s to the first word, so the app can miss the target in App 10. The metrics table shows the time per question for every setup and model.
 13. **Follow-up rewrite: the default answer model, with reasoning off, only when the chat has history.** The first question goes straight to search. LangChain skips the rewrite when there is no history, and LlamaIndex uses the chat's own model for it. The rewrite adds about 1.6 s to each follow-up (luna, one test); ministral-3b took 0.39 s. The evals have no follow-up questions, so they cannot show which model rewrites better. After the build, about 20 hand-written follow-ups test both models; the small model replaces the default only if it rewrites as well.
 14. **Cold start: scale to zero, then measure.** Once the image holds the PDFs and the index, measure how long the page takes to open after the app has been idle. If it takes more than a few seconds, keep one instance running (`--min-instances=1`) only on the days Bex picks. One idle instance with 1 vCPU and 2 GiB in europe-west1 costs about $0.65 per day. A cold start delays the page load, not the answers, because an open Streamlit tab keeps its connection.
+15. **Speed options left out,** from the 31 Oct test: OpenRouter's latency sort (no gain; haiku moved to a slower provider); `:nitro` (twice the price, no faster); reasoning off for luna and haiku (they already used 0 reasoning tokens at low); prompt caching (it cut the cost of a repeat by 79% but not the time, and OpenAI caches automatically); reasoning off for qwen (it changes qwen's eval results; see Approach 7 and App 12); embedding the question locally (all pages re-embedded and all evals re-run, and a small model may find worse pages); answers made in advance (the chat has no suggested questions); a semantic cache (a near match can return a wrong answer).
 
 ## Guardrails
 
@@ -88,4 +89,3 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
-- How to reach the speed target (App 10).

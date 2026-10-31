@@ -1,6 +1,6 @@
 # Definition of done
 
-What the finished project does, as checks a person can verify. The project is done when every box is ticked. Each item names where it is built: Plan 1 (repo, deploy, baseline setups), Plan 2 (parser test, improvement setups, guard), Plan 3 (app pages), Plan 4 (README and fixes). Open questions are listed at the end.
+What the finished project does, as checks a person can verify. The project is done when every box is ticked. Each item names where it is built: Plan 1 (repo, deploy, baseline setups), Plan 2 (parser test, improvement setups, guard), Plan 3 (app pages), Plan 4 (README and fixes).
 
 ## Who uses it
 
@@ -36,7 +36,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 ## Speed (the visitor)
 
-- [ ] The pages found appear in under 1 second after the visitor presses Enter, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). When a slower setup or model scores best in the evals, the app uses it, and the README reports the times it reaches. How to reach it is open question 1.
+- [ ] The pages found appear in under 1 second after the visitor presses Enter, and the first answer word in under 2 seconds (median, on the deployed app, with the default model). When a slower setup or model scores best in the evals, the app uses it, and the README reports the times it reaches (`decisions.md`, App 10–15).
 - [ ] The chat shows a status line at once, then the pages found, then the answer as it streams (Plan 3).
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
@@ -101,8 +101,3 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 - [ ] Langfuse shows a trace of every live chat call through OpenRouter Broadcast; the eval key is left out (Plan 3).
 - [ ] The total spend stays under $100, and the build log records it (Plans 1–4).
 
-## Open questions
-
-Bex decides each one; the answer moves to `decisions.md` and the plans.
-
-1. **How to reach the speed target.** Which changes get the pages found under 1 second and the first answer word under 2 seconds, and which of them change the eval results.
