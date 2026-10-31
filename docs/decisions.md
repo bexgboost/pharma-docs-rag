@@ -11,20 +11,21 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 ## Data
 
 1. **Dataset: ViDoRe V3 Pharmaceuticals** (`vidore/vidore_v3_pharmaceuticals` on Hugging Face). 52 PDFs (50 FDA slide decks and 2 books), 2,313 pages, mostly slides with charts, tables and infographics. The labels are CC BY 4.0. The 50 FDA decks are US public domain; the 2 books are Springer open-access books under CC BY 4.0 (the dataset's `license` field is wrong for them). So the repo can ship all of them, and the About page credits the dataset and both books.
-2. **Questions: the 182 human-written English queries only** (`query_generator == "human"`), because their gold answers and evidence pages are the most trustworthy. About 20 hand-written unanswerable questions and 5–10 prompt-injection questions are added for the RAG rows.
+2. **Questions: the 182 human-written English queries only** (`query_generator == "human"`), because their gold answers and evidence pages are the most trustworthy. About 20 hand-written unanswerable questions and 5–10 prompt-injection questions are added for the RAG setups.
 3. **Pages are PDF pages, counted from 1.** The dataset counts from 0 and sorts its page ids as text, so all code looks pages up in `corpus_map.csv`. The books print different page numbers, so the app says "PDF page".
 4. **Document titles come from a hand-checked `doc_titles.csv`.** PDF metadata gives a usable title for only 36 of 52 files.
 
 ## Approach
 
-1. **Build in stages; each stage is a row in the metrics table.** First closed-book (the models answer with no documents), then a naive text-only RAG baseline, then one improvement per row. Each row changes one thing, so the table shows what each change is worth.
-2. **The naive RAG baseline is the plainest working RAG:** the PDF text layer, one chunk per page, embedding search only (`text-embedding-3-small`, top 5 pages, no keyword search, no re-ranker), and the 3 answer models reading those pages and citing page numbers. Each later row changes one thing: the parser, hybrid search, the re-ranker, page images for the answer.
-3. **The web-search row uses OpenRouter's Exa engine for all three models**, through the `openrouter:web_search` server tool (the `web` plugin is deprecated) with the engine set explicitly, so every model gets the same search and the row stays fair. It blocks only the sites that hold the dataset and its gold answers: `huggingface.co`, `arxiv.org`, `github.com` and paper mirrors. It does not block fda.gov or the source documents, because finding the source is a fair win for web search. Cost: $0.007 per search, about $4 per run plus tokens. Built-in search per provider was rejected because OpenAI ignores exclude lists and Google allows no filtering.
-4. **A visual-retrieval variant** (page images) comes after 6 Nov as a comparison row.
-5. **A dataset-OCR row** uses the dataset's own OCR text in place of the text layer. It reads chart values the text layer misses (200 pages have 5 or more such numbers) but garbles some words and drug names. It costs one embedding run and shows what free OCR is worth.
+1. **Build in stages; each stage is a setup in the metrics table.** First closed-book (the models answer with no documents), then a naive text-only RAG baseline, then one improvement per setup. Each setup changes one thing, so the table shows what each change is worth.
+2. **The naive RAG baseline is the plainest working RAG:** the PDF text layer, one chunk per page, embedding search only (`text-embedding-3-small`, top 5 pages, no keyword search, no re-ranker), and the 3 answer models reading those pages and citing page numbers. Each later setup changes one thing: the parser, hybrid search, the re-ranker, page images for the answer.
+3. **The web-search setup uses OpenRouter's Exa engine for all three models**, through the `openrouter:web_search` server tool (the `web` plugin is deprecated) with the engine set explicitly, so every model gets the same search and the setup stays fair. It blocks only the sites that hold the dataset and its gold answers: `huggingface.co`, `arxiv.org`, `github.com` and paper mirrors. It does not block fda.gov or the source documents, because finding the source is a fair win for web search. Cost: $0.007 per search, about $4 per run plus tokens. Built-in search per provider was rejected because OpenAI ignores exclude lists and Google allows no filtering.
+4. **A visual-retrieval variant** (page images) comes after 6 Nov as a comparison setup.
+5. **A dataset-OCR setup** uses the dataset's own OCR text in place of the text layer. It reads chart values the text layer misses (200 pages have 5 or more such numbers) but garbles some words and drug names. It costs one embedding run and shows what free OCR is worth.
 6. **Retrieval metrics:** plain Recall@5 and @10, capped recall R_cap@5 and @10 (BEIR's definition: divide by the smaller of k and the number of evidence pages), hit@5 and @10, MRR, and nDCG@10 with the qrels' grades as gains. Plain recall is the standard form; capped recall removes the ceiling that 42 questions with more than 5 evidence pages put on it; hit shows how often the model has any evidence. The README explains the difference.
-7. **One reasoning effort, `low`, for all answer models,** recorded in each row. Medium is the default and it caused an empty answer in testing (the reasoning used the whole token budget). Higher effort only if the metrics show reasoning failures. Temperature cannot be set on luna or haiku, so answers are not fully repeatable.
+7. **One reasoning effort, `low`, for all answer models,** recorded in each setup. Medium is the default and it caused an empty answer in testing (the reasoning used the whole token budget). Higher effort only if the metrics show reasoning failures. Temperature cannot be set on luna or haiku, so answers are not fully repeatable.
 8. **No Batch API.** It halves the cost but can take up to 24 hours, has no web search, and the whole eval budget is small.
+9. **All 182 questions stay in every setup**, including the ones the closed-book setup already answers. Then every setup is scored on the same questions and can be compared with the closed-book setup.
 
 ## Models
 
@@ -44,10 +45,13 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 
 ## Build
 
-1. **Plain Python functions on top of libraries, no RAG framework.** Docling parses and chunks, LanceDB stores and searches, and the `openai` library calls every model through OpenRouter. Re-ranking is our own call to OpenRouter's rerank endpoint, because no framework supports it. Each step is one function, so each metrics row swaps one function. No LangChain (its versions break too often) and no LlamaIndex (hidden prompts, slowing maintenance).
+1. **Plain Python functions on top of libraries, no RAG framework.** Docling parses and chunks, LanceDB stores and searches, and the `openai` library calls every model through OpenRouter. Re-ranking is our own call to OpenRouter's rerank endpoint, because no framework supports it. Each step is one function, so each setup swaps one function. No LangChain (its versions break too often) and no LlamaIndex (hidden prompts, slowing maintenance).
 2. **LangGraph is added on top later**, when a multi-step flow such as an agent needs it.
 3. **Vector database: LanceDB, embedded.** It runs inside the app's own Python process and stores the index as files, so there is no server or account. Hybrid search (vectors plus keywords) is built in.
-4. **Repo layout: flat folders, one uv project, no `src/`.** `app.py` at the root is the Streamlit entry; it lists the four pages with `st.navigation`, so file names stay lowercase (`pages/chat.py`, `documents.py`, `evaluations.py`, `about.py`). `rag/` holds the pipeline, one file per step (`parse`, `index`, `search`, `answer`, `guard`); `evals/` runs a metrics row and the judge; `results/` holds committed eval outputs as JSON, which the Evaluations page reads; `data/` holds the PDFs and labels; plus `tests/`, `docs/`, `Dockerfile` and `.env.example`. This matches the common pattern in public RAG repos: the pipeline in one package, imported by both the evals and the app.
+4. **Repo layout: flat folders, one uv project, no `src/`.** `app.py` at the root is the Streamlit entry; it lists the four pages with `st.navigation`, so file names stay lowercase (`pages/chat.py`, `documents.py`, `evaluations.py`, `about.py`). `rag/` holds the pipeline, one file per step (`parse`, `index`, `search`, `answer`, `guard`); `evals/` runs a setup and the judge; `results/` holds committed eval outputs as JSON, which the Evaluations page reads; `data/` holds the PDFs and labels; plus `tests/`, `docs/`, `Dockerfile` and `.env.example`. This matches the common pattern in public RAG repos: the pipeline in one package, imported by both the evals and the app.
+5. **All code is written with Claude Code.** Bex writes no code by hand; he makes the decisions.
+6. **The code is under the MIT licence** (`LICENSE`). The PDFs and the labels keep their own licences (see Data 1).
+7. **The repo has a `CLAUDE.md`** that tells a coding agent the rules of this repo.
 
 ## App
 
@@ -58,12 +62,14 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 5. **An Evaluations page** reads the saved eval results and shows the metrics table, a chart, and a drill-down to each question's answer, verdict and pages.
 6. **Under each chat answer, "How this answer was made"** shows the pages found and their scores, the prompt, the model, the tokens, the cost and the time.
 7. **Deploys run from GitHub Actions from day one.** Every push to `main` builds the image and deploys it to Cloud Run. GitHub signs in to Google Cloud through Workload Identity Federation, set up with the `gcloud` CLI, so no service-account key is stored anywhere. The OpenRouter key lives in Google Secret Manager, never in the image or the repo.
+8. **Answers stream word by word** in the chat. The method is not decided yet.
+9. **No screenshots or video of the app** until Bex asks for them.
 
 ## Guardrails
 
-1. **No password; strict spending limits instead.** Anyone can open the link at once, which matters when an interviewer or a client clicks it. The limits: a daily cap on the OpenRouter key (about $2 a day), at most 1–2 Cloud Run instances, caps on question and answer length, and about 20 questions per browser session. A password can be added later if strangers abuse the chat. The evals use a separate OpenRouter key, so the app's cap cannot stop a row halfway. A spent key returns HTTP 403, and the chat then shows a "daily budget used up" message.
+1. **No password; strict spending limits instead.** Anyone can open the link at once, which matters when an interviewer or a client clicks it. The limits: a daily cap on the OpenRouter key (about $2 a day), at most 1–2 Cloud Run instances, caps on question and answer length, and about 20 questions per browser session. A password can be added later if strangers abuse the chat. The evals use a separate OpenRouter key, so the app's cap cannot stop a setup halfway. A spent key returns HTTP 403, and the chat then shows a "daily budget used up" message.
 2. **"Not in the documents" means refuse.** The model answers only from the pages it found. When those pages do not support an answer, it says it could not find this in the documents and lists the closest pages. It never falls back to its own knowledge, because a confident drug answer with no source is the worst failure. The ~20 unanswerable questions measure the refusal rate.
-3. **Prompt injection: the system prompt plus a check before search.** The system prompt says to answer only about the documents, to treat page text as data, and never to reveal the prompt. Before any search, a small, cheap model labels each question as on-topic, off-topic or an injection attempt; blocked questions get a polite refusal. The 5–10 injection questions show what the check is worth. The check model is chosen later, after research. No check after the answer, because it adds a call and latency to every question.
+3. **Prompt injection: the system prompt plus a check before search.** The system prompt says to answer only about the documents, to treat page text as data, and never to reveal the prompt. Before any search, a small, cheap model labels each question as on-topic, off-topic or an injection attempt; blocked questions get a polite refusal. The 5–10 injection questions show what the check is worth. The check model is chosen later, after research. No check after the answer, for injection or for grounding, because it adds a call and latency to every question; the refusal rule and the unanswerable questions cover grounding.
 
 ## Tracking
 
@@ -75,3 +81,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
+- How answers stream: streaming is decided; the answer format that allows it is not.
+- FastAPI between the pipeline and Streamlit, or the app calling the `rag/` functions directly.
+- Whether to measure faithfulness (each claim supported by the page it cites), and how.
+- The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

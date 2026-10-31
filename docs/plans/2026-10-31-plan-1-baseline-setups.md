@@ -1,14 +1,16 @@
-# Plan 1: repo, deploy path and the four baseline rows
+# Plan 1: repo, deploy path and the four baseline setups
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Definition of Done:** a push to `main` deploys the hello-world page to a public Cloud Run URL. `results/` holds four finished rows (closed-book, naive RAG, dataset OCR, web search) for all three answer models, with judge verdicts, retrieval scores and costs. The judge's agreement with Bex's 30 hand labels is known. Every test passes in CI. Taken from the spec's goal and build steps 1–3; Bex corrects it if it is wrong.
+**Definition of Done:** a push to `main` deploys the hello-world page to a public Cloud Run URL. `results/` holds the finished results of four setups (closed-book, naive RAG, dataset OCR, web search) for all three answer models, with judge verdicts, retrieval scores and costs. The judge's agreement with Bex's 30 hand labels is known. Every test passes in CI. Taken from the spec's goal and build steps 1–3; Bex corrects it if it is wrong.
 
-**Goal:** build the data layer, the deploy path, the eval pipeline and the four rows that need no parser test.
+**Goal:** build the data layer, the deploy path, the eval pipeline and the four setups that need no parser test.
 
 **Architecture:** plain Python functions in `rag/` (dataset, parse, index, search, answer, llm) and `evals/` (run, judge, scores). The evals call the same functions the app will call. Every model call goes through `rag/llm.py`, which turns each silent OpenRouter failure into an error.
 
 **Tech stack:** Python 3.12, uv, pypdfium2 5.14, LanceDB 0.41, openai 3.41 (pointed at OpenRouter), pandas, Streamlit 1.66, pytest, Docker, Cloud Run, GitHub Actions.
+
+**Setup:** one version of the system that the evals score (the spec's metrics-table section defines it). **Done for the whole project:** `docs/definition-of-done.md`.
 
 **Spec:** `docs/specs/2026-10-29-pharma-docs-rag-design.md`. Reasons: `docs/decisions.md`. Verified API behaviour: `docs/explorations/2026-10-29-dirty-exploration/*/findings.md`.
 
@@ -18,7 +20,7 @@
 
 The spec has seven build steps. This plan covers steps 1–3, because their content is fully decided. The later steps depend on choices Bex makes along the way (the 20 test pages and their checks, the parser, the guard model, the page layouts), so each gets its own plan when its inputs exist:
 
-- **Plan 2:** the 20-page parser test, the full parse, the parser, hybrid and re-ranker rows, the guard and its score (build steps 4–5).
+- **Plan 2:** the 20-page parser test, the full parse, the parser, hybrid and re-ranker setups, the guard and its score (build steps 4–5).
 - **Plan 3:** the four app pages (build step 6).
 - **Plan 4:** the README and fixes (build step 7).
 
@@ -27,22 +29,23 @@ The spec has seven build steps. This plan covers steps 1–3, because their cont
 I recommend; Bex decides. Each item names the task it affects. I bring them one at a time.
 
 1. **Citations by source number (Task 8).** The 5 pages in the prompt can come from different documents, so a bare page number is ambiguous. Recommendation: label the pages "Source 1" to "Source 5"; the model cites those numbers; the code maps each number to its document and PDF page. The user still sees the document and PDF page. This changes the spec's `cited_pages` to `cited_sources` in the model's JSON.
-2. **Web-search row in plain text (Task 8).** Structured JSON output together with the web search tool was never tested. Recommendation: the web row asks for a plain-text answer; its citations are the returned URLs.
-3. **Blocked domains for the web row (Task 8):** `huggingface.co`, `hf.co`, `arxiv.org`, `alphaxiv.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net`.
+2. **Web-search setup in plain text (Task 8).** Structured JSON output together with the web search tool was never tested. Recommendation: the web setup asks for a plain-text answer; its citations are the returned URLs.
+3. **Blocked domains for the web setup (Task 8):** `huggingface.co`, `hf.co`, `arxiv.org`, `alphaxiv.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net`.
 4. **Judge effort `medium` (Task 10).** It is the default, the $0.001 per call estimate was measured at it, and judge accuracy matters more than its cost.
-5. **Hand labels after the naive RAG row, 15 passes and 15 fails (Task 17).** Closed-book answers are mostly fails, so a sample from that row alone would test the judge on one kind of answer. Bex labels blind: the file shows no verdict.
-6. **Added questions in the rows (Task 15).** The ~20 unanswerable questions run in the RAG rows only (closed-book and web search have no "not in the documents"). The injection questions wait for the guard score in Plan 2.
+5. **Hand labels after the naive RAG setup, 15 passes and 15 fails (Task 17).** Closed-book answers are mostly fails, so a sample from that setup alone would test the judge on one kind of answer. Bex labels blind: the file shows no verdict.
+6. **Added questions in the setups (Task 15).** The ~20 unanswerable questions run in the RAG setups only (closed-book and web search have no "not in the documents"). The injection questions wait for the guard score in Plan 2.
 7. **Book page titles (Task 13).** Book pages have no slide title. Recommendation: the last outline entry at or before the page (the section title).
 8. **Cloud Run region (Task 5):** `europe-west1`, a low-price region.
-9. **Eval key limit (Task 18):** the eval key has about $4.97 left; the four rows need about $8–10, most of it in the web row. Bex raises the key's limit to $15 in the OpenRouter dashboard before Task 18.
+9. **Eval key limit (Task 18):** the eval key has about $4.97 left; the four setups need about $8–10, most of it in the web setup. Bex raises the key's limit to $15 in the OpenRouter dashboard before Task 18.
+10. **How answers stream (Task 8).** Streaming is decided; the answer format is open. It changes choices 1 and 2.
 
 ## Cost of this plan (estimates)
 
 | Item | Cost |
 | --- | --- |
-| Closed-book row (546 answers + 546 judge calls) | about $0.60 |
-| Naive RAG row and dataset OCR row (about 606 answers + judge calls each) | about $0.70 each |
-| Web-search row (546 answers with about 2 Exa searches each) | about $5–8 |
+| Closed-book setup (546 answers + 546 judge calls) | about $0.60 |
+| Naive RAG setup and dataset OCR setup (about 606 answers + judge calls each) | about $0.70 each |
+| Web-search setup (546 answers with about 2 Exa searches each) | about $5–8 |
 | Two embedding runs | about $0.04 |
 | Cloud Run, Artifact Registry | near $0 (scaled to zero) |
 
@@ -50,7 +53,7 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 
 Two users touch this plan's output.
 
-**Bex runs a metrics row:**
+**Bex runs the eval for one setup:**
 
 1. Bex runs `uv run python -m evals.run naive_rag --limit 5` (the smoke run). He sees one line per question with the verdicts, then a summary with cost per question. Built in Task 11.
 2. Bex checks the cost and runs `uv run python -m evals.run naive_rag`. A crash or a 403 stops the run; the same command resumes it and re-runs only unfinished and failed pairs. Built in Task 11.
@@ -76,13 +79,13 @@ rag/search.py                   `search(question, table, mode)`
 rag/answer.py                   `answer(question, model, hits, web, effort)`
 evals/scores.py                 retrieval score math
 evals/judge.py                  `judge()`, hand-label sample and agreement
-evals/run.py                    metrics rows, resume, summary
+evals/run.py                    setups, resume, summary
 evals/added_questions.jsonl     unanswerable and injection questions
 evals/hand_labels.csv           Bex's 30 labels
 data/vidore_pharma/corpus_map.csv, corpus_ocr.parquet, doc_titles.csv
 data/parsed/<parser>/<doc_id>.jsonl
 data/index/<parser>.lance/
-results/<row>.json
+results/<setup>.json
 tests/test_dataset.py, test_llm.py, test_answer.py, test_scores.py, test_run.py, test_parse.py, test_search.py
 ```
 
@@ -98,13 +101,13 @@ All commands run from the repo root, `~/projects/pharma-docs-rag`.
 
 - [ ] **Step 1:** The repo `bexgboost/pharma-docs-rag` exists on GitHub with `origin` set. It is private until Bex makes it public.
 - [ ] **Step 2:** Bex runs `! gcloud auth login` and `! gcloud components update` in this session.
-- [ ] **Step 3:** Bex answers the nine choices above, one at a time.
+- [ ] **Step 3:** Bex answers the ten choices above, one at a time.
 
-### Task 1: uv project and pytest
+### Task 1: uv project, pytest, licence and CLAUDE.md
 
 **Files:**
 
-- Create: `pyproject.toml`, `.env.example`, `tests/test_smoke.py`
+- Create: `pyproject.toml`, `.env.example`, `LICENSE`, `CLAUDE.md`, `tests/test_smoke.py`
 - Modify: `.gitignore`
 
 - [ ] **Step 1: Update uv**
@@ -173,16 +176,75 @@ def test_imports():
     assert lancedb and openai and pypdfium2 and streamlit
 ```
 
-- [ ] **Step 6: Lock, install and run**
+- [ ] **Step 6: Write `LICENSE`**
+
+The standard MIT text. It covers the code only; the PDFs and the labels keep their own licences.
+
+```text
+MIT License
+
+Copyright (c) 2026 Bex Tuychiev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+- [ ] **Step 7: Write `CLAUDE.md`**
+
+````markdown
+# pharma-docs-rag
+
+A RAG system over 52 FDA presentations and 2 open-access books, built and evaluated like a production system. What to build: `docs/specs/2026-10-29-pharma-docs-rag-design.md`. Why: `docs/decisions.md`. What done means: `docs/definition-of-done.md`. The current plan: `docs/plans/`.
+
+## Rules
+
+- Bex makes every decision. Recommend, then wait for his answer. Claude Code writes all the code.
+- Run every command from the repo root with `uv run`. Run `uv run pytest -q` before every commit.
+- Every model call goes through `rag/llm.py`. Never send `temperature` or `seed`: luna and haiku reject them.
+- Every pypdfium2 call holds `rag.parse.PDFIUM_LOCK`. Parallel calls crash the whole process.
+- Page numbers are PDF pages counted from 1. Map dataset pages only through `data/vidore_pharma/corpus_map.csv`.
+- A failed call is an `error` in the results, never a pass or a fail.
+- Local GPU models: one at a time, with a memory cap and a watchdog that stops the run when free memory falls under 25%.
+- Never read `.env`; code loads it with python-dotenv. Never commit `.env`, keys, Google Cloud project IDs, or anything from a client engagement.
+- Create no cloud resource without asking Bex. Check the cost of a 5-question smoke run before a full eval run, and show Bex any run that would cost over $2.
+
+## Docs
+
+- `docs/decisions.md` is the present: when a decision changes, edit its entry in place.
+- `docs/build-log.md` is history: add dated entries at the end and never rewrite old ones.
+- Write docs in Simplified Technical English: short sentences, one idea each, active voice.
+- Never hard-wrap Markdown. Lint every changed `.md` file with `npx markdownlint-cli2`.
+- No AI attribution in commit messages.
+````
+
+Run: `npx markdownlint-cli2 CLAUDE.md`
+Expected: `0 error(s)`.
+
+- [ ] **Step 8: Lock, install and run**
 
 Run: `uv lock && uv sync && uv run pytest -q`
 Expected: `1 passed`.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 9: Commit**
 
 ```bash
-git add pyproject.toml uv.lock .env.example .gitignore tests/test_smoke.py
-git commit -m "uv project and pytest"
+git add pyproject.toml uv.lock .env.example .gitignore LICENSE CLAUDE.md tests/test_smoke.py
+git commit -m "uv project, pytest, MIT licence and CLAUDE.md"
 ```
 
 ### Task 2: the page map and the dataset OCR text
@@ -612,7 +674,7 @@ Expected: all steps green. Then run `gcloud run services describe pharma-docs-ra
 
 ---
 
-## Part B: build step 2 (model calls, judge, closed-book row)
+## Part B: build step 2 (model calls, judge, closed-book setup)
 
 ### Task 7: the OpenRouter client and its error rules
 
@@ -1087,7 +1149,7 @@ git commit -m "Retrieval scores: recall, capped recall, hit, MRR, graded nDCG"
 ```python
 """judge(question, gold, answer) → pass or fail against the gold answer.
 
-Hand-label check: `python -m evals.judge sample <row> [<row> ...]` writes evals/hand_labels.csv;
+Hand-label check: `python -m evals.judge sample <setup> [<setup> ...]` writes evals/hand_labels.csv;
 Bex fills the `label` column with pass or fail; `python -m evals.judge agree` prints the agreement.
 """
 import csv
@@ -1128,13 +1190,13 @@ def judge(question, gold, answer):
     return {"verdict": reply["verdict"], "judge_reason": reply["reason"], "judge_cost": meta["cost"]}
 
 
-def _items(row):
-    return json.loads((RESULTS / f"{row}.json").read_text())["items"]
+def _items(setup):
+    return json.loads((RESULTS / f"{setup}.json").read_text())["items"]
 
 
-def sample(rows, n=30):
+def sample(setups, n=30):
     """Half passes, half fails where possible, so the check sees both. The file shows no verdict."""
-    judged = [(r, k, i) for r in rows for k, i in _items(r).items() if i["verdict"] in ("pass", "fail")]
+    judged = [(r, k, i) for r in setups for k, i in _items(r).items() if i["verdict"] in ("pass", "fail")]
     rng = random.Random(0)
     passes = [x for x in judged if x[2]["verdict"] == "pass"]
     fails = [x for x in judged if x[2]["verdict"] == "fail"]
@@ -1143,7 +1205,7 @@ def sample(rows, n=30):
     rng.shuffle(pick)
     with LABELS.open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["row", "key", "question", "gold", "answer", "label"])
+        w.writerow(["setup", "key", "question", "gold", "answer", "label"])
         for r, k, i in pick:
             w.writerow([r, k, i["question"], i["gold"], i["answer"], ""])
     print(f"wrote {len(pick)} rows to {LABELS}")
@@ -1151,14 +1213,14 @@ def sample(rows, n=30):
 
 def agree():
     labels = list(csv.DictReader(LABELS.open()))
-    items = {r: _items(r) for r in {x["row"] for x in labels}}
+    items = {r: _items(r) for r in {x["setup"] for x in labels}}
     same = 0
     for x in labels:
-        verdict = items[x["row"]][x["key"]]["verdict"]
+        verdict = items[x["setup"]][x["key"]]["verdict"]
         if verdict == x["label"].strip().lower():
             same += 1
         else:
-            print(f"DISAGREE {x['row']} {x['key']}: judge {verdict}, Bex {x['label']}\n  Q: {x['question']}\n")
+            print(f"DISAGREE {x['setup']} {x['key']}: judge {verdict}, Bex {x['label']}\n  Q: {x['question']}\n")
     print(f"agreement: {same}/{len(labels)}")
 
 
@@ -1223,9 +1285,9 @@ Expected: FAIL, `ImportError`.
 - [ ] **Step 3: Write `evals/run.py`**
 
 ```python
-"""Run one metrics row: python -m evals.run <row> [--limit N]
+"""Run the eval for one setup: python -m evals.run <setup> [--limit N]
 
-Resumes from results/<row>.json when the settings hash matches; re-runs only unfinished pairs and pairs marked error.
+Resumes from results/<setup>.json when the settings hash matches; re-runs only unfinished pairs and pairs marked error.
 """
 import argparse
 import concurrent.futures as cf
@@ -1241,7 +1303,7 @@ from rag import answer as ans
 from rag import dataset, llm
 
 MODELS = ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5", "qwen/qwen3.8-flash"]
-ROWS = {
+SETUPS = {
     "closed_book": {"kind": "closed_book", "effort": "low"},
     "web_search": {"kind": "web", "effort": "low"},
     "naive_rag": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low"},
@@ -1251,19 +1313,19 @@ RESULTS = Path("results")
 ADDED = Path("evals/added_questions.jsonl")
 
 
-def row_hash(row):
+def setup_hash(setup):
     h = hashlib.sha256(json.dumps(
-        {"row": row, "prompt": ans.PROMPT_VERSION, "judge": [jd.JUDGE, jd.JUDGE_EFFORT, jd.JUDGE_VERSION]}, sort_keys=True
+        {"setup": setup, "prompt": ans.PROMPT_VERSION, "judge": [jd.JUDGE, jd.JUDGE_EFFORT, jd.JUDGE_VERSION]}, sort_keys=True
     ).encode())
-    if "parser" in row:
-        for f in sorted(Path("data/parsed", row["parser"]).glob("*.jsonl")):
+    if "parser" in setup:
+        for f in sorted(Path("data/parsed", setup["parser"]).glob("*.jsonl")):
             h.update(f.read_bytes())
     return h.hexdigest()[:16]
 
 
-def load_questions(row):
+def load_questions(setup):
     qs = list(dataset.questions())
-    if row["kind"] == "rag":  # "not in the documents" only exists when there are documents
+    if setup["kind"] == "rag":  # "not in the documents" only exists when there are documents
         qs += [q for q in map(json.loads, ADDED.read_text().splitlines()) if q["kind"] == "unanswerable"]
     return qs
 
@@ -1302,11 +1364,11 @@ def summarize(res):
 
 
 def run(name, limit=None):
-    row = ROWS[name]
+    setup = SETUPS[name]
     path = RESULTS / f"{name}.json"
-    h = row_hash(row)
+    h = setup_hash(setup)
     res = json.loads(path.read_text()) if path.exists() else {
-        "row": name, "settings": row, "hash": h, "prompt_version": ans.PROMPT_VERSION,
+        "setup": name, "settings": setup, "hash": h, "prompt_version": ans.PROMPT_VERSION,
         "judge": jd.JUDGE, "judge_effort": jd.JUDGE_EFFORT, "items": {}, "retrieval": {},
     }
     if res["hash"] != h:
@@ -1327,11 +1389,11 @@ def run(name, limit=None):
         if not models:
             return
         hits = None
-        if row["kind"] == "rag":
-            from rag.search import search  # here, so the closed-book and web rows do not load LanceDB
+        if setup["kind"] == "rag":
+            from rag.search import search  # here, so the closed-book and web setups do not load LanceDB
 
             try:
-                hits = search(q["question"], row["parser"], row["mode"])
+                hits = search(q["question"], setup["parser"], setup["mode"])
             except llm.CallError as e:
                 print(f"{q['query_id']}: search failed: {e}")
                 return
@@ -1342,7 +1404,7 @@ def run(name, limit=None):
                     "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
                 }
         for m in models:
-            a = ans.answer(q["question"], m, hits=hits[:5] if hits is not None else None, web=row["kind"] == "web", effort=row["effort"])
+            a = ans.answer(q["question"], m, hits=hits[:5] if hits is not None else None, web=setup["kind"] == "web", effort=setup["effort"])
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
@@ -1355,7 +1417,7 @@ def run(name, limit=None):
                 res["items"][f"{q['query_id']}|{m}"] = item
         print(f"{q['query_id']}: " + " ".join(str(res["items"][f"{q['query_id']}|{m}"]["verdict"]) for m in models))
 
-    qs = load_questions(row)[:limit]
+    qs = load_questions(setup)[:limit]
     with cf.ThreadPoolExecutor(8) as pool:
         futures = [pool.submit(one_question, q) for q in qs]
         try:
@@ -1375,10 +1437,10 @@ def run(name, limit=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("row", choices=ROWS)
+    p.add_argument("setup", choices=SETUPS)
     p.add_argument("--limit", type=int)
     a = p.parse_args()
-    run(a.row, a.limit)
+    run(a.setup, a.limit)
 ```
 
 - [ ] **Step 4: Run to see them pass**
@@ -1390,10 +1452,10 @@ Expected: all pass.
 
 ```bash
 git add evals/run.py tests/test_run.py
-git commit -m "Metrics row runner with resume and summary"
+git commit -m "Setup runner with resume and summary"
 ```
 
-### Task 12: the closed-book row
+### Task 12: the closed-book setup
 
 - [ ] **Step 1: Smoke run**
 
@@ -1413,12 +1475,12 @@ Expected: 546 items. If `errors` is above 0, run the same command again; it re-r
 
 ```bash
 git add results/closed_book.json
-git commit -m "Closed-book row"
+git commit -m "Closed-book setup"
 ```
 
 ---
 
-## Part C: build step 3 (parse, index, search, three more rows)
+## Part C: build step 3 (parse, index, search, three more setups)
 
 ### Task 13: text-layer and dataset-OCR page records
 
@@ -1813,7 +1875,7 @@ git add evals/added_questions.jsonl
 git commit -m "Unanswerable and prompt-injection questions"
 ```
 
-### Task 16: the naive RAG and dataset OCR rows
+### Task 16: the naive RAG and dataset OCR setups
 
 - [ ] **Step 1: Smoke run of each**
 
@@ -1822,18 +1884,18 @@ Expected: verdict lines and summaries with `errors` 0 and a `retrieval` block.
 
 - [ ] **Step 2: Check the cost**
 
-Expected: under $1 per row for 202 questions × 3 models. If it is over $2, stop and show Bex.
+Expected: under $1 per setup for 202 questions × 3 models. If it is over $2, stop and show Bex.
 
 - [ ] **Step 3: Full runs**
 
 Run: `uv run python -m evals.run naive_rag && uv run python -m evals.run dataset_ocr`
-Expected: 606 items each. Re-run a row while `errors` is above 0; read any that stay.
+Expected: 606 items each. Re-run a setup while `errors` is above 0; read any that stay.
 
 - [ ] **Step 4: Commit**
 
 ```bash
 git add results/naive_rag.json results/dataset_ocr.json
-git commit -m "Naive RAG and dataset OCR rows"
+git commit -m "Naive RAG and dataset OCR setups"
 ```
 
 ### Task 17: Bex's hand labels and the judge's agreement
@@ -1850,7 +1912,7 @@ Bex opens `evals/hand_labels.csv`, reads each question, gold answer and answer, 
 - [ ] **Step 3: Agreement**
 
 Run: `uv run python -m evals.judge agree`
-Expected: `agreement: N/30` and each disagreement. Show Bex. He decides whether the agreement is good enough or every row moves to `gemini-4-argon` (then: set `JUDGE`, move the results files away, re-run the rows).
+Expected: `agreement: N/30` and each disagreement. Show Bex. He decides whether the agreement is good enough or every setup moves to `gemini-4-argon` (then: set `JUDGE`, move the results files away, re-run the setups).
 
 - [ ] **Step 4: Commit**
 
@@ -1859,7 +1921,7 @@ git add evals/hand_labels.csv
 git commit -m "Bex's hand labels for the judge check"
 ```
 
-### Task 18: the web-search row
+### Task 18: the web-search setup
 
 - [ ] **Step 1: Bex raises the eval key's limit**
 
@@ -1879,7 +1941,7 @@ Expected: 546 items. Re-run while `errors` is above 0. List every item with a no
 
 ```bash
 git add results/web_search.json
-git commit -m "Web-search row"
+git commit -m "Web-search setup"
 ```
 
 ### Task 19: docs
@@ -1890,11 +1952,11 @@ git commit -m "Web-search row"
 
 - [ ] **Step 1: Build log**
 
-Add one dated entry at the end: what ran, the cost of each row, the judge agreement, and anything that broke and its fix.
+Add one dated entry at the end: what ran, the cost of each setup, the judge agreement, and anything that broke and its fix.
 
 - [ ] **Step 2: Decisions and spec**
 
-Edit in place, so each file holds one current answer: the choices Bex made at the top of this plan (citations by source number, the blocked-domain list, judge effort, book titles, the region), the added `rag/dataset.py` and `rag/llm.py`, and the hand labels moving after the naive RAG row.
+Edit in place, so each file holds one current answer: the choices Bex made at the top of this plan (citations by source number, the blocked-domain list, judge effort, book titles, the region), the added `rag/dataset.py` and `rag/llm.py`, and the hand labels moving after the naive RAG setup.
 
 - [ ] **Step 3: Lint and commit**
 
@@ -1903,6 +1965,6 @@ Expected: `0 error(s)`.
 
 ```bash
 git add docs/build-log.md docs/decisions.md docs/specs/2026-10-29-pharma-docs-rag-design.md
-git commit -m "Docs: baseline rows, costs, judge check"
+git commit -m "Docs: baseline setups, costs, judge check"
 git push
 ```
