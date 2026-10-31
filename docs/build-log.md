@@ -63,3 +63,11 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Commercial parsers score about 90 on charts (Pulse Ultra 2, LlamaParse Agentic Plus) but cost $35–130 for the corpus. Left out.
 - ParseBench rates LightOnOCR-3-0.8B higher on charts (64.7) than the 1B (57.3), so the 0.8B goes into the test.
 - Considered a vision model on the slides with Docling on the books. Rejected: one parser for the whole corpus keeps the steps simple.
+
+## 2026-10-31: A gap in the answer scores: faithfulness
+
+- Found while writing the definition of done, by comparing the spec with the first project plan (28 Oct), which listed faithfulness.
+- The spec scores an answer two ways. The judge compares it with the gold answer ("is it right?"). Citation match checks that the cited pages are evidence pages ("did it point at the right pages?"). Neither reads the cited page to see whether it says what the answer claims.
+- So an answer can pass both and still mislead. Example, made up: the gold answer is 59; the model writes "59 (Source 2)"; Source 2 is an evidence page but shows only the next year's numbers. The judge passes it, citation match counts it, and a visitor who opens the page does not find 59. The model answered from its own memory, which the refusal rule forbids, and no score caught it.
+- A faithfulness score closes the gap: split the answer into claims and check each one against the pages it cites. It also separates the two causes of a wrong answer (search found the wrong pages, or the model made something up), and it needs no gold answer, so it works on the unanswerable questions and on live chat answers.
+- How to measure it, and whether to add it, is the next decision; established tools (RAGAS, DeepEval, TruLens, the ALCE citation paper) are being checked first.
