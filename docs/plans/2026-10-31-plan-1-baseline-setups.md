@@ -100,7 +100,7 @@ All commands run from the repo root, `~/projects/pharma-docs-rag`.
 ### Task 0: Bex's steps before the build
 
 - [x] **Step 1:** The repo `bexgboost/pharma-docs-rag` exists on GitHub with `origin` set. It is private until Bex makes it public.
-- [ ] **Step 2:** Bex runs `! gcloud auth login` and `! gcloud components update` in this session.
+- [x] **Step 2:** Bex runs `! gcloud auth login` and `! gcloud components update` in this session.
 - [x] **Step 3:** Bex answers the ten choices above, one at a time.
 - [x] **Step 4:** Bex sets the eval key's limit to $20 in the OpenRouter dashboard (Settings → API Keys → the eval key → Edit). Check: `GET https://openrouter.ai/api/v1/key` shows `limit: 20`.
 
