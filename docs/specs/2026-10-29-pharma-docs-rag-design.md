@@ -169,6 +169,5 @@ If the work falls behind, the hybrid and re-ranker setups move to after 6 Nov. T
 - The parser for the full run, after the 20-page test.
 - The guard model, after research.
 - The layout inside each page.
-- FastAPI between the pipeline and Streamlit, or the app calling the `rag/` functions directly.
 - Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

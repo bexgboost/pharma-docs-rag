@@ -52,6 +52,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 5. **All code is written with Claude Code.** Bex writes no code by hand; he makes the decisions.
 6. **The code is under the MIT licence** (`LICENSE`). The PDFs and the labels keep their own licences (see Data 1).
 7. **The repo has a `CLAUDE.md`** that tells a coding agent the rules of this repo.
+8. **No FastAPI backend: the Streamlit app calls `rag/` directly.** This is the common pattern when the UI is Python (Streamlit's example apps, Google's Streamlit-on-Cloud-Run sample, Second Brain); public RAG apps add an HTTP API when the UI is JavaScript, the model runs on a separate GPU service, or the API is the product. A second scale-to-zero Cloud Run service would add a cold start to the first answer. `rag/` stays free of Streamlit code, so the app, the evals and any later API are thin layers over it. When a second client appears, FastAPI routes mount next to the UI in the same process with `st.App("app.py", routes=[...])` (Streamlit 1.57 and later).
 
 ## App
 
@@ -81,6 +82,5 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 - The parser for the full run, after the 20-page test.
 - The layout inside each page.
 - The model for the pre-search check.
-- FastAPI between the pipeline and Streamlit, or the app calling the `rag/` functions directly.
 - Whether to measure faithfulness (each claim supported by the page it cites), and how.
 - The speed target: Bex wants answers in under 1 second; what that measures and how to get close.

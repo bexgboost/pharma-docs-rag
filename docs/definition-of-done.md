@@ -36,7 +36,7 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 ## Speed (the visitor)
 
-- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 3.
+- [ ] The first words of an answer appear fast after the visitor presses Enter. Bex's target is under 1 second; what it measures and how to reach it is open question 2.
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
@@ -101,6 +101,5 @@ Everything else below may land after 6 Nov. The hybrid and re-ranker setups are 
 
 Bex decides each one; the answer moves to `decisions.md` and the plans.
 
-1. **A FastAPI backend.** The first plan had one between the pipeline and Streamlit. The spec has the app call the `rag/` functions directly. Open: which is the usual practice for a project like this.
-2. **A faithfulness score.** Nothing checks that each claim in an answer is supported by the page it cites. Open: whether to measure it, and how.
-3. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
+1. **A faithfulness score.** Nothing checks that each claim in an answer is supported by the page it cites. Open: whether to measure it, and how.
+2. **The speed target and how to reach it.** Bex wants answers in under 1 second. Open: what "under 1 second" measures, whether it is reachable with this pipeline, and which options get closest.
