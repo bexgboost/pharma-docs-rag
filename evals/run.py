@@ -1,0 +1,157 @@
+"""Run the eval for one setup: python -m evals.run <setup> [--limit N]
+
+Resumes from results/<setup>.json when the settings hash matches; re-runs only unfinished pairs and pairs marked error.
+"""
+import argparse
+import concurrent.futures as cf
+import hashlib
+import json
+import statistics
+import threading
+from pathlib import Path
+
+from evals import judge as jd
+from evals import scores
+from rag import answer as ans
+from rag import dataset, llm
+
+MODELS = ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5", "qwen/qwen3.8-flash"]
+SETUPS = {
+    "closed_book": {"kind": "closed_book", "effort": "low"},
+    "web_search": {"kind": "web", "effort": "low"},
+    "naive_rag": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low"},
+    "dataset_ocr": {"kind": "rag", "parser": "dataset_ocr", "mode": "vector", "effort": "low"},
+}
+RESULTS = Path("results")
+ADDED = Path("evals/added_questions.jsonl")
+
+
+def setup_hash(setup):
+    h = hashlib.sha256(json.dumps(
+        {"setup": setup, "prompt": ans.PROMPT_VERSION, "judge": [jd.JUDGE, jd.JUDGE_EFFORT, jd.JUDGE_VERSION]}, sort_keys=True
+    ).encode())
+    if "parser" in setup:
+        for f in sorted(Path("data/parsed", setup["parser"]).glob("*.jsonl")):
+            h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def load_questions(setup):
+    qs = list(dataset.questions())
+    if setup["kind"] == "rag":  # "not in the documents" only exists when there are documents
+        qs += [q for q in map(json.loads, ADDED.read_text().splitlines()) if q["kind"].startswith("unanswerable")]
+    return qs
+
+
+def cite_match(cited, invalid, evidence):
+    n = len(cited) + invalid
+    return None if n == 0 else sum(tuple(c) in evidence for c in cited) / n
+
+
+def _mean(xs):
+    xs = list(xs)
+    return round(statistics.mean(xs), 4) if xs else None
+
+
+def summarize(res):
+    out = {}
+    for m in MODELS:
+        its = [i for i in res["items"].values() if i["model"] == m]
+        lab = [i for i in its if i["kind"] == "labelled"]
+        judged = [i for i in lab if i["verdict"] in ("pass", "fail")]
+        out[m] = {
+            "answered": len(its),
+            "pass_rate": _mean(i["verdict"] == "pass" for i in judged),
+            "pass": sum(i["verdict"] == "pass" for i in judged),
+            "fail": sum(i["verdict"] == "fail" for i in judged),
+            "errors": sum(bool(i["error"]) or i["verdict"] == "error" for i in its),
+            "citation_match": _mean(i["citation_match"] for i in lab if i["citation_match"] is not None),
+            "refusal_rate_far": _mean(i["refused"] for i in its if i["kind"] == "unanswerable_far" and not i["error"]),
+            "refusal_rate_near": _mean(i["refused"] for i in its if i["kind"] == "unanswerable_near" and not i["error"]),
+            "cost_per_question": _mean(i["cost"] + (i["judge_cost"] or 0) for i in its if i["cost"] is not None),
+            "seconds_per_question": _mean(i["seconds"] for i in its if i["seconds"] is not None),
+        }
+    if res["retrieval"]:
+        s = [r["scores"] for r in res["retrieval"].values() if r["scores"]]
+        out["retrieval"] = {k: _mean(x[k] for x in s) for k in s[0]} if s else {}
+    return out
+
+
+def run(name, limit=None):
+    setup = SETUPS[name]
+    path = RESULTS / f"{name}.json"
+    h = setup_hash(setup)
+    res = json.loads(path.read_text()) if path.exists() else {
+        "setup": name, "settings": setup, "hash": h, "prompt_version": ans.PROMPT_VERSION,
+        "judge": jd.JUDGE, "judge_effort": jd.JUDGE_EFFORT, "items": {}, "retrieval": {},
+    }
+    if res["hash"] != h:
+        raise SystemExit(f"{path} was made with other settings ({res['hash']}, now {h}). Move it away to start over.")
+    lock = threading.Lock()
+
+    def save():
+        res["summary"] = summarize(res)
+        RESULTS.mkdir(exist_ok=True)
+        path.write_text(json.dumps(res, indent=1))
+
+    def todo(q, m):
+        i = res["items"].get(f"{q['query_id']}|{m}")
+        return i is None or i["error"] or i["verdict"] == "error"
+
+    def one_question(q):
+        models = [m for m in MODELS if todo(q, m)]
+        if not models:
+            return
+        hits = None
+        if setup["kind"] == "rag":
+            from rag.search import search  # here, so the closed-book and web setups do not load LanceDB
+
+            try:
+                hits = search(q["question"], setup["parser"], setup["mode"])
+            except llm.CallError as e:
+                print(f"{q['query_id']}: search failed: {e}")
+                return
+            found = [(x["doc_id"], x["page"]) for x in hits]
+            with lock:
+                res["retrieval"][str(q["query_id"])] = {
+                    "hits": [{k: x[k] for k in ("doc_id", "page", "rank", "distance", "bm25")} for x in hits],
+                    "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
+                }
+        for m in models:
+            a = ans.answer(q["question"], m, hits=hits[:5] if hits is not None else None, web=setup["kind"] == "web", effort=setup["effort"])
+            a.pop("prompt")
+            item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
+                    "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
+                    "verdict": None, "judge_reason": None, "judge_cost": None}
+            if a["error"]:
+                item["verdict"] = "error"
+            elif q["kind"] == "labelled":
+                item.update(jd.judge(q["question"], q["gold"], a["answer"]))
+            with lock:
+                res["items"][f"{q['query_id']}|{m}"] = item
+        print(f"{q['query_id']}: " + " ".join(str(res["items"][f"{q['query_id']}|{m}"]["verdict"]) for m in models))
+
+    qs = load_questions(setup)[:limit]
+    with cf.ThreadPoolExecutor(8) as pool:
+        futures = [pool.submit(one_question, q) for q in qs]
+        try:
+            for n, f in enumerate(cf.as_completed(futures), 1):
+                f.result()
+                if n % 10 == 0:
+                    with lock:
+                        save()
+        except llm.BudgetExhausted as e:
+            pool.shutdown(cancel_futures=True)
+            print(f"stopped: key limit reached ({e}). Raise the limit and run again to resume.")
+        finally:
+            with lock:
+                save()
+    print(json.dumps(res["summary"], indent=1))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("setup", choices=SETUPS)
+    p.add_argument("--limit", type=int)
+    a = p.parse_args()
+    run(a.setup, a.limit)
