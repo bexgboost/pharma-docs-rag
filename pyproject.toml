@@ -1,0 +1,24 @@
+[project]
+name = "pharma-docs-rag"
+version = "0.1.0"
+description = "RAG over FDA presentations and two open-access books, built and evaluated like a production system"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jiter",
+    "lancedb>=0.41",
+    "openai>=3.41",
+    "pandas",
+    "pypdfium2>=5.14",
+    "python-dotenv",
+    "streamlit>=1.66",
+]
+
+[dependency-groups]
+dev = ["pytest", "requests"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

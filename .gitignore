@@ -2,5 +2,4 @@
 .venv/
 __pycache__/
 .DS_Store
-mlruns/
-mlartifacts/
+.pytest_cache/
