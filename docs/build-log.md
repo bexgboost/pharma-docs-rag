@@ -49,3 +49,17 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Ran hands-on probes of the dataset, the PDFs, three local parsers, OpenRouter, LanceDB, Streamlit, Docker and the deploy tools before the build. Report: `explorations/2026-10-29-dirty-exploration.md`. Live OpenRouter calls cost $0.03, all with made-up questions.
 - Biggest finds: the dataset's page numbers are 0-based and its page ids are sorted as text; the two books are CC BY 4.0, not public domain; pypdfium2 crashes when threads render at once; a spent OpenRouter key returns 403, not 402; a fully quoted question breaks LanceDB's full-text search.
 - Running two parser models on the Mac's GPU at once, under memory pressure, broke the Metal compiler service until a logout or restart.
+
+## 2026-10-30: The logout during the parser probe
+
+- On 29 Oct at 20:54, Bex was logged out. The crash reports show two parser processes running on the GPU at once (11 GB and 38 GB on a 32 GB Mac). WindowServer waited on the GPU for 40 s, and the watchdog killed it, which ends the login session. The Mac did not restart. The 38 GB process was very likely Nemotron-3.5-Parse.
+- Re-ran the parsers one at a time, with a memory cap and a watchdog: no crash. LightOnOCR-3-4B took about 65 s per page on the GPU (about 41 hours for the corpus). LightOnOCR-3-1B on MLX took about 11 s per page with the same chart and table scores on 4 pages. Nemotron on the GPU hit the 11 GB cap on the first page; on CPU it takes about 4 minutes per page.
+- The community MLX copy of the 4B is broken, and the 1B copy that worked comes from an untidy repo, so the test uses weights converted from the official release.
+
+## 2026-10-31: Other parsers checked
+
+- Mistral OCR 4: ParseBench charts 2.35 (40 with its paid image descriptions), tables 73.9. It keeps charts as images. Left out.
+- Groq: no dedicated OCR model. Qwen 3.8 27B scores 69.2 on charts with thinking but 66.8 on tables, and Groq's free daily limit allows about 55 pages a day. xAI's Grok has no independent parsing scores. Both left out.
+- Commercial parsers score about 90 on charts (Pulse Ultra 2, LlamaParse Agentic Plus) but cost $35–130 for the corpus. Left out.
+- ParseBench rates LightOnOCR-3-0.8B higher on charts (64.7) than the 1B (57.3), so the 0.8B goes into the test.
+- Considered a vision model on the slides with Docling on the books. Rejected: one parser for the whole corpus keeps the steps simple.
