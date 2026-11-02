@@ -151,9 +151,30 @@ def run(name, limit=None):
     print(json.dumps(res["summary"], indent=1))
 
 
+def rejudge(name):
+    """Grade the saved answers again with the current judge; the answers stay as they are.
+
+    On a stale hash every judged answer is re-graded; after that, only judge errors. Run it again while `errors` is above 0.
+    """
+    path = RESULTS / f"{name}.json"
+    res = json.loads(path.read_text())
+    h = setup_hash(SETUPS[name])
+    # ponytail: trusts that only the judge changed since the file was made; a changed prompt or parse needs a full run
+    todo = [i for i in res["items"].values()
+            if i["kind"] == "labelled" and not i["error"] and (res["hash"] != h or i["verdict"] == "error")]
+    with cf.ThreadPoolExecutor(8) as pool:
+        for i, v in zip(todo, pool.map(lambda i: jd.judge(i["question"], i["gold"], i["answer"]), todo)):
+            i.update(v)
+    res.update(hash=h, judge=jd.JUDGE, judge_effort=jd.JUDGE_EFFORT, summary=summarize(res))
+    path.write_text(json.dumps(res, indent=1))
+    print(f"re-graded {len(todo)} answers")
+    print(json.dumps(res["summary"], indent=1))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("setup", choices=SETUPS)
     p.add_argument("--limit", type=int)
+    p.add_argument("--rejudge", action="store_true", help="grade the saved answers again with the current judge")
     a = p.parse_args()
-    run(a.setup, a.limit)
+    rejudge(a.setup) if a.rejudge else run(a.setup, a.limit)

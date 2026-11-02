@@ -13,7 +13,7 @@ from rag import llm
 
 JUDGE = "google/gemini-3.8-flash"
 JUDGE_EFFORT = "medium"  # its reasoning cannot be turned off; the effort is fixed and saved in the results
-JUDGE_VERSION = 1  # bump on any prompt change; it is part of the eval resume hash
+JUDGE_VERSION = 2  # bump on any prompt change; it is part of the eval resume hash. Re-grade saved answers: python -m evals.run <setup> --rejudge
 LABELS = Path("evals/hand_labels.csv")
 RESULTS = Path("results")
 
@@ -25,9 +25,9 @@ SCHEMA = {
 }
 
 SYSTEM = """You grade an answer to a question about FDA documents against a gold answer written by an expert.
-Return pass when the answer gives the key facts of the gold answer and contradicts none of them. Extra correct detail is fine.
+Return pass only when the answer gives every point in the gold answer and contradicts none of them. Extra correct detail is fine.
 Different wording, units or number formats are fine when the values are equal (for example, 35 per 100,000 equals 0.035%).
-Return fail when the answer misses a key fact, gives a wrong value, contradicts the gold answer, or does not answer.
+Return fail when the answer misses any point of the gold answer, gives a wrong value, contradicts the gold answer, or does not answer.
 Give a one-sentence reason."""
 
 
