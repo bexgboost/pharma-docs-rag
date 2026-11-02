@@ -80,7 +80,7 @@ def _collect(stream, on_text=None) -> dict:
             "choices": [{"finish_reason": finish, "message": {"content": text, "refusal": refusal, "annotations": notes}}]}
 
 
-def call(model, messages, *, schema=None, effort=None, max_tokens=4000, on_text=None, **extra_body):
+def call(model, messages, *, schema=None, effort=None, max_tokens=8000, on_text=None, **extra_body):
     """One streamed chat call. Returns (reply, meta, raw). Never sends temperature or seed: luna and haiku reject them.
 
     A failure inside the stream raises CallError like any other; the evals re-run failed items on resume.
@@ -91,16 +91,19 @@ def call(model, messages, *, schema=None, effort=None, max_tokens=4000, on_text=
         extra_body["provider"] = {"require_parameters": True}  # else haiku can land on an endpoint without structured outputs
     if effort:
         extra_body["reasoning"] = {"effort": effort}
-    for _ in range(5):
+    for n in range(5):
         start = time.time()
         try:
             raw = _collect(client.chat.completions.create(**body, stream=True, extra_body=extra_body), on_text)
         except openai.APIStatusError as e:
-            if _in_flight(e):
-                time.sleep(float(e.response.headers.get("retry-after", 5)))
+            if _in_flight(e) or e.status_code == 429:
+                time.sleep(float(e.response.headers.get("retry-after", 5 * 2**n)))
                 continue
             _status_error(e)
         except openai.APIError as e:  # also a broken connection or an `error` chunk mid-stream; the body names the provider
+            if isinstance(e.body, dict) and e.body.get("code") == 429:  # the provider's rate limit, sent inside the stream
+                time.sleep(5 * 2**n)
+                continue
             raise CallError(f"{type(e).__name__}: {e} {e.body or ''}".strip()) from e
         reply = check(raw, want_json=schema is not None)
         usage = raw.get("usage") or {}
@@ -111,7 +114,7 @@ def call(model, messages, *, schema=None, effort=None, max_tokens=4000, on_text=
             "seconds": round(time.time() - start, 2),
         }
         return reply, meta, raw
-    raise CallError("402 in-flight budget: still busy after 5 tries")
+    raise CallError("rate limit or in-flight budget: still busy after 5 tries")
 
 
 def embed(texts: list[str]) -> list[list[float]]:

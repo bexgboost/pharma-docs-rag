@@ -1,3 +1,4 @@
+import openai
 import pytest
 
 from rag import llm
@@ -57,3 +58,18 @@ def test_error_inside_the_stream_raises():
     raw = llm._collect([delta("Zar"), Chunk({"error": {"message": "upstream died"}, "choices": [{"delta": {}, "finish_reason": "error"}]})])
     with pytest.raises(llm.CallError, match="error in 200"):
         llm.check(raw, want_json=False)
+
+
+def test_rate_limit_inside_the_stream_is_retried(monkeypatch):
+    limited = openai.APIError("Provider returned error", request=None, body={"code": 429, "message": "Provider returned error"})
+    tries = iter([limited, limited, [delta('{"a": 1}', finish="stop")]])
+
+    def create(**kw):
+        x = next(tries)
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+    monkeypatch.setattr(llm.client.chat.completions, "create", create)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    assert llm.call("m", [], schema={"type": "object"})[0] == {"a": 1}
