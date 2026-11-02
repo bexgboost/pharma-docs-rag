@@ -25,6 +25,13 @@ def test_label_needs_every_sentence(monkeypatch):
         fa.label("q?", ["page one", "page two"], sents)
 
 
+def test_split_keeps_a_marker_after_the_period_with_its_sentence():
+    assert fa.split("Approved in 2015. (Source 4) Made by Sandoz. (Sources 1, 2)") == [
+        {"text": "Approved in 2015 (Source 4).", "cites": [4]},
+        {"text": "Made by Sandoz (Sources 1, 2).", "cites": [1, 2]},
+    ]
+
+
 def test_split_skips_page_numbers():
     assert fa.split("Approved in 2015 (Source 1, PDF page 4).")[0]["cites"] == [1]
 

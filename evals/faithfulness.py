@@ -19,7 +19,7 @@ from evals import judge as jd
 from evals.run import MODELS, RESULTS, SETUPS
 from rag import llm
 
-VERSION = 1  # bump on any prompt change; a changed version refuses to resume
+VERSION = 2  # bump on any prompt change; a changed version refuses to resume
 HAND = Path("evals/faithfulness_labels.csv")
 MARKER = re.compile(r"\(([^)]*Source[^)]*)\)")
 LABELS = ["supported", "other_page", "unsupported", "no_claim"]
@@ -54,6 +54,7 @@ def split(answer: str) -> list[dict]:
     sents = []
     for line in answer.splitlines():
         line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line)  # list markers
+        line = re.sub(r"([.!?])((?:\s*" + MARKER.pattern + r")+)", r"\2\1", line)  # "A. (Source 1) B." → "A (Source 1). B."
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", line.strip()):
             if s.strip():
                 cites = sorted({int(n) for m in MARKER.findall(s) for n in re.findall(r"\d+", re.sub(r"(?i)page\s*\d+", "", m))})  # "(Source 1, PDF page 4)" cites 1 only
@@ -67,7 +68,7 @@ def label(question, sources, sents):
     lines = "\n".join(f"{i}. {s['text']} [cites: {', '.join(map(str, s['cites'])) or 'none'}]" for i, s in enumerate(sents, 1))
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\n{pages}\n\nAnswer sentences:\n{lines}"}]
-    reply, meta, _ = llm.call(jd.JUDGE, messages, schema=SCHEMA, effort=jd.JUDGE_EFFORT, max_tokens=8000)
+    reply, meta, _ = llm.call(jd.JUDGE, messages, schema=SCHEMA, effort=jd.JUDGE_EFFORT)  # the same output limit as the judge
     ns = sorted(x["n"] for x in reply["sentences"])
     if ns != list(range(1, len(sents) + 1)):
         raise llm.CallError(f"judge labelled sentences {ns}, expected 1..{len(sents)}")
