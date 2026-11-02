@@ -159,7 +159,7 @@ def rejudge(name):
     path = RESULTS / f"{name}.json"
     res = json.loads(path.read_text())
     h = setup_hash(SETUPS[name])
-    # ponytail: trusts that only the judge changed since the file was made; a changed prompt or parse needs a full run
+    # trusts that only the judge changed since the file was made; a changed prompt or parse needs a full run
     todo = [i for i in res["items"].values()
             if i["kind"] == "labelled" and not i["error"] and (res["hash"] != h or i["verdict"] == "error")]
     with cf.ThreadPoolExecutor(8) as pool:
