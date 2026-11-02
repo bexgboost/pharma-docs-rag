@@ -80,7 +80,7 @@ def _collect(stream, on_text=None) -> dict:
             "choices": [{"finish_reason": finish, "message": {"content": text, "refusal": refusal, "annotations": notes}}]}
 
 
-def call(model, messages, *, schema=None, effort=None, max_tokens=8000, on_text=None, **extra_body):
+def call(model, messages, *, schema=None, effort=None, max_tokens=32000, on_text=None, **extra_body):
     """One streamed chat call. Returns (reply, meta, raw). Never sends temperature or seed: luna and haiku reject them.
 
     A failure inside the stream raises CallError like any other; the evals re-run failed items on resume.
