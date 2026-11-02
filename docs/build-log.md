@@ -80,6 +80,11 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Learning: OpenRouter sets an Anthropic model's reasoning budget from the output limit (`budget_tokens = max(min(max_tokens × 0.2, 128000), 1024)` at `low`). So raising the limit for qwen alone would also have changed haiku's budget in the later setups. luna's effort does not depend on the limit, and qwen does not keep to its budget.
 - Decision (Bex): make the comparison fair with one limit, 32,000 tokens, for every answer model, and re-run haiku's closed-book answers at it. haiku's reasoning budget rises from 1,024 to 6,400 tokens, so its speed numbers from 31 Oct need measuring again before the app relies on them.
 
+## 2026-11-02: Uniform titles, and the RAG setups run again
+
+- Bex accepted the titles on one condition: title case, one form, consistent. 26 of 52 changed to `Title (Year)`. 14 titles had no year; the years came from the documents (the two books' copyright pages: 2020 and 2022), the file names, or the PDF creation dates. One title looked wrong (file name 2018, title 2017), but its first page says "September 7, 2017", so it stayed.
+- Each page's text starts with its document title, and the search embeds that text, so the titles changed the pages. Re-parsing changed only the title line, on 3,180 page records across both parsers. Both RAG setups were re-indexed and re-run ($1.84). The pass rates moved within the sampling variation.
+
 ## 2026-11-02: The judge was too lenient
 
 - The reference labels on 60 answers come from Claude Opus 5.5 at xhigh reasoning, because Bex is not a pharma expert. On them the first judge rule ("gives the key facts") agreed 25/25 when the reference said pass, but only 29/35 when it said fail. Every disagreement was the judge passing an answer that missed a gold point.
@@ -87,3 +92,17 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Decision (Bex): the strict rule. The saved answers were re-graded with `--rejudge`; the answers did not change. Pass rates fell 13 to 17 points in every setup (closed-book about 20%, naive RAG 44–48%, dataset OCR 37–46%). The gain from the documents stays about 24 points.
 - The re-grade first stopped on HTTP 402: the OpenRouter account, not the key, had run out of credit. Bex added credit, and the re-grade continued with only the failed grades.
 - Found on the way: the judge has no explicit output limit, so the 32,000-token default from the answer models reached it too. The strict rule was tested and all setups were re-graded at that limit, so every grade uses the same setting.
+
+## 2026-11-02: Web search
+
+- The smoke run estimated $11.70 for the full run, against the plan's $5–8, because qwen searches 3 to 8 times per answer. Decision (Bex): no search cap, the same rule as the output limit; Bex raised the key limit from $20 to $40. The run cost $11.47.
+- Strict pass rates: luna 26.9%, haiku 32.4%, qwen 52.2%. qwen with web search is the best result of any setup so far, at 52 s and $0.041 per question. haiku did not search on 47 of 182 questions and answered from memory.
+- Leak check: no blocked site and no "vidore" URL. The one arXiv mirror hit was an unrelated statistics paper; the one Kaggle hit was an overdose-deaths dataset. 1,164 of 6,741 URLs were fda.gov PDF downloads, mostly the public source decks, so the web setup reads much the same documents as RAG.
+
+## 2026-11-02: Citation faithfulness
+
+- A trial on 20 answers found two bugs. When a marker came after the full stop ("A. (Source 1) B."), the split joined two sentences; 31 luna answers wrote markers that way. The split now moves the marker into the sentence before it, with a test. One answer ran out of the faithfulness judge's 8,000-token limit, so it now uses the 32,000-token limit of the answer judge.
+- Full runs, share of answers where every factual sentence is supported by its cited page: naive RAG luna 45.6%, haiku 42.7%, qwen 52.9%; dataset OCR luna 45.1%, haiku 45.9%, qwen 45.1%. No errors. Cost $3.34 and $3.88.
+- Learning: most failing sentences cite no source (79% on naive RAG, 72% on dataset OCR), and most of those are supported by a page the model saw. A citation to the wrong page almost never happens (0 to 3 sentences per model). The real faults are cited sentences that the page does not support: 25 to 30 per model on naive RAG, 41 to 56 on dataset OCR. Some are the model's own sums, such as "a drop of about 7.3%", which no page states.
+- On dataset OCR a cited page supports its sentence less often (84–90% against 89–94%). The likely cause is the garbled OCR text; this is not checked.
+- Checks on naive RAG: the judge flagged 19 of 20 planted errors. The miss moved a citation from one deck to another deck that shows the same chart, so the judge was right. Judged twice, 14 of 165 sentence labels and 4 of 50 verdicts changed.
