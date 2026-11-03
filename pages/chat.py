@@ -18,7 +18,7 @@ EXAMPLES = [
     "Summarize the steps involved in error reporting in ISMP's MERP.",
     "Describe the process for a biosimilar to gain approval under the 351(k) pathway.",
     "When was the opioid crisis declared a Public Health Emergency?",
-    "Which law was created due to the sulfanilamide incident?",
+    "List the key elements of the Principal Display Panel.",
 ]
 
 
