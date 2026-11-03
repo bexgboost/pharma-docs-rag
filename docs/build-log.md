@@ -108,3 +108,9 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Checks on naive RAG: the judge flagged 19 of 20 planted errors. The miss moved a citation from one deck to another deck that shows the same chart, so the judge was right. Judged twice, 14 of 165 sentence labels and 4 of 50 verdicts changed.
 - Decision (Bex): the sentence labels come from Claude Opus 5.5 at xhigh, as for the judge, because Bex is not a pharma expert. On 50 random naive RAG sentences the judge agrees 30/32 on supported and 15/18 on not. 13 of the "not" sentences cite no page, so they are easy; on the other 5 the judge agrees only 2 times. 4 of the 5 disagreements are borderline in the reference's own view. The one clear miss goes the strict way: the judge called a sentence unsupported that its page states.
 - Decision (Bex): report two sentence shares beside the answer score, cited and supported when cited, so the two faults show apart. They come from the saved labels, at no cost. Naive RAG: luna 72% and 89%, haiku 76% and 93%, qwen 82% and 93%.
+
+## 2026-11-03: The app before the parser work
+
+- Decision (Bex): the four app pages and the deploy come before the parser test, hybrid search, the re-ranker and the check before search, because the deployed chat is a 6 Nov promise. The app runs on naive RAG; the rest follows after 6 Nov.
+- Decision (Bex): haiku is the app's default model, not qwen. qwen scored 2.8 points higher on naive RAG, inside the sampling variation, at 26.6 s per question against 2.7 s.
+- haiku's speed, measured again at the 32,000-token limit on 10 questions with the search done first: the first answer word comes at a median of 3.2 s, against 2.1 s for luna. haiku used no reasoning on 161 of 202 naive RAG answers, so the delay is the provider's start time, not reasoning.
