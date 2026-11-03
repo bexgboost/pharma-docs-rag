@@ -65,3 +65,10 @@ def test_spent_key_stops_the_turn(fakes, monkeypatch):
 def test_limits_and_markdown():
     assert chat.too_long("x" * (chat.MAX_CHARS + 1)) and not chat.too_long("x" * chat.MAX_CHARS)
     assert chat.md("$5 and $6") == r"\$5 and \$6"
+
+
+def test_markers_become_badges():
+    assert chat.badges("Approved in 2015 (Source 1). Made by Sandoz (Sources 2 and 3).") == \
+        "Approved in 2015 :gray-badge[1]. Made by Sandoz :gray-badge[2] :gray-badge[3]."
+    assert chat.badges("See (Source 4, PDF page 12).") == "See :gray-badge[4]."
+    assert chat.badges("A cost (in USD) stays.") == "A cost (in USD) stays."

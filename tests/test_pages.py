@@ -1,0 +1,54 @@
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+from rag import chat, llm
+
+PAGES = Path(__file__).parent.parent / "pages"
+HIT = {"doc_id": "AAMkeynoteChoe2021", "page": 1, "rank": 1, "distance": 0.2, "bm25": None, "text": "x"}
+
+
+def page(name):
+    return AppTest.from_file(str(PAGES / f"{name}.py"), default_timeout=60)
+
+
+def fake_ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=None):
+    if history:
+        on_rewritten(question + " (full)")
+    on_pages([HIT])
+    on_answer("Approved in 2015 (Source 1).")
+    return {"question": question, "search_question": question, "model": model, "hits": [HIT], "rewrite_cost": None, "error": None,
+            "times": {"search": 0.3, "first_word": 1.0, "full_answer": 1.5},
+            "result": {"answer": "Approved in 2015 (Source 1).", "refused": False, "cited": [["AAMkeynoteChoe2021", 1]],
+                       "tokens": 900, "cost": 0.001, "prompt": [{"role": "user", "content": "x"}]}}
+
+
+def test_chat_answers_and_counts(monkeypatch):
+    monkeypatch.setattr(chat, "ask", fake_ask)
+    at = page("chat").run()
+    at.chat_input[0].set_value("When was it approved?").run()
+    assert not at.exception
+    assert len(at.session_state.turns) == 1 and at.session_state.asked == 1
+    assert any(":gray-badge[1]" in m.value for m in at.markdown)
+    at.chat_input[0].set_value("And who made it?").run()  # a follow-up, drawn after the first turn from the history
+    assert not at.exception and at.session_state.asked == 2
+
+
+def test_chat_shows_the_budget_message(monkeypatch):
+    def spent(*a, **k):
+        raise llm.BudgetExhausted("Key limit exceeded")
+
+    monkeypatch.setattr(chat, "ask", spent)
+    at = page("chat").run()
+    at.chat_input[0].set_value("q?").run()
+    assert at.error[0].value == chat.BUDGET_MESSAGE
+
+
+def test_chat_limits(monkeypatch):
+    monkeypatch.setattr(chat, "ask", fake_ask)
+    at = page("chat").run()
+    at.chat_input[0].set_value("x" * (chat.MAX_CHARS + 1)).run()
+    assert "1,000 characters" in at.warning[0].value and at.session_state.asked == 0
+    at.session_state["asked"] = chat.MAX_QUESTIONS
+    at.run()
+    assert at.chat_input[0].disabled and "limit" in at.info[0].value

@@ -1,5 +1,6 @@
 """One chat turn: rewrite a follow-up, search, answer. The Chat page draws the turn; this module holds no Streamlit code."""
 import json
+import re
 import time
 
 from rag import answer as ans
@@ -21,6 +22,17 @@ def too_long(question: str) -> bool:
 def md(text: str) -> str:
     """Model text for st.markdown: a $ would start a formula."""
     return text.replace("$", r"\$")
+
+
+MARKER = re.compile(r"\s*\(([^)]*Source[^)]*)\)")  # "(Source 1)", "(Sources 2 and 3)", "(Source 4, PDF page 12)"
+
+
+def badges(text: str) -> str:
+    """Each "(Source N)" marker as a small grey badge "N", the way the chat shows citations."""
+    def one(m):
+        ns = re.findall(r"\d+", re.sub(r"(?i)page\s*\d+", "", m.group(1)))
+        return " " + " ".join(f":gray-badge[{n}]" for n in ns) if ns else m.group(0)
+    return MARKER.sub(one, text)
 
 
 def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=None):
