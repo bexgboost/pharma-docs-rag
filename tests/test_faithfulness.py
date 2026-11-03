@@ -50,10 +50,12 @@ def test_planted_errors():
 
 def test_summary_per_model():
     m = fa.MODELS[0]
+    sup, none = {"label": "supported", "cites": [1]}, {"label": "no_claim", "cites": []}
     out = {"items": {
-        f"1|{m}": {"faithful": True, "cost": 0.004, "error": None},
-        f"2|{m}": {"faithful": False, "cost": 0.004, "error": None},
+        f"1|{m}": {"faithful": True, "cost": 0.004, "error": None, "sentences": [none, sup]},
+        f"2|{m}": {"faithful": False, "cost": 0.004, "error": None,
+                   "sentences": [{"label": "unsupported", "cites": [2]}, {"label": "other_page", "cites": []}]},
         f"3|{m}": {"error": "HTTP 500"},
     }}
     s = fa.summarize(out)[m]
-    assert s == {"faithfulness": 0.5, "checked": 2, "errors": 1, "cost": 0.008}
+    assert s == {"faithfulness": 0.5, "cited": 0.6667, "supported_when_cited": 0.5, "checked": 2, "errors": 1, "cost": 0.008}

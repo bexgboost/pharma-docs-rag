@@ -80,12 +80,21 @@ def faithful(sents) -> bool:
     return all(s["label"] in ("supported", "no_claim") for s in sents)
 
 
+def _share(n, d):
+    return round(n / d, 4) if d else None
+
+
 def summarize(out):
+    """Per model: the answer score, plus two sentence shares that split its failures: a missing citation, or a cited page that does not support the sentence."""
     s = {}
     for m in MODELS:
         its = [v for k, v in out["items"].items() if k.endswith("|" + m)]
         ok = [v for v in its if not v.get("error")]
-        s[m] = {"faithfulness": round(sum(v["faithful"] for v in ok) / len(ok), 4) if ok else None,
+        claims = [x for v in ok for x in v["sentences"] if x["label"] != "no_claim"]
+        cited = [x for x in claims if x["cites"]]
+        s[m] = {"faithfulness": _share(sum(v["faithful"] for v in ok), len(ok)),
+                "cited": _share(len(cited), len(claims)),
+                "supported_when_cited": _share(sum(x["label"] == "supported" for x in cited), len(cited)),
                 "checked": len(ok), "errors": len(its) - len(ok), "cost": round(sum(v["cost"] or 0 for v in ok), 4)}
     return s
 

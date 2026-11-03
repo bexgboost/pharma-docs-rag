@@ -16092,18 +16092,24 @@
  "summary": {
   "openai/gpt-6-luna": {
    "faithfulness": 0.451,
+   "cited": 0.7103,
+   "supported_when_cited": 0.8392,
    "checked": 153,
    "errors": 0,
    "cost": 1.063
   },
   "anthropic/claude-haiku-5.5": {
    "faithfulness": 0.4586,
+   "cited": 0.7414,
+   "supported_when_cited": 0.8801,
    "checked": 157,
    "errors": 0,
    "cost": 1.4659
   },
   "qwen/qwen3.8-flash": {
    "faithfulness": 0.4506,
+   "cited": 0.8129,
+   "supported_when_cited": 0.8969,
    "checked": 162,
    "errors": 0,
    "cost": 1.3544
