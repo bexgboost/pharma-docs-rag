@@ -83,7 +83,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 ## Tracking
 
 1. **No MLflow for now.** Each eval run's `results/*.json` file holds its settings and scores, and the Evaluations page shows them publicly, so a local tracker adds a second record that nobody else can see.
-2. **Langfuse** receives live traces from OpenRouter's Broadcast feature, with no code.
+2. **No live trace service.** Each chat answer writes one log line with its step times to the Cloud Run logs, and OpenRouter's activity log shows each call's model, tokens and cost. Langfuse was dropped (Bex, 3 Nov): it adds an account and setup that the demo does not need.
 
 ## Not decided yet
 

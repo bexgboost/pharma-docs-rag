@@ -141,7 +141,6 @@ Streamlit; `app.py` lists four pages with `st.navigation`, each `st.Page` with a
 ## Tracking
 
 - Eval runs: the `results/*.json` files only; no MLflow for now.
-- Langfuse, live traces through OpenRouter Broadcast, no code. The eval key is excluded from Broadcast.
 
 ## Secrets and boundaries
 
