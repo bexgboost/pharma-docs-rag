@@ -232,10 +232,14 @@ def sample(name, n=50):
     print(f"wrote {min(n, len(rows))} rows to {HAND}")
 
 
-def agree():
-    """Two numbers, as for the judge: when Bex says supported, how often the judge agrees; the same for not."""
+def agreement():
+    """As for the judge: when the reference says supported, how often the judge agrees; the same for not.
+
+    Returns ({side: (agree, n, low, high)}, disagreements).
+    """
     rows = list(csv.DictReader(HAND.open()))
     outs = {s: json.loads((RESULTS / f"{s}.faithfulness.json").read_text()) for s in {r["setup"] for r in rows}}
+    out, missed = {}, []
     for side in ("supported", "not"):
         mine = [r for r in rows if r["label"].strip().lower() == side]
         same = 0
@@ -244,9 +248,17 @@ def agree():
             if ("supported" if got == "supported" else "not") == side:
                 same += 1
             else:
-                print(f"DISAGREE {r['key']} sentence {int(r['n']) + 1}: judge {got}, Bex {side}\n  {r['sentence']}\n")
-        lo, hi = jd._wilson(same, len(mine))
-        print(f"Bex {side}: judge agrees {same}/{len(mine)} (95% range {lo:.0%} to {hi:.0%})")
+                missed.append(f"{r['key']} sentence {int(r['n']) + 1}: judge {got}, reference {side}\n  {r['sentence']}")
+        out[side] = (same, len(mine), *jd._wilson(same, len(mine)))
+    return out, missed
+
+
+def agree():
+    out, missed = agreement()
+    for m in missed:
+        print(f"DISAGREE {m}\n")
+    for side, (same, n, lo, hi) in out.items():
+        print(f"Reference {side}: judge agrees {same}/{n} (95% range {lo:.0%} to {hi:.0%})")
 
 
 if __name__ == "__main__":

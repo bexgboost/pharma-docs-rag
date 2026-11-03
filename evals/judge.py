@@ -66,10 +66,14 @@ def _wilson(k, n, z=1.96):
     return c - h, c + h
 
 
-def agree():
-    """Two numbers: when Bex says pass, how often the judge says pass; the same for fail."""
+def agreement():
+    """When the reference says pass, how often the judge says pass; the same for fail.
+
+    Returns ({side: (agree, n, low, high)}, disagreements). The reference labels come from a stronger model (decisions.md, Models 3).
+    """
     labels = list(csv.DictReader(LABELS.open()))
     items = {r: _items(r) for r in {x["setup"] for x in labels}}
+    out, missed = {}, []
     for side in ("pass", "fail"):
         mine = [x for x in labels if x["label"].strip().lower() == side]
         same = 0
@@ -78,9 +82,17 @@ def agree():
             if verdict == side:
                 same += 1
             else:
-                print(f"DISAGREE {x['setup']} {x['key']}: judge {verdict}, Bex {side}\n  Q: {x['question']}\n")
-        lo, hi = _wilson(same, len(mine))
-        print(f"Bex {side}: judge agrees {same}/{len(mine)} (95% range {lo:.0%} to {hi:.0%})")
+                missed.append(f"{x['setup']} {x['key']}: judge {verdict}, reference {side}\n  Q: {x['question']}")
+        out[side] = (same, len(mine), *_wilson(same, len(mine)))
+    return out, missed
+
+
+def agree():
+    out, missed = agreement()
+    for m in missed:
+        print(f"DISAGREE {m}\n")
+    for side, (same, n, lo, hi) in out.items():
+        print(f"Reference {side}: judge agrees {same}/{n} (95% range {lo:.0%} to {hi:.0%})")
 
 
 if __name__ == "__main__":
