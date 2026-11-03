@@ -114,3 +114,9 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Decision (Bex): the four app pages and the deploy come before the parser test, hybrid search, the re-ranker and the check before search, because the deployed chat is a 6 Nov promise. The app runs on naive RAG; the rest follows after 6 Nov.
 - Decision (Bex): haiku is the app's default model, not qwen. qwen scored 2.8 points higher on naive RAG, inside the sampling variation, at 26.6 s per question against 2.7 s.
 - haiku's speed, measured again at the 32,000-token limit on 10 questions with the search done first: the first answer word comes at a median of 3.2 s, against 2.1 s for luna. haiku used no reasoning on 161 of 202 naive RAG answers, so the delay is the provider's start time, not reasoning.
+
+## 2026-11-03: Cloud setup and the first deploy
+
+- The shell's default Google Cloud project was another one, with no billing. The deploy uses the project made for this repo on 29 Oct, named pharma-docs-rag; the default was not changed, and no project ID is in the repo.
+- The app runs as its own service account, which can read only the app's OpenRouter key in Secret Manager. The key went from `.env` to Secret Manager through a pipe, so it was never printed.
+- The first run failed: `astral-sh/setup-uv` publishes no `v10` tag, so the workflow pins `v10.3.3`. The second run passed the tests, built the image and deployed it. The page loads in about 0.9 s from Tashkent, and the PDFs are served from the image.
