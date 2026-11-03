@@ -1,0 +1,61 @@
+"""One chat turn: rewrite a follow-up, search, answer. The Chat page draws the turn; this module holds no Streamlit code."""
+import json
+import time
+
+from rag import answer as ans
+from rag import llm
+from rag.search import search
+
+SETUP = {"parser": "text_layer", "mode": "vector", "effort": "low"}  # naive RAG, the setup the evals chose (decisions.md, App 12)
+DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
+MAX_CHARS = 1000
+MAX_QUESTIONS = 20  # per browser session; a reload resets it, so the key's daily limit is the real limit
+BUDGET_MESSAGE = "The demo's daily budget is used up. Try again tomorrow, or see the Evaluations page."
+FAILED_MESSAGE = "Something went wrong with this answer. Please ask again."
+
+
+def too_long(question: str) -> bool:
+    return len(question) > MAX_CHARS
+
+
+def md(text: str) -> str:
+    """Model text for st.markdown: a $ would start a formula."""
+    return text.replace("$", r"\$")
+
+
+def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=None):
+    """Returns the turn: the question searched for, the 5 pages, the answer record and the time of each step in seconds.
+
+    The callbacks let the page show each step as it happens: the rewritten question (follow-ups only), the pages, the answer so far.
+    A failed call is the turn's `error`. A spent key raises llm.BudgetExhausted, so the page can show BUDGET_MESSAGE.
+    """
+    start = time.perf_counter()
+    times = {}
+    turn = {"question": question, "search_question": question, "model": model, "hits": [], "result": None,
+            "rewrite_cost": None, "error": None, "times": times}
+    try:
+        if history:  # the first question goes straight to search (decisions.md, App 13)
+            turn["search_question"], turn["rewrite_cost"] = ans.rewrite(question, history, DEFAULT_MODEL)
+            times["rewrite"] = round(time.perf_counter() - start, 2)
+            if on_rewritten:
+                on_rewritten(turn["search_question"])
+        t = time.perf_counter()
+        turn["hits"] = search(turn["search_question"], SETUP["parser"], SETUP["mode"])[:5]
+        times["search"] = round(time.perf_counter() - t, 2)
+    except llm.CallError as e:
+        turn["error"] = str(e)
+        return turn
+    if on_pages:
+        on_pages(turn["hits"])
+
+    def on_text(text):
+        if text and "first_word" not in times:
+            times["first_word"] = round(time.perf_counter() - start, 2)
+        if on_answer:
+            on_answer(text)
+
+    turn["result"] = ans.answer(turn["search_question"], model, hits=turn["hits"], effort=SETUP["effort"], on_answer=on_text)
+    turn["error"] = turn["result"]["error"]
+    times["full_answer"] = round(time.perf_counter() - start, 2)
+    print(json.dumps({"turn_times": times, "model": model}), flush=True)  # Cloud Run keeps stdout; evals/speed.py reads it
+    return turn

@@ -1,0 +1,67 @@
+import pytest
+
+from rag import answer as ans
+from rag import chat, llm
+
+HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "text": f"page {i}"} for i in range(1, 11)]
+
+
+def fake_answer(question, model, hits=None, effort="low", on_answer=None):
+    fake_answer.question, fake_answer.hits = question, hits
+    on_answer("Zarxio")
+    on_answer("Zarxio was approved in 2015 (Source 1).")
+    return {"answer": "Zarxio was approved in 2015 (Source 1).", "refused": False, "cited": [["d1", 1]], "error": None,
+            "cost": 0.001, "tokens": 50, "prompt": []}
+
+
+@pytest.fixture
+def fakes(monkeypatch):
+    monkeypatch.setattr(chat, "search", lambda q, table, mode: HITS)
+    monkeypatch.setattr(ans, "answer", fake_answer)
+    monkeypatch.setattr(ans, "rewrite", lambda q, history, model: (f"full: {q}", 0.0002))
+
+
+def test_first_question_goes_straight_to_search(fakes):
+    seen, text = [], []
+    turn = chat.ask("When was Zarxio approved?", [], chat.DEFAULT_MODEL, on_pages=seen.append, on_answer=text.append)
+    assert turn["search_question"] == "When was Zarxio approved?" and "rewrite" not in turn["times"]
+    assert seen == [HITS[:5]] and fake_answer.hits == HITS[:5]
+    assert text[-1] == "Zarxio was approved in 2015 (Source 1)."
+    assert turn["times"]["first_word"] <= turn["times"]["full_answer"] and turn["error"] is None
+
+
+def test_follow_up_is_rewritten_before_search(fakes):
+    turn = chat.ask("and in 2019?", [("q1", "a1")], chat.DEFAULT_MODEL)
+    assert turn["search_question"] == fake_answer.question == "full: and in 2019?"
+    assert turn["rewrite_cost"] == 0.0002 and "rewrite" in turn["times"]
+
+
+def test_on_rewritten_gets_the_rewrite_only_on_a_follow_up(fakes):
+    seen = []
+    chat.ask("When was Zarxio approved?", [], chat.DEFAULT_MODEL, on_rewritten=seen.append)
+    assert seen == []  # no history, no rewrite, no call
+    chat.ask("and in 2019?", [("q1", "a1")], chat.DEFAULT_MODEL, on_rewritten=seen.append)
+    assert seen == ["full: and in 2019?"]
+
+
+def test_failed_search_is_an_error_not_a_crash(fakes, monkeypatch):
+    def boom(*a):
+        raise llm.CallError("HTTP 500")
+
+    monkeypatch.setattr(chat, "search", boom)
+    turn = chat.ask("q?", [], chat.DEFAULT_MODEL)
+    assert turn["error"] == "HTTP 500" and turn["result"] is None
+
+
+def test_spent_key_stops_the_turn(fakes, monkeypatch):
+    def spent(*a):
+        raise llm.BudgetExhausted("Key limit exceeded")
+
+    monkeypatch.setattr(chat, "search", spent)
+    with pytest.raises(llm.BudgetExhausted):
+        chat.ask("q?", [], chat.DEFAULT_MODEL)
+
+
+def test_limits_and_markdown():
+    assert chat.too_long("x" * (chat.MAX_CHARS + 1)) and not chat.too_long("x" * chat.MAX_CHARS)
+    assert chat.md("$5 and $6") == r"\$5 and \$6"
