@@ -98,3 +98,21 @@ def answer(question, model, hits=None, web=False, effort="low", on_answer=None):
         invalid_citations=sum(not 1 <= n <= len(hits) for n in nums),
     )
     return result
+
+
+# Not part of PROMPT_VERSION: the evals have no follow-up questions
+REWRITE_SYSTEM = """You turn the last question of a chat about FDA documents into one full question that needs no chat to understand.
+Use the names, drugs, years and topics from the chat that the last question refers to. Keep its meaning. Do not answer it.
+If the last question is already complete, return it unchanged. Return only the question."""
+
+
+def rewrite(question, history, model):
+    """A follow-up ("and in 2019?") becomes a full question before search. `history` holds (question, answer) pairs.
+
+    No reasoning is requested, so haiku does not reason (decisions.md, App 13). Returns (question, cost).
+    """
+    chat = "\n\n".join(f"Question: {q}\nAnswer: {a}" for q, a in history[-3:])
+    messages = [{"role": "system", "content": REWRITE_SYSTEM},
+                {"role": "user", "content": f"Chat so far:\n{chat}\n\nLast question: {question}"}]
+    text, meta, _ = llm.call(model, messages, max_tokens=300)
+    return text.strip(), meta["cost"]

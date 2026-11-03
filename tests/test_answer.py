@@ -78,3 +78,12 @@ def test_call_error_becomes_error_field(monkeypatch):
     monkeypatch.setattr(llm, "call", boom)
     r = ans.answer("q?", "m", hits=HITS)
     assert r["error"] == "finish_reason length" and r["answer"] is None
+
+
+def test_rewrite_sends_the_chat_and_returns_the_question(monkeypatch):
+    monkeypatch.setattr(llm, "call", fake_call(" How many ANDAs did FDA approve in 2019?\n"))
+    q, cost = ans.rewrite("and in 2019?", [("How many ANDAs did FDA approve in 2018?", "781 (Source 1).")], "m")
+    assert q == "How many ANDAs did FDA approve in 2019?" and cost == 0.0001
+    sent = fake_call.messages[1]["content"]
+    assert "approve in 2018" in sent and sent.endswith("Last question: and in 2019?")
+    assert "schema" not in fake_call.kw and "effort" not in fake_call.kw  # plain text, no reasoning request
