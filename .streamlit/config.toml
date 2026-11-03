@@ -3,3 +3,4 @@ enableStaticServing = true
 
 [client]
 toolbarMode = "viewer"
+showErrorDetails = "none"

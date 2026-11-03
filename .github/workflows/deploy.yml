@@ -33,4 +33,4 @@ jobs:
           project_id: ${{ vars.GCP_PROJECT }}
           image: ${{ env.IMAGE }}
           # the app's own key, with its daily limit; the eval key never leaves the laptop
-          flags: --session-affinity --timeout=3600 --max-instances=2 --allow-unauthenticated --set-secrets=OPENROUTER_API_KEY=openrouter-app-key:latest --service-account=app-runtime@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com
+          flags: --session-affinity --timeout=3600 --max-instances=2 --allow-unauthenticated --set-secrets=OPENROUTER_API_KEY=openrouter-app-key:latest --service-account=app-runtime@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com --memory=2Gi
