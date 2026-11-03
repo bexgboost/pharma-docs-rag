@@ -25,3 +25,12 @@ def test_dataset_ocr_records_match_the_map():
     recs = parse.parse("final_ce_dental_caries", "dataset_ocr")
     assert len(recs) == len(parse.parse("final_ce_dental_caries", "text_layer"))
     assert all(r["parser"] == "dataset_ocr" for r in recs)
+
+
+def test_page_image_is_a_jpeg_of_the_asked_width():
+    import io
+
+    from PIL import Image
+
+    img = Image.open(io.BytesIO(parse.page_image("AAMkeynoteChoe2021", 1)))
+    assert img.format == "JPEG" and abs(img.width - 800) <= 1

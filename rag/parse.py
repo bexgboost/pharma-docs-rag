@@ -1,6 +1,7 @@
 """parse(doc_id, parser) → one record per PDF page. Run: python -m rag.parse <parser>"""
 import ctypes
 import functools
+import io
 import json
 import re
 import sys
@@ -17,6 +18,20 @@ from rag import dataset
 PDFIUM_LOCK = threading.Lock()
 PARSED = Path("data/parsed")
 GENERIC = re.compile(r"^(slide( number)? \d+|powerpoint presentation)?$", re.I)
+
+
+@functools.lru_cache(maxsize=256)
+def page_image(doc_id, page, width=800) -> bytes:
+    """One PDF page (counted from 1) as JPEG bytes, `width` pixels wide, for the app. 256 pages take about 30 MB."""
+    with PDFIUM_LOCK:
+        pdf = pdfium.PdfDocument(dataset.pdf_path(doc_id))
+        p = pdf[page - 1]
+        img = p.render(scale=width / p.get_width()).to_pil().convert("RGB")
+        p.close()
+        pdf.close()
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=85)
+    return buf.getvalue()
 
 
 def clean(text: str) -> str:
