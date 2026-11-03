@@ -1,0 +1,1290 @@
+setup,key,n,question,sentence,cited_pages,label
+naive_rag,296|qwen/qwen3.8-flash,0,What were the strengths available for Olmesartan Medoxomil pills in the 2017 fiscal year?,"In FY2017, Olmesartan Medoxomil tablets were listed with strengths of 5 mg, 20 mg, and 40 mg (Source 1).","[Source 1]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 19 | FY2017 - Notable ANDA Approvals
+
+19
+FY2017 - Notable ANDA Approvals 
+Generic Name Reference Listed Drug
+Olmesartan Medoxomil Tablets, 5 mg, 20mg, and 40 mg Benicar Tablets 
+Quetiapine Fumarate Extended-release Tablets, 50 mg, 150 mg, 200 mg, 300 mg, 
+400 mg
+Seroquel XR Tablets
+Dexlansoprazole Delayed-release Capsules, 60 mg Dexilant Capsules
+Atomexetine Capsules, 10 mg, 18 mg, 25 mg, 40 mg, 60 mg, 80 mg, and 100 mg Strattera Capsules
+Mesalamine Delayed-release Tablets USP, 1.2 g, and 800 mg Lialda and Asacol HD Delayedrelease Tablets
+Emtricitabine and Tenofovir Disoproxil Fumarate Tablets, 200 mg/300 mg Truvada Tablets
+Sevelamer Carbonate Tablets, 800 mg; Powder for Oral Suspension, 0.8 g and 2.4 g 
+Pouches 
+Renvela Tablets and Powder for 
+Oral Suspension
+Prasugrel Tablets, 5 mg, 10 mg Effient Tablets 
+Isoproterenol Hydrochloride Injection, USP 0.2 mg/mL and 1 mg/5 mL (0.2 mg/mL) 
+(single-dose vials)
+Isuprel Injection 
+Ezetimibe and Simvastatin Tablets, 10mg/10mg, 10mg/20mg, 10mg/40mg, 
+10mg/80mg
+Vytorin Tablets 
+Oseltamivir Phosphate for Oral Suspension, 6 mg (base)/mL Tamiflu for Oral Suspension",supported
+naive_rag,290|qwen/qwen3.8-flash,12,How does the European Patent Office handle CRISPR-related patents?,The opponents successfully argued that the EPO was competent to decide priority under Article 87 of the European Patent Convention and that the applicant or applicants must be the same as in the original filing (Source 4).,"[Source 4]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 123 | Access to CRISPR Genome Editing Technologies: Patents, Human Rights and the Public Interest > 5 Patenting the CRISPR-Cas9 Genome Editing Breakthrough
+
+The University of California’s claims had been based on inventions made by
+Doudna, Charpentier and their collaborators. As discussed above, their breakthrough
+research in 2012 had demonstrated that CRISPR-Cas9 can be used to cut and
+(possibly) edit DNA in vitro. However, the USPTO decided that this did not extend
+to editing genomes in advanced, or eurkaryotic cells, and as such the Broad
+Institute’s invention was not obvious having regard to the prior art.
+Though the PTAB did not cancel or finally refuse any claims when terminating
+the interference, its decision triggered speculation that UC might eventually take
+U.S. rights to use in prokaryotes, with Broad taking them in eukaryotes.
+The equivalent application by the Broad Institute for European patent was filed at
+the European Patent Office (EPO) but, on 23 March 2018, the EPO Opposition
+Division (OD) found that the priority claim is not valid and revoked the patent for
+lack of novelty. The case was then referred to the EPO Board of Appeal (BoA),
+which issued its preliminary comments in preparation for Oral Proceedings on
+4 November 2019 (T 0844/18).
+The key issues for the Oral Proceedings were whether the priority claim of the
+Broad Institute patent EP2771468 was valid and whether the EPO had the power to
+decide on entitlement to priority. The patentees appealed the OD Decision and the
+Oral Proceedings before EPO Board of Appeal 3.3.08 on this critical issue commenced on 13 January 2020.
+The opponents to the Broad Institute argued successfully that the EPO is competent to priority and bound to do so by Article 87 of the European Patent Convention (EPC), and that the OD decision was in line with the large body of EPO case law
+on priority. The EPO case law provides that the right to claim priority from an earlier
+application according, as set out in Article 87 EPC which itself is derived from
+Article 4 of the Paris Convention on the Protection of Industrial Property (1967), is
+afforded to the applicant of the earlier application and to no other party. As such, the
+applicant (or applicants) must be the same as the original filing. The Broad Institute's
+European patent EP2771468 was based on a Patent Cooperation Treaty (PCT) filing
+(WO2014204729) claiming priority from a number of US provisional applications.
+One of the US provisionals named an inventor-applicant who was not named on the
+PCT application.
+The two earliest priority documents that the Broad Institute was seeking to rely on
+at the EPO from 12 December 2012 and 2 January 2013 named Luciano Marraffini
+of Rockefeller University as an inventor-applicant. Marraffini was not an applicant
+on the later patent and had not assigned priority rights to the Broad Institute. In fact,
+until mid-2017 the Broad Institute and Rockefeller University were in an
+inventorship dispute over a number of early CRISPR patents.46 The ‘468 patent
+was thus revoked in view of an invalid priority claim.
+46Allen & Overy, Broad Institute CRISPR-Cas9 Patent Revoked in Europe, https://www.
+allenovery.com/en-gb/global/news-and-insights/publications/broad-institute-crispr-cas9-patentrevoked-in-europe.
+Access to CRISPR Genome Editing Technologies: Patents, Human Rights and... 115",supported
+naive_rag,190|qwen/qwen3.8-flash,1,What are the key steps in the FDA’s KickStart program for supporting first-time users in nonclinical data submission?,"The service is offered by OCS to Pharm/Tox reviewers for their applications, and it is provided when the study has been loaded into Janus Nonclinical and the reviewer requests the service.",(no source cited),not
+naive_rag,260|openai/gpt-6-luna,3,Limitations of Fairness-based arguments versus collective harm models.,"This approach can directly frame avoidable antimicrobial overuse or misuse as contributing to harm, but Cripps’ and Parfit’s versions have demanding knowledge conditions that the text suspects are not currently met for antimicrobial resistance (Sources 1, 2).","[Source 1]
+# Ethics and Drug Resistance: Collective Responsibility for Global Public Health (2020) | PDF page 392 | Chapter 23: Antimicrobial Footprints, Fairness, and Collective Harm > 23.5 The Collective Harm Argument
+
+385
+discourse than the problem of climate change and carbon footprint reductions, for 
+instance.
+Cripps’ criteria are clearly modelled on Derek Parfit’s (1984) conditions for collectively doing wrong or harming others. He, too, relies on an epistemic condition 
+that is – currently – unlikely to be met where antimicrobial resistance is concerned:
+(C12) When (1) the outcome would be worse if people suffered more, and (2) each of the 
+members of some group could act in a certain way, and (3) they would cause other people 
+to suffer if enough of them act in this way, and (4) they would cause these people to suffer 
+most if they all act in this way, and (5) each of them both knows these facts and believes
+that enough of them will act in this way, then (6) each of them would be acting wrongly if 
+he acted in this way. (p. 81, my emphasis in bold)
+According to both Cripps and Parfit, then, we only act wrongly if we know about 
+the effects of our own antimicrobial overuse or misuse and we are aware that enough 
+others are engaged in this practice. Consequently, public awareness campaigns 
+would make it the case that Cripps’ and Parfit’s conditions are met. Public knowledge – which obtains where most people know some proposition to be true and most 
+people know that most people know – would turn harmless actions into harm. But 
+still, on their accounts there is – currently – no harm or wrongdoing committed by 
+many if not most of those who contribute to antimicrobial resistance. Also, for 
+Cripps, weakly collective responsibility does not imply that any individual has 
+direct duties to avert the (aggregate) harm. Instead such duties fall to the group, first 
+and foremost. That is, even if we were collectively responsible for antimicrobial 
+resistance we would not be required to individually reduce our antimicrobial footprint on her account.
+Let me now turn to Judith Lichtenberg, who combines the unfairness argument 
+and the argument from aggregate harm (2010): If we knowingly contribute to harms 
+that “depend on the joint effects of many people’s actions” (p. 568) we accept that 
+if a sufficient number of other persons act in the same way, these harms will occur. 
+She thinks that to do so is wrong because it means to act unfairly: “In the case of 
+aggregate harms, doing the right thing involves an appeal to the unfairness of acting 
+inconsistently with how one thinks others ought to act.” (2010: 569). As I understand Lichtenberg, contributing to aggregate harms is not intrinsically wrong, but is 
+wrong because it cannot be justified in rule-consequentialist terms or by way of 
+universalizing. Similar to Cullity, she argues that the wrongness lies in exempting 
+oneself from a rule that one should accept as morally optimal.
+Note that Lichtenberg’s account is more demanding than Cripps’ and Parfit’s 
+because it does not have as strong a knowledge condition. For the wrongness of 
+contributing it does not matter whether or not an individual agent knows that enough 
+others will perform the same action and harm will be thus caused in aggregation. It 
+suffices for the individual to know that collectively we should adopt a rule prohibiting such actions. This is a more demanding account because it seems to require us 
+(pro tanto, at least) to individually refrain from doing what is collectively suboptimal. As I understand it, Lichtenberg’s rule, if applied to antimicrobial footprint 
+reductions, would imply that avoidable antimicrobial overuse and misuse are 
+instances of harming, from which we (pro tanto) ought to abstain.
+23 Antimicrobial Footprints, Fairness, and Collective Harm
+
+[Source 2]
+# Ethics and Drug Resistance: Collective Responsibility for Global Public Health (2020) | PDF page 391 | Chapter 23: Antimicrobial Footprints, Fairness, and Collective Harm > 23.5 The Collective Harm Argument
+
+384
+to have been recommended by an authoritative, politically neutral global body such 
+as the WHO or other expert panels? According to WHO, its Global Strategy for 
+Containment of Antimicrobial Resistance report is the result of expert consultation, 
+workshops and consensus meetings. It is doubtful that this is the kind of procedure 
+Cullity had in mind. Moreover, even though the panel has made recommendations 
+for individual behaviour change, it has not in fact proposed an outright ‘scheme’ for 
+individual participation with clearly defined roles and contributory actions. For both 
+of these reasons, it does not constitute the kind of collective agreement that gives 
+potentially binding reasons to individual agents. In sum, the argument put forward 
+by Cullity cannot support the idea that individuals ought to take on a share in reducing antimicrobial resistance as a matter of fairness.
+A different and more promising approach might be built on an argument that 
+antibiotic overuse or misuse is a way of wronging others in that it harms those who 
+suffer its consequences. This argument relies on a notion of ‘collective’ harm – a 
+relatively new concept that is increasingly gaining traction.
+23.5  The Collective Harm Argument
+According to Elizabeth Cripps (2011), individual agents can be collectively responsible for harm brought about by their aggregate individual actions in some cases:
+a person becomes one of a group collectively responsible for harm once her contribution 
+exceeds the amount such that, were everyone contributing only to that level, there would be 
+no harm (p. 181)
+In order for a person to be thus responsible for harm, certain conditions have 
+to be met:
+1. “individuals acted in ways which, in aggregate, caused harm, and which they 
+were aware (or could reasonably be expected to have foreseen) would, in aggregate, cause harm (although each only intentionally performed his own act);
+2. they were all aware (or could reasonably expected to have foreseen) that there 
+were enough others similarly placed (and so similarly motivated to act) for the 
+combined actions to bring about the harm; and
+3. the harm was collectively avoidable: by acting otherwise (which they could reasonably have done), the individuals making up the putative group could between 
+them have avoided the harm.” (pp. 174f)
+The crucial point to be noted is that in order to be weakly collective responsible
+(as Cripps puts it) for harm, individuals need to know (or be in a position to foresee) 
+two things: (i) that if enough other people did what they do it will cause harm, and 
+(ii) that there are enough other people doing what they do.
+Whether or not a large enough number of people are in this position vis-à-vis 
+antimicrobial resistance is an empirical question. However, I suspect that these epistemic conditions are not met when it comes to our antimicrobial footprint. The 
+problem of antimicrobial resistance has much less presence in the media and public 
+A. Schwenkenbecher",supported
+naive_rag,331|openai/gpt-6-luna,1,Was competition law in TRIPS initially associated with technology transfer?,"The source says competition law in TRIPS was initially associated with technology transfer, particularly in licensing agreements (Source 1).","[Source 1]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 285 | Intellectual Property Rights (IPRs), Competition Law and Excessive Pricing of Medicines > 2 TRIPS and Competition Policy: Orientations and Enforcement Trends in the Pharmaceutical Sector > 2.2 TRIPS and Competition Law: Competition Law as Flexibility Tool
+
+managed to have provisions on competition law included in order to mitigate
+potential abuses in the exercise of IPRs.
+Initially, competition law in TRIPS was associated with technology transfer.7 In
+licensing agreements, competition law was considered as an instrument that protects
+the weaker licensee party against potential abuses of the IP right holder. As a
+consequence, TRIPS provides a detailed treatment of anticompetitive practises in
+licensing agreements.8
+The reach of TRIPS competition related provisions is, however, not only limited
+to technology transfer. In additional to facilitating technology transfer, TRIPS
+competition related provisions can be read as an innovation policy tool.9
+With regards to access to pharmaceuticals/medical products, TRIPS competitionrelated provisions may also be used as an access to medicines tool. This approach is
+proven by the increased reliance on competition law in the pharmaceutical industry
+since the entry into force of the TRIPS agreement.10 Competition enforcement is a
+complement to the IP flexibilities11 stricto sensu.
+TRIPS does not create a binding international framework that obliges signatory
+members to apply competition law to IP-related restrictions of competition. The
+effectiveness of using competition law as a flexibility tool in the pharmaceutical
+sector depends on the institutional framework of each country. Unlike in IP law,
+there is no binding multilateral instrument that regulates competition law.12 The use
+of competition law as a flexibility tool is optional. Member States are given leeway
+to define their own policies when it comes to applying their competition law to
+IP-related restrictions.
+This situation creates an imbalance from an international perspective. On the one
+hand, there is a harmonization, from the top, of the protection of IPRs. On the other
+hand, the use of competition law is ‘deregulated’ and left to the choice of each
+member to define its own policy. This “deregulation” of competition law enforcement has consequences, especially for developing countries, when applying competition law in the pharmaceutical sector.
+7
+Ullrich (2005), pp. 727–756. 8
+Article 40 TRIPS reads: “1. Members agree that some licensing practices or conditions pertaining
+to intellectual property rights which restrain competition may have adverse effects on trade and may
+impede the transfer and dissemination of technology.
+2. Nothing in this Agreement shall prevent Members from specifying in their legislation
+licensing practices or conditions that may in particular cases constitute an abuse of intellectual
+property rights having an adverse effect on competition in the relevant market. As provided above, a
+Member may adopt, consistently with the other provisions of this Agreement, appropriate measures
+to prevent or control such practices, which may include for example exclusive grantback conditions,
+conditions preventing challenges to validity and coercive package licensing, in the light of the
+relevant laws and regulations of that Member”. 9
+Bakhoum and Gallego (2016). 10See infra, enforcement trends in the pharmaceuticals sector. See also, European Commission
+(2009–2017) https://ec.europa.eu/competition/sectors/pharmaceuticals/report2019/report_en.pdf. 11See, Berger (2006), p. 182. 12Drexl (2004), pp. 419–457.
+280 M. Bakhoum",supported
+naive_rag,325|openai/gpt-6-luna,0,Explain the role of verification systems under the DSCSA to maintain drug supply chain security and the role of visual representations in supporting compliance and public confidence.,"Under the DSCSA, verification systems support supply-chain security by enabling package-level verification using a product identifier.",(no source cited),not
+naive_rag,300|anthropic/claude-haiku-5.5,3,Are antibiotics used excessively in farming operations in Vietnam?,Excessive use is therefore not confirmed for Vietnam.,(no source cited),not
+naive_rag,257|qwen/qwen3.8-flash,3,Explain how the FDA is modernizing drug development and manufacturing.,"The program modernization includes scientific leadership, integrated assessment, benefit-risk monitoring, managing talent, operational excellence, and knowledge management to make reviews more rigorous, efficient, consistent, and predictable (Source 1).","[Source 1]
+# CDER New Drugs Program Update (2019) | PDF page 26 | New Drugs Regulatory Program Modernization
+
+We will grow our scientific expertise and clarify pathways to regulatory approval.
+• Expanding the armamentarium to address unmet medical needs is an important part of our public health mission.
+• Towards that end, we will proactively collaborate with academic medical scientists and patient/disease advocates, 
+evaluate scientific gaps, and strategically foster drug development.
+Scientific 
+Leadership
+We will critically, collaboratively and consistently assess whether information in submissions meets statutory 
+and regulatory requirements.
+• We will take a new approach to document our assessments, developing a more integrated, cross-disciplinary 
+document to foster collaboration and reduce redundant information.
+• Our assessments will be rigorous, risk-based, and clinically relevant; focus on the key issues; and incorporate the 
+patient perspective.
+Integrated 
+Assessment
+We will establish a unified post-market safety surveillance framework.
+• To effectively protect the American public, we will systematically monitor the benefits and risks of approved drugs 
+across their lifecycles. 
+Benefit-Risk 
+Monitoring
+We will attract, develop, and retain outstanding people.
+• We will use 21st Century Cures Act authorities to recruit and retain technical, scientific and professional experts, and 
+eliminate our backlog of vacant positions.
+Managing 
+Talent
+We will have a dedicated focus on operational excellence.
+• We will enhance our ability to address OND’s large volume workload through greater process standardization and 
+better defined roles and responsibilities.
+• This will improve operational efficiency and enable our scientists to focus on science, not ancillary tasks.
+Operational 
+Excellence
+We will facilitate knowledge management.
+• Vast and diverse information is submitted to and generated by the New Drugs Regulatory Program.
+• We will make it easy for our staff to find and use scientific and regulatory precedents.
+• This will reduce manual work time, increase the speed and efficiency of submission assessment, and increase the 
+consistency and predictability of regulatory decision-making. 26
+Knowledge 
+Management
+26
+New Drugs Regulatory Program 
+Modernization
+Objectives Guiding principles for modernizing the new drugs regulatory program",supported
+naive_rag,320|anthropic/claude-haiku-5.5,1,Summarize the benefits of the FDA's REMS program and why it was needed.,They state that a shared system REMS can reduce burden on the healthcare system (Source 2).,"[Source 2]
+# CDER Office of Surveillance and Epidemiology Update (2018) | PDF page 29 | Development of a Shared System REMS
+
+29
+Development of a Shared System REMS
+• This draft guidance is meant to enhance clarity 
+and transparency of the development process 
+for shared system REMS, specifically it:
+– Provides recommendations for industry on the 
+development of a shared system REMS for 
+multiple prescription drug products, including 
+biological products 
+– Provides information about the benefits of shared 
+system REMS
+– Describes situations in which a shared system is 
+not required under the statute, but the Agency 
+may encourage manufacturers to develop one to 
+reduce burden on the healthcare system",supported
+naive_rag,283|anthropic/claude-haiku-5.5,4,What is the purpose of the simplified ts.xpt file?,It can also be used to communicate the intended use of simplified ts.xpt files in the Study Data Standardization Plan (Source 5).,"[Source 5]
+# CDISC-SEND Common Issues and CDER Policy Updates (2020) | PDF page 47 | Q: Study Data Standardization Plan (SDSP) Use?
+
+10
+Q: Study Data Standardization Plan (SDSP) Use?
+A: The SDSP is used during development to communicate the intent 
+to submit SEND datasets for completed, ongoing, and planned 
+studies. It allows for the identification of potential data 
+standardization issues and timely discussion with the review division, 
+if needed.
+Ideally it is provided in the early stages of the application and may be 
+updated as clinical development progresses.
+It can also be used to communicate the intended use of simplified 
+ts.xpt files.",supported
+naive_rag,2054|anthropic/claude-haiku-5.5,3,"
+Explain how the research partnership of CERSI aids in the regulation of 503B bulk lists, and how this list impacts the exemptions for compounded drugs.
+",Limiting the list to substances with a clinical need reduces patient exposure to drugs not demonstrated to be safe and effective and preserves incentives for sponsors to invest in research needed for FDA approval (Source 4).,"[Source 4]
+# FDA Update on Drug Compounding (2018) | PDF page 24 | Bulks Provisions under Section 503B
+
+Bulks Provisions under Section 503B • Bulk drug substances used in compounding under section 503B must either:
+• Appear on a list established by FDA identifying bulk drug substances for which there is a clinical 
+need (“bulks list”), or
+• The drug compounded from such bulk drug substance must appear on the drug shortage list at 
+the time of compounding, distribution, and dispensing. 
+• In March 2018, FDA published the draft guidance, titled Evaluation of Bulk Drug Substances Nominated 
+for Use in Compounding Under Section 503B
+• The draft guidance describes the criteria it intends to apply to evaluate whether there is a clinical 
+need for outsourcing facilities to compound with nominated bulk drug substances.
+• Limiting the 503B list to substances for which there is a clinical need:
+– Reduces patient exposure to drugs that have not been demonstrated to be safe and effective to those 
+situations in which the drug is necessary for patient treatment
+– Preserves incentives for sponsors to invest in the research and testing required to obtain FDA approval",supported
+naive_rag,249|anthropic/claude-haiku-5.5,0,How does the FDA's Quality Management Maturity (QMM) framework aim to transform pharmaceutical manufacturing?,"The documents do not fully describe how QMM transforms pharmaceutical manufacturing, but they indicate its aims: it is a measure of the consistency, reliability, and robustness of business processes that achieve quality policies and objectives, with a focus on continual improvement (Source 1).","[Source 1]
+# PDA/FDA Joint Regulatory Conference (2021) | PDF page 16 | Steps to Quality Management Maturity (QMM)
+
+16
+Steps to Quality Management Maturity (QMM)
+➢ Current Good Manufacturing Practice (CGMP) establishes a minimum standard for systems 
+that assure proper design, monitoring, and control of manufacturing processes and facilities 
+➢ ICH Q10 outlines an effective pharmaceutical quality system applied throughout the product 
+lifecycle to facilitate innovation and continual improvement and strengthen the link between 
+pharmaceutical development and manufacturing activities
+➢ Quality management maturity – measure of the consistency, reliability, and robustness of the 
+business processes established and maintained to achieve quality policies and objectives, 
+including a focus on achieving continual process and system improvement.",supported
+naive_rag,324|qwen/qwen3.8-flash,0,FDA authority over cannabis-derived products and therapeutic claims.,"Under the FD&C Act, any product—including a cannabis product, whether hemp-derived or otherwise—that is marketed with a claim of therapeutic benefit or any other disease claim is considered to be a drug (Source 1).","[Source 1]
+# FDA Role in Regulation of Cannabis Products, NIDA (2019) | PDF page 8 | Overview of FDA Drug Authority
+
+8 
+Overview of FDA Drug Authority
+• Under the FD&C Act, any product, including a 
+cannabis product (hemp or otherwise), that is 
+marketed with a claim of therapeutic benefit, 
+or with any other disease claim, is considered 
+to be a drug. A new drug must be approved 
+by the FDA for its intended use before it may 
+be introduced into interstate commerce.",supported
+naive_rag,214|qwen/qwen3.8-flash,9,How is the FDA tackling drug shortages and regulatory issues in the pharmaceutical sector?,"For CDER in 2021, it reports **303 prevented shortages** and **38 new shortages** (Source 4).","[Source 4]
+# Some of CDER's Top Issues, Priorities, and Goals (2023) | PDF page 4 | Drug Shortages
+
+Drug Shortages 
+• FDA’s Definition
+• Prevention: Early Notification is Key
+– Number of prevented shortages, CDER, 2021: 303
+– Number of new shortages, CDER, 2021: 38
+What we CAN require:
+• Notification by manufacturers (FDASIA) of:
+• Supply disruptions
+• Delays
+• Discontinuations
+• Notification of certain manufacturing 
+changes
+What we CANNOT require:
+• A company to report an increase in demand 
+that might lead to shortage 
+• A company to make a drug
+• A company to make more of a drug
+• A distributor to report on how much of a drug 
+is distributed and which purchasers will be 
+given priority",supported
+naive_rag,267|anthropic/claude-haiku-5.5,1,Compare different FDA efforts focusing on strengthening supply chain resilience.,"In 2023, CDER's approach centered on preventing and mitigating shortages by prioritizing medically necessary products, prompting firms to examine supply and demand, expediting review of company mitigation plans, applying regulatory discretion (for example on stability data for a new manufacturing line), and, when shortages cannot be prevented, encouraging smart distribution through allocation (Source 1).","[Source 1]
+# Some of CDER's Top Issues, Priorities, and Goals (2023) | PDF page 5 | FDA’s Approach to Preventing  & Mitigating Shortages
+
+FDA’s Approach to Preventing 
+& Mitigating Shortages
+• Prioritize medically necessary products
+• Maintain availability while minimizing risk to patients
+• Work with firms to address problems by:
+– Prompting firms to look at supply and demand
+– Expediting review of company’s proposed plan to mitigate/resolve the shortage
+– Regulatory discretion, e.g. on stability data for new manufacturing line 
+– Temporarily exercising regulatory flexibility and discretion regarding importation from 
+other countries -- rare; contingencies apply
+• In the event a shortage cannot be prevented, FDA and the manufacturer can 
+work together to encourage smart distribution, aka allocation",supported
+naive_rag,214|qwen/qwen3.8-flash,10,How is the FDA tackling drug shortages and regulatory issues in the pharmaceutical sector?,"At the same time, FDA cannot require a company to report an increase in demand that might lead to a shortage, cannot require a company to make a drug or make more of it, and cannot require a distributor to report how much is distributed and which purchasers are prioritized (Source 4).","[Source 4]
+# Some of CDER's Top Issues, Priorities, and Goals (2023) | PDF page 4 | Drug Shortages
+
+Drug Shortages 
+• FDA’s Definition
+• Prevention: Early Notification is Key
+– Number of prevented shortages, CDER, 2021: 303
+– Number of new shortages, CDER, 2021: 38
+What we CAN require:
+• Notification by manufacturers (FDASIA) of:
+• Supply disruptions
+• Delays
+• Discontinuations
+• Notification of certain manufacturing 
+changes
+What we CANNOT require:
+• A company to report an increase in demand 
+that might lead to shortage 
+• A company to make a drug
+• A company to make more of a drug
+• A distributor to report on how much of a drug 
+is distributed and which purchasers will be 
+given priority",supported
+naive_rag,210|anthropic/claude-haiku-5.5,0,Name the opponent of the Remdesivir Opposition case.,The opponent listed for the Remdesivir opposition (Table 14) is LowCost Standard Therapeutics (Source 1).,"[Source 1]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 176 | Patent Oppositions in India > 2 Patent Oppositions in India > 2.13 Veklury Opposition
+
+abandonment action is due to the patent applicant assessing the strength of its filing
+versus the legal arguments put forth by the pre-grant opponents [e.g. obviousness
+and S.3(d)] and the potential negative press related to drug access issues.
+2.13 Veklury Opposition
+The CoVid-19 pandemic has bought many drugs and issues surrounding drug access
+and patents, in the public limelight, at a scale, hitherto unseen. Gilead has at least
+4 patents/patent applications pertaining to Remdesivir (Gilead brand: Veklury), in
+India. Amidst the global medical crisis, in April 2020, the Cancer Patients Aid
+Association (‘CPAA’) and later Third World Network (both being civil society
+organizations) asked the Government of India to revoke Gilead’s granted Indian
+patent(s).
+A post-grant opposition under section 25(2) was filed by a not-for-profit civil
+society organisation—LowCost Standard Therapeutics—on the patent (IN332280)
+in June 2020 (see Table 14). The petitions/letters did not opt for filing the standard
+post-grant opposition(s) under S.25(2) but sought revocation of the patent(s) under
+S.66 (‘Revocation of patent in public interest’
+40).
+CPAA filed the request for revoking one patent (IN332280) with the Ministry of
+Chemicals and Fertilizers as well as the Health Secretary for the Government of
+India.
+Table 14 Remdesivir opposition
+Drug: Remdesivir
+Therapeutic area: CoVid-19
+Patents # IN275967 (from 7068/DELNP/2010)
+IN332280 (from IN201727012821)
+Petitioner(s) (i) Cancer Patients Aid Association (CPAA)
+(ii) Campaign for Access to Affordable Medicines, Diagnostics and
+Devices, India (CAMeD-India) + Third World Network (India)
+Opponent: (iii) LowCost Standard Therapeutics
+Copy of request
+letter:
+Copy of the Request letter dated 09/April/2020 is available at the CPAA
+website
+Copy of the Third World Network letter dated 13/May/2020 is available at
+their website.
+40Text of S.66 is available at <https://indiankanoon.org/doc/441313/>. It states:
+66 Revocation of patent in public interest. –
+Where the Central Government is of opinion that a patent or the mode in which it is
+exercised is mischievous to the State or generally prejudicial to the public, it may, after
+giving the patentee an opportunity to be heard, make a declaration to that effect in the
+Official Gazette and thereupon the patent shall be deemed to be revoked.
+170 S. K. Rathod",supported
+naive_rag,2063|qwen/qwen3.8-flash,3,How do FDA guidance and rules on insanitary conditions and biological product handling reflect its public health priorities?,"FDA’s revised draft guidance provides examples of insanitary conditions related to aseptic practices, equipment/facilities, sterilization, and cleaning and disinfecting, showing an emphasis on practical controls that prevent microbial or filth contamination and protect patients from injurious products (Source 2).","[Source 2]
+# FDA Update on Drug Compounding (2018) | PDF page 32 | Insanitary Conditions
+
+Insanitary Conditions
+• Federal law provides that a drug is adulterated if it was prepared, 
+packed, or held under insanitary conditions whereby it may become 
+contaminated with filth or rendered injurious to health.
+• Under federal law, the prohibition on insanitary conditions applies 
+to compounders that meet the conditions of section 503A and 
+outsourcing facilities that meet the conditions of section 503B, and 
+other entities that produce drugs.
+• FDA revised draft guidance issued September 2018 provides 
+examples of insanitary conditions related to:
+– Aseptic practices
+– Equipment/facilities
+– Sterilization
+– Cleaning and disinfecting
+• The 60-day comment period ends November 26, 2018.",not
+naive_rag,258|anthropic/claude-haiku-5.5,4,FDA strategies for naloxone access and availability.,"Existing expanded access programs such as pharmacy standing order programs are a significant tool, though more is needed because not everyone can or wants to obtain the product through a healthcare professional (Source 4).","[Source 4]
+# Search for Balance: FDA's Approach to the Opioids Crisis (2019) | PDF page 38 | II.  Over-The-Counter Naloxone
+
+38
+II. Over-The-Counter Naloxone
+• Existing expanded access programs (such as 
+pharmacy standing order programs) are a 
+significant tool, but more is needed – not everyone 
+can/wants to obtain the product through a 
+healthcare professional
+• Surgeon General’s 2018 Advisory
+www.fda.gov",supported
+naive_rag,298|qwen/qwen3.8-flash,9,Naloxone vs. Medication Assisted Treatment (MAT),"FDA also says it is issuing guidance for product developers to facilitate the development of new treatments, and collaborating with NIH to identify new endpoints in MAT drug development and facilitate new formulations (Sources 1, 2).","[Source 1]
+# FDA's Role in Confronting the Opioid Epidemic, Alliance for Balanced Pain Management (2017) | PDF page 23 | 2. Supporting Treatment of Opioid Use Disorder
+
+23
+HOW? WHAT?
+2. Supporting Treatment of Opioid Use Disorder
+• Facilitate the development of 
+new MAT options.
+• Take steps promote the more 
+widespread use of existing, safe 
+and effective, FDA approved 
+therapies. 
+• Join efforts to break the stigma 
+associated with medications 
+used for treatment of addiction. 
+Naloxone
+Medication 
+Assisted 
+Treatment 
+(MAT)
+• Precedent setting: FDA-led 
+labeling study to facilitate the 
+switch from prescription to OTC 
+naloxone.
+ • Exploring ways to expand access 
+to naloxone and facilitate the 
+switch to OTC naloxone.
+• Issue guidance for product 
+developers to facilitate the 
+development of new 
+treatments.
+• NIH collaboration to identify 
+new endpoints in MAT drug 
+development and facilitate new 
+formulations.
+
+[Source 2]
+# FDA's Actions to Address the Opioid Epidemic (2018) | PDF page 19 | 2. Supporting the Treatment of Those With Opioid Use Disorder
+
+19
+HOW? WHAT?
+2. Supporting the Treatment of Those With Opioid 
+Use Disorder
+• Facilitate the development of new 
+MAT options.
+• Take steps promote the more 
+widespread use of existing, safe 
+and effective, FDA approved 
+therapies. 
+• Join efforts to break the stigma 
+associated with medications used 
+for treatment of addiction. 
+• Precedent setting research: FDAled labeling study to facilitate the 
+switch from prescription to OTC 
+naloxone.
+Naloxone
+
+Medication 
+Assisted 
+Treatment 
+(MAT)
+• Exploring ways to expand access 
+to naloxone and facilitate the 
+switch to OTC naloxone.
+• Issuing Guidances for product 
+developers to facilitate the 
+development of new treatments.
+• NIH collaboration to identify new 
+endpoints in MAT drug 
+development and facilitate new 
+formulations.",supported
+naive_rag,2054|qwen/qwen3.8-flash,7,"
+Explain how the research partnership of CERSI aids in the regulation of 503B bulk lists, and how this list impacts the exemptions for compounded drugs.
+",FDA’s 2018 draft guidance describes criteria it intends to apply to evaluate whether there is a clinical need for nominated bulk substances (Source 4).,"[Source 4]
+# FDA Update on Drug Compounding (2018) | PDF page 24 | Bulks Provisions under Section 503B
+
+Bulks Provisions under Section 503B • Bulk drug substances used in compounding under section 503B must either:
+• Appear on a list established by FDA identifying bulk drug substances for which there is a clinical 
+need (“bulks list”), or
+• The drug compounded from such bulk drug substance must appear on the drug shortage list at 
+the time of compounding, distribution, and dispensing. 
+• In March 2018, FDA published the draft guidance, titled Evaluation of Bulk Drug Substances Nominated 
+for Use in Compounding Under Section 503B
+• The draft guidance describes the criteria it intends to apply to evaluate whether there is a clinical 
+need for outsourcing facilities to compound with nominated bulk drug substances.
+• Limiting the 503B list to substances for which there is a clinical need:
+– Reduces patient exposure to drugs that have not been demonstrated to be safe and effective to those 
+situations in which the drug is necessary for patient treatment
+– Preserves incentives for sponsors to invest in the research and testing required to obtain FDA approval",supported
+naive_rag,220|anthropic/claude-haiku-5.5,1,State the list of core principles of the FDA’s Framework for Benefit-Risk Counseling with REMS.,The documents do not describe these as 'core principles' in any further detail.,(no source cited),not
+naive_rag,270|anthropic/claude-haiku-5.5,3,Significance of medication safety reports in the US FDA's functioning,Reporting a medication error or hazard to FDA and ISMP is described as triggering a sequence of actions (Source 5).,"[Source 5]
+# FDA Drug Topics: Role of FDA and ISMP in Preventing Medication Errors (2020) | PDF page 46 | A Lot Happens When You Report A Medication Error or Hazard to FDA and ISMP
+
+www.ismp.org | 46
+A Lot Happens When You Report A 
+Medication Error or Hazard to FDA and ISMP
+Michael R. Cohen RPh, MS, ScD (hon), DPS (hon)
+President, Institute of Safe Medication Practices (ISMP)
+(www.ismp.org)",supported
+naive_rag,212|openai/gpt-6-luna,0,Identify the formulations in opioid medications that are useful in the reduction of misuse through dissolving pills.,Crush- and extraction-resistant abuse-deterrent formulations are described as useful approaches to reducing misuse involving dissolving pills (Source 5).,"[Source 5]
+# FDA Perspective on Abuse-Deterrent Opioid Development (2017) | PDF page 23 | Regulatory Activity:   Supporting AD Opioid Development
+
+23
+Regulatory Activity: 
+Supporting AD Opioid Development
+• 9 new opioids approved with abuse-deterrent 
+formulations (latest January, 2017)
+(OxyContin, Targiniq ER, Embeda, Hysingla ER, MorphaBond, 
+Xtampza ER, Troxyca ER, Arymo ER, Vantrela ER)
+• Work to date has often focused on use of crush/extractionresistant and agonist/antagonist technologies, but many new 
+approaches being explored
+• More than 30 active investigational new drug applications 
+(INDs) being discussed for AD formulations
+• New technologies being explored by industry (e.g., pro-drugs that 
+require activation to prevent IV abuse and snorting)",not
+naive_rag,197|qwen/qwen3.8-flash,0,Explain how did the FDA's refuse to receive percentage in FY 16 compare to FY 15.,"In FY 16, the FDA's Refuse to Receive (RTR) percentage was higher than in FY 15.",(no source cited),not
+naive_rag,2071|qwen/qwen3.8-flash,45,"List down the objectives of the New Drugs Regulatory Program Modernization, and the Clinical Offices and Division Names.",Division of Rheumatology and Transplant Medicine (DRTM) (Source 4),"[Source 4]
+# CDER New Drugs Program Update (2019) | PDF page 29 | Clinical Office and Division Names
+
+29
+•29
+Division of 
+Ophthalmology
+(DO)
+Division of Antiinfectives (DAI)
+Division of
+Nonprescription 
+Drugs I 
+(DNPD I)
+Division of 
+Pediatrics and 
+Maternal Health 
+(DPMH)
+Division of 
+Cardiology and 
+Nephrology (DCN)
+Division of 
+Neurology I 
+(DN I)
+Division of 
+Rheumatology and 
+Transplant 
+Medicine (DRTM)
+Division of 
+Oncology I 
+(DO I)
+Division of General 
+Endocrinology 
+(DGE)
+Div. of Anesthesiology, Addiction 
+Medicine, and Pain 
+Medicine (DAAP)
+Division of 
+Hepatology and 
+Nutrition (DHN)
+Division of 
+Hematologic 
+Malignancies I 
+(DHM I)
+Division of Medical 
+Imaging and 
+Radiation Medicine 
+(DMIRM)
+Division of 
+Antivirals (DAV)
+Division of 
+Nonprescription 
+Drugs II 
+(DNPD II)
+Div. of Rare 
+Diseases and 
+Medical Genetics 
+(DRDMG)
+Division of 
+Non-Malignant 
+Hematology (DNH)
+Division of 
+Neurology II 
+(DN II)
+Division of Pulmonology, Allergy, 
+and Critical Care 
+(DPACC)
+Division of 
+Oncology II 
+(DO II)
+Office of Specialty 
+Medicine (OSM)
+Office of Infectious 
+Diseases (OID)
+Office of 
+Nonprescription 
+Drugs (ONPD)1
+Office of Rare 
+Diseases, Pediatrics, 
+Urologic and 
+Reproductive 
+Medicine (ORPURM)
+Office of Oncologic 
+Diseases (OOD)
+Office of Cardiology, 
+Hematology, 
+Endocrinology and 
+Nephrology (OCHEN)
+Office of 
+Neuroscience (ON)
+Office of 
+Immunology and 
+Inflammation (OII)
+Division of Urology, 
+Obstetrics, and 
+Gynecology 
+(DUOG)
+Division of 
+Diabetes, Lipid 
+Disorders, and 
+Obesity (DDLO)
+Division of 
+Psychiatry (DP)
+Division of Gastroenterology (DG)
+Division of 
+Oncology III 
+(DO III)
+Div. Of Pharm/Tox 
+for Infectious 
+Diseases (DPT-ID)
+Division of 
+Dermatology and 
+Dentistry (DDD)
+Division of 
+Hematologic 
+Malignancies II 
+(DHM II)
+Division of 
+Pharm/Tox for 
+Neuroscience 
+(DPT-N)
+Div. of Pharm/Tox 
+for Cardiology, 
+Hematology, 
+Endocrinology, and 
+Nephrology (DROCHEN)
+Division of Heme / 
+Onc Toxicology 
+(DHOT)
+Div. of Pharm/Tox 
+for Immunoogy and 
+Inflammation (DPTII)
+Div. of Pharm/Tox 
+of Rare Diseases, 
+Pediatrics, Urologic 
+and Reproductive 
+Medicine (DPTRPURM)2
+Shared P/T 
+support to 
+OSM
+Office of Regulatory 
+Operation: Divisions of Approved Regulatory Operations
+Clinical Office and Division Names
+1 ONPD P/T staff in the ONPD IO given the small current size of P/T staff. P/T staff will grow into a division from OMUFA; 
+2 Single P/T division with staff supporting both ORPURM and OSM; PT DD will have dotted line reporting to ORPURM and OSM for P/T issues, and solid line to ORPURM Office Director for 
+PMAP, etc.",supported
+naive_rag,270|qwen/qwen3.8-flash,2,Significance of medication safety reports in the US FDA's functioning,"Staff review of reports also helps identify similar hazards, understand reported risks and underlying causes, and formulate questions or recommendations to mitigate risk (Source 4).","[Source 4]
+# FDA Drug Topics: Role of FDA and ISMP in Preventing Medication Errors (2020) | PDF page 56 | ISMP professional staff review every report and gather additional information if necessary
+
+www.ismp.org | 56
+• Similar hazards, errors identified
+• Suggest questions to ask reporter to better 
+understand the report, make recommendations 
+for mitigating the risk
+• Reports incite conversation among professional 
+staff
+• Gain understanding of the reported risks and 
+underlying causes
+ISMP professional staff review every report and 
+gather additional information if necessary",supported
+naive_rag,309|qwen/qwen3.8-flash,3,How did the WHO's approach to ART change over time?,"Initial eligibility was targeted at people at high and proximate risk of clinical disease progression or death—for example, those with Stage IV HIV disease, CD4 cell counts below 200, or stage III disease with lower CD4 counts (Source 1; Source 3).","[Source 1]
+# Ethics and Drug Resistance: Collective Responsibility for Global Public Health (2020) | PDF page 58 | Chapter 3: Providing Universal Access While Avoiding Antiretroviral Resistance: Ethical Tensions in HIV Treatment > 3.5 Changes in Eligibility for ART
+
+42
+those at high and proximate risk of clinical disease progression and/or death (those 
+diagnosed with Stage IV HIV disease regardless of CD4 cell count; those with CD4 
+cell counts below 200 regardless of disease staging; those with stage III HIV disease 
+and CD4 counts below 35) (WHO 2003a). Targeting ART at those at experiencing 
+or at imminent risk of serious HIV disease was acceptable in a moral sense as it 
+prioritised treatment for those with greatest clinical need, and it also greatly reduced 
+the pool of people eligible for treatment, as only a fraction of those living with HIV 
+would require treatment under such guidance. The downside to this approach was 
+that many people tested and found HIV positive would not be eligible for treatment, 
+increasing the potential of significant loss to follow-up (Rosen and Fox 2011). It is 
+important to note that while WHO guidelines play an important normative role in 
+shaping standards, they are in no sense binding, and the expectation of their use is 
+that countries draw from them and adapt them according to relevant contextual factors (WHOF 2006).
+Laboratory monitoring was simplified in WHO guidance documents, with CD4 
+cell tests recommended but not mandatory both at baseline and for subsequent monitoring of treatment efficacy at 6–12 month intervals. Haemoglobin testing would 
+occur depending on the drug regimen (it was required if AZT was included.) Other 
+blood work such as white blood cell and liver function tests were to be ordered as 
+determined by clinical symptoms, and viral load testing  – the gold standard for 
+measuring ART response – not even mentioned. Developing guidelines for the surveillance of drug resistance was however one of the itemised strategic actions of the 
+initial ‘3 by 5 Programme’ (WHO 2003a, b). The low level of laboratory monitoring 
+was contentious, given that the longer a person stays on a failing regimen, the 
+greater the opportunity both for the development of resistance and the loss of clinical benefit. Accordingly, a randomised control trial (RCT) investigated whether 
+(and to what extent) ART could be delivered safely without laboratory monitoring 
+(the DART study). This study, first reported in 2009 and published in 2010, found 
+that differences in outcomes occurred after the second year of treatment. Investigators 
+argued that this justified only introducing CD4 cell tests at 24 months, and prioritising spending on ART drugs rather than resource-intensive monitoring (DART Trial 
+Team 2010). Of note, this study only looked at clinical outcomes, in people who 
+already had advanced HIV disease, not at the drug resistance outcomes.
+3.5  Changes in Eligibility for ART
+At the inception of the global universal access program, there was no clear scientific 
+evidence as to the best time to commence ART, except that it clearly prolonged life 
+for those who commenced with low CD4 counts (below 200). From the mid 1990s, 
+many argued on the basis of modelling from other infectious diseases that HIV 
+replication should be suppressed as early and as completely as possible. ‘Hit hard, 
+hit early’, was the catch cry (Ho 1995). Mitigating against this was the fact that serious HIV disease did not usually occur until 6–10 years after infection, and the 
+B. Haire
+
+[Source 3]
+# Ethics and Drug Resistance: Collective Responsibility for Global Public Health (2020) | PDF page 57 | Chapter 3: Providing Universal Access While Avoiding Antiretroviral Resistance: Ethical Tensions in HIV Treatment > 3.4 Key Elements of the ‘Public Health’ Approach to HIV
+
+41
+recovery and effective ART treatment (Mellors et al. 1997). CD4 counts are thus a 
+useful tool in the management of HIV disease.
+Viral load tests measure viral RNA in the peripheral blood. The higher the viral 
+RNA number is, the greater the level of viral replication, and the greater the risk of 
+disease progression (Mellors et al. 1996). ‘Undetectable viral load’ means that viral 
+replication is suppressed below the level of detection on the test used (tests have 
+become much more sensitive since they were first available). An undetectable viral 
+load is the individual goal of ART treatment. At the strategic level, having 90% of 
+people who know their HIV status on ART, and 90% of those with an undetectable 
+viral load is a current global goal (UNAIDS 2017).
+3.4  Key Elements of the ‘Public Health’ Approach to HIV
+To maximise access to life-saving ART, WHO prioritised getting ART drugs into the 
+bodies of people with HIV, and maximising the capacity to deliver ART by processes of standardisation, simplification and, where necessary, syndromic management rather than laboratory monitoring. The core underlying principles were 
+identified as urgency, equity and sustainability (Macklin 2004).
+Standardised first line and second line ART regimens were a critical aspect of the 
+approach. In determining the drugs used in these regimens, a balance had to be 
+struck between user-friendliness (pill burden, dosing routine, side effect profile), 
+effectiveness (probability of viral load suppression), and cost (WHO 2003a). 
+Further, the second line regimen had to be effective against the ART resistance 
+likely to develop (for whatever reason) to the drugs in the first line regimen. (Third 
+line regimens are also detailed in guidelines.) These standardised regimens were 
+presented as algorithms that were flexible enough to allow for the different availability of certain drugs in particular countries due to purchasing arrangements, and 
+to allow some substitutions for people who had different health needs, such as those 
+who were pregnant, had other infections like TB or viral hepatitis. The standard 
+algorithms for first and second line treatment have changed since the first iteration 
+of the WHO universal access program, as further information about drug efficacy 
+emerged (for example, a first line regimen recommended in 2003 was found to be 
+insufficient of suppress very high viral loads found in people initiating treatment in 
+advanced disease), and alternative drugs became available to replace ART associated with significant toxicities (Gulick et al. 2004). Both inadequate viral suppression and high levels of side effects are significant for the development of 
+resistance  – incomplete suppression create the conditions for the emergence of 
+resistance, and ART toxicities can reduce adherence, also potentially resulting in 
+incomplete suppression.
+The issue of how to prioritise people for treatment access was another critical 
+element of the approach. Utility, equity and concern for the worst-off (the principle 
+of maximin) were key considerations (Macklin 2004). Initial WHO guidance for 
+resource constrained settings recommended that ART should be commenced in 
+3 Providing Universal Access While Avoiding Antiretroviral Resistance: Ethical…",supported
+naive_rag,2053|anthropic/claude-haiku-5.5,1,Analyze the root causes of drug shortages and the FDA's strategies to address them.,"Root causes named include manufacturing challenges and natural disasters, and interruptions of drug manufacturing for any reason can lead to shortages (Source 5).","[Source 5]
+# Federal Efforts to Prevent Drug Shortages: An FDA Perspective (2018) | PDF page 8 | Lessons Learned
+
+8
+Lessons Learned
+• Availability of drugs for patients is critical for 
+healthcare
+– Interruptions of drug manufacturing due to any reason can 
+lead to drug shortages with devastating impact on public 
+health
+• Sources of drug shortages include manufacturing 
+challenges and natural disasters 
+– FDA response tailored to address underlying cause(s)
+– Communications and information sharing are critical both to 
+preventing and to mitigating shortages
+• Recovery from shortages takes time. Prevention is 
+critical to reducing the numbers of drug shortages",supported
+naive_rag,214|openai/gpt-6-luna,1,How is the FDA tackling drug shortages and regulatory issues in the pharmaceutical sector?,"Its Drug Shortage Staff coordinates FDA-wide risk/benefit decisions, facilitates temporary and long-term strategies, and shares shortage information publicly (Sources 1, 2).","[Source 1]
+# Federal Efforts to Prevent Drug Shortages: An FDA Perspective (2018) | PDF page 6 | What FDA Does to Address Drug Shortages
+
+6 
+What FDA Does to Address Drug Shortages
+• Drug Shortage Staff focused on addressing drug 
+shortages
+• Facilitate temporary and long-term strategies to address 
+shortages
+• Coordinate timely and comprehensive risk/benefit decisions 
+within FDA
+• Personnel across multiple FDA Offices involved in shortage response
+• Distribute information (web posting, professional organizations): 
+• https://www.fda.gov/Drugs/DrugSafety/DrugShortages/default.htm
+• Goal: Maintain availability while minimizing risk to 
+patients
+
+[Source 2]
+# Some of CDER's Top Issues, Priorities, and Goals (2023) | PDF page 5 | FDA’s Approach to Preventing  & Mitigating Shortages
+
+FDA’s Approach to Preventing 
+& Mitigating Shortages
+• Prioritize medically necessary products
+• Maintain availability while minimizing risk to patients
+• Work with firms to address problems by:
+– Prompting firms to look at supply and demand
+– Expediting review of company’s proposed plan to mitigate/resolve the shortage
+– Regulatory discretion, e.g. on stability data for new manufacturing line 
+– Temporarily exercising regulatory flexibility and discretion regarding importation from 
+other countries -- rare; contingencies apply
+• In the event a shortage cannot be prevented, FDA and the manufacturer can 
+work together to encourage smart distribution, aka allocation",not
+naive_rag,277|qwen/qwen3.8-flash,0,"How are the Reyataz and Combivir Oppositions similar, in terms of the novelty of the drug in question?",The Reyataz and Combivir oppositions were similar in that both challenged inventions based on already-known drugs rather than wholly new drug entities.,(no source cited),not
+naive_rag,273|qwen/qwen3.8-flash,4,Analyze the ANDA approval process for higher quality submissions,"These low percentages are associated with lots of rework, inefficient use of resources, a large number of ANDAs pending with industry, and CR letters (Source 3).","[Source 3]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 43 | FIRST CYCLE APPROVALS*
+
+43
+FIRST CYCLE APPROVALS*
+FY2015 10.7% 
+FY2016** 14.3% 
+FY2017** 12.8% 
+• Low %
+• Lots of rework
+• Inefficient use of resources
+• Large number of ANDAs 
+“pending” with industry, 
+issued CR letters 
+• Critical to improve the 
+ANDA Quality UP FRONT
+*Updated 10/1/2017. Numbers are based on preliminary data that will be reviewed and validated for official reporting purposes. 
+Cohort Year 3 (FY2016) – Some are still under review and within goal; all mature by December 31, 2017.
+Cohort Year 4 (FY2017) – Many are still under review and within goal; all mature by July 31, 2018. 
+**Percent represents the current percentage of regulatory actions FDA completed within the review-time goal. Final performance will depend on the outcome of 
+pending submissions.
+DEFINITION: The percentage of AP and TA original and original-response to RTR ANDAs that were received for extensive review and were given a regulatory decision 
+(excluding ANDAs under review).",supported
+naive_rag,263|qwen/qwen3.8-flash,4,Care continuity measures taken by CDER post COVID-19,"Additional drug supply and access measures included guidance on compounding by outsourcing facilities and pharmacies not registered as outsourcing facilities for certain drugs used for hospitalized patients with COVID-19, Emergency Use Authorization to address shortages such as propofol and dialysate fluid, expedited review and approval of generic drugs, and assisting new and established manufacturers to produce alcohol-based hand sanitizer and ethanol for use in hand sanitizers; more than 3,500 new hand sanitizer manufacturers registered with FDA since March 1, 2020 (Source 5).","[Source 5]
+# State of CDER, FDLI Annual Conference (2020) | PDF page 6 | Drug Supply and Access: Key Measures
+
+6
+Appropriate regulatory flexibility and discretion to meet critical needs 
+– Guidance on compounding by outsourcing facilities and pharmacies not registered 
+as outsourcing facilities for certain drugs used for hospitalized patients with 
+COVID-19
+– Emergency Use Authorization to address shortages – propofol, dialysate fluid 
+– Expedited review and approval of generic drugs 
+– Assisting new and established manufacturers to produce alcohol-based hand 
+sanitizer and ethanol for use in hand sanitizers during the COVID-19 pandemic
+• Since March 1, 2020, more than 3,500 new hand sanitizers manufacturers have 
+registered with FDA
+Drug Supply and Access: Key Measures",supported
+naive_rag,2063|openai/gpt-6-luna,3,How do FDA guidance and rules on insanitary conditions and biological product handling reflect its public health priorities?,"Together, these materials reflect priorities of preventing harm and contamination while maintaining access to products under appropriate safeguards.",(no source cited),not
+naive_rag,2073|openai/gpt-6-luna,0,"What two specific failures cited for the EpiPen facility led to its violative status, and what is Firm B's Warning Letter number and date regarding adulterated drugs?","The EpiPen facility failed to appropriately investigate failures and complaints, and failed to reopen and broaden the investigation or recall products until FDA inspection (Source 1).","[Source 1]
+# CDER Compliance Central with FDA Center Compliance Directors, Part 1 (2017) | PDF page 12 | Office of Manufacturing Quality FY17 Activities
+
+12
+EpiPen Warning Letter (September 2017)
+• First combination product WL that includes charges from 
+CDER and CDRH
+• CDER considered compliance with all drug CGMP 
+violations and FDA’s Center for Devices and Radiological 
+Health (CDRH) considered compliance with specified 
+provisions under 21 CFR part 4
+• Facility was considered violative separately by each FDA 
+center under the applicable regulations
+– Firm was not appropriately investigating failures and 
+complaints
+– Firm did not reopen and broaden the investigation, or recall 
+products until FDA inspection
+Office of Manufacturing Quality 
+FY17 Activities
+www.fda.gov",supported
+naive_rag,245|openai/gpt-6-luna,1,State the characteristics of the integrated assessments of the FDA used to modernize the new drugs regulatory program.,"They are intended to meet statutory and regulatory requirements and use an integrated, cross-disciplinary approach that fosters collaboration and reduces redundant information (Source 1).","[Source 1]
+# CDER New Drugs Program Update (2019) | PDF page 26 | New Drugs Regulatory Program Modernization
+
+We will grow our scientific expertise and clarify pathways to regulatory approval.
+• Expanding the armamentarium to address unmet medical needs is an important part of our public health mission.
+• Towards that end, we will proactively collaborate with academic medical scientists and patient/disease advocates, 
+evaluate scientific gaps, and strategically foster drug development.
+Scientific 
+Leadership
+We will critically, collaboratively and consistently assess whether information in submissions meets statutory 
+and regulatory requirements.
+• We will take a new approach to document our assessments, developing a more integrated, cross-disciplinary 
+document to foster collaboration and reduce redundant information.
+• Our assessments will be rigorous, risk-based, and clinically relevant; focus on the key issues; and incorporate the 
+patient perspective.
+Integrated 
+Assessment
+We will establish a unified post-market safety surveillance framework.
+• To effectively protect the American public, we will systematically monitor the benefits and risks of approved drugs 
+across their lifecycles. 
+Benefit-Risk 
+Monitoring
+We will attract, develop, and retain outstanding people.
+• We will use 21st Century Cures Act authorities to recruit and retain technical, scientific and professional experts, and 
+eliminate our backlog of vacant positions.
+Managing 
+Talent
+We will have a dedicated focus on operational excellence.
+• We will enhance our ability to address OND’s large volume workload through greater process standardization and 
+better defined roles and responsibilities.
+• This will improve operational efficiency and enable our scientists to focus on science, not ancillary tasks.
+Operational 
+Excellence
+We will facilitate knowledge management.
+• Vast and diverse information is submitted to and generated by the New Drugs Regulatory Program.
+• We will make it easy for our staff to find and use scientific and regulatory precedents.
+• This will reduce manual work time, increase the speed and efficiency of submission assessment, and increase the 
+consistency and predictability of regulatory decision-making. 26
+Knowledge 
+Management
+26
+New Drugs Regulatory Program 
+Modernization
+Objectives Guiding principles for modernizing the new drugs regulatory program",not
+naive_rag,2053|openai/gpt-6-luna,4,Analyze the root causes of drug shortages and the FDA's strategies to address them.,"It may use regulatory discretion—for example, regarding stability data for a new manufacturing line—and, rarely and subject to contingencies, flexibility concerning imports from other countries.",(no source cited),not
+naive_rag,273|qwen/qwen3.8-flash,21,Analyze the ANDA approval process for higher quality submissions,"Overall, the sources analyze higher-quality ANDA submissions as submissions that meet FDA approval/TA standards (Source 2), avoid the OPQ deficiency areas that drive CR letters and rework (Source 1, Source 3), align with the GDUFA I approvability timeline and quality-up-front messaging (Source 1), support increasingly shorter review goals (Source 5), and, when priority review is sought, include a clear basis and sufficient supporting documentation (Source 4).","[Source 1]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 53 | ANDA “Approvability” Build in Quality Up Front
+
+53
+ 
+Filing 
+Review 
+(OGD)
+IR #1 
+Response 
+Received 
+and 
+Reviewed 
+Complete
+Inspection
+Wrap up 
+and Final 
+Review
+0 – 60d 4mo – 
+6.5mo
+Within 
+7.0mo
+Within 
+9.0mo
+Kick-Off 
+Meeting
+Within 90d
+Assessment 
+#1 and 
+Cumulative 
+IR #1
+Within 120d
+IR #2 
+Response 
+Received 
+and 
+Reviewed 
+6.5mo – 
+8.5mo
+Review 
+Team 
+Assignment
+Within 70d
+GDUFA I Cohort Year 5 timeline: 
+ANDA “Approvability”
+Build in Quality Up Front
+“RIGHT 
+THE FIRST 
+TIME” 
+Majority of deficiencies issued in CR letters: 
+1. Dissolution
+2. Stability
+3. Excipients
+4. Facilities
+All are Quality-related (OPQ)
+
+[Source 2]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 42 | Application “approvability”
+
+42
+Application “approvability”
+FDA will Approve or TA an ANDA 
+WHEN
+it meets the Agency’s standards 
+for approval
+
+[Source 3]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 43 | FIRST CYCLE APPROVALS*
+
+43
+FIRST CYCLE APPROVALS*
+FY2015 10.7% 
+FY2016** 14.3% 
+FY2017** 12.8% 
+• Low %
+• Lots of rework
+• Inefficient use of resources
+• Large number of ANDAs 
+“pending” with industry, 
+issued CR letters 
+• Critical to improve the 
+ANDA Quality UP FRONT
+*Updated 10/1/2017. Numbers are based on preliminary data that will be reviewed and validated for official reporting purposes. 
+Cohort Year 3 (FY2016) – Some are still under review and within goal; all mature by December 31, 2017.
+Cohort Year 4 (FY2017) – Many are still under review and within goal; all mature by July 31, 2018. 
+**Percent represents the current percentage of regulatory actions FDA completed within the review-time goal. Final performance will depend on the outcome of 
+pending submissions.
+DEFINITION: The percentage of AP and TA original and original-response to RTR ANDAs that were received for extensive review and were given a regulatory decision 
+(excluding ANDAs under review).
+
+[Source 4]
+# Understanding Regulatory Expectations for Post-Approval Changes in ANDAs (2021) | PDF page 23 | PRIORITY REVIEW REQUESTS
+
+23
+PRIORITY REVIEW REQUESTS
+• MAPP 5240.3 Rev. 5 – Office of Generic Drugs Prioritization of the Review of Original 
+ANDAs, Amendments, and Supplements
+• FDA will only consider a request for priority review when (1) the cover letter to the 
+submission clearly states “Priority Review Requested” and references the ANDA 
+number; (2) the basis for the request is consistent with this MAPP; (3) the applicant 
+clearly and briefly states the basis for the request, including the prioritization 
+factor(s); and (4) the applicant includes sufficient supporting documentation for the 
+request
+• If a Complete Response Letter is issued, the resubmission needs to follow the same 
+process if you desire a priority review
+
+[Source 5]
+# State of OGD: Pivoting to GDUFA II (2017) | PDF page 12 | Original ANDAs
+
+12
+Original ANDAs
+• GDUFA goal: incremental increasing % meeting 
+shorter review goals over Years 3, 4, and 5*
+• FDA acted on: 
+– Cohort Year 3 - 97%
+GOAL – 60% within 15 months of submission 
+– Cohort Year 4 - 100%
+GOAL – 75% within 15 months of submission** 
+– Cohort Year 5 - 99% 
+GOAL – 90% within 10 months of submission** 
+*Updated 10/1/2017. Numbers are based on preliminary data that will be reviewed and validated for official reporting purposes. 
+Cohort Year 4 (FY2016) – Some are still under review and within goal; all mature by December 31, 2017.
+Cohort Year 5 (FY2017) – Many are still under review and within goal; all mature by July 31, 2018. 
+**Percent represents the current percentage of regulatory actions FDA completed within the review-time goal. Final performance will depend on the 
+outcome of pending submissions.",not
+naive_rag,331|anthropic/claude-haiku-5.5,2,Was competition law in TRIPS initially associated with technology transfer?,"In licensing agreements, competition law was considered an instrument protecting the weaker licensee against potential abuses by the IP right holder, and TRIPS provides a detailed treatment of anticompetitive practices in licensing agreements (Source 1).","[Source 1]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 285 | Intellectual Property Rights (IPRs), Competition Law and Excessive Pricing of Medicines > 2 TRIPS and Competition Policy: Orientations and Enforcement Trends in the Pharmaceutical Sector > 2.2 TRIPS and Competition Law: Competition Law as Flexibility Tool
+
+managed to have provisions on competition law included in order to mitigate
+potential abuses in the exercise of IPRs.
+Initially, competition law in TRIPS was associated with technology transfer.7 In
+licensing agreements, competition law was considered as an instrument that protects
+the weaker licensee party against potential abuses of the IP right holder. As a
+consequence, TRIPS provides a detailed treatment of anticompetitive practises in
+licensing agreements.8
+The reach of TRIPS competition related provisions is, however, not only limited
+to technology transfer. In additional to facilitating technology transfer, TRIPS
+competition related provisions can be read as an innovation policy tool.9
+With regards to access to pharmaceuticals/medical products, TRIPS competitionrelated provisions may also be used as an access to medicines tool. This approach is
+proven by the increased reliance on competition law in the pharmaceutical industry
+since the entry into force of the TRIPS agreement.10 Competition enforcement is a
+complement to the IP flexibilities11 stricto sensu.
+TRIPS does not create a binding international framework that obliges signatory
+members to apply competition law to IP-related restrictions of competition. The
+effectiveness of using competition law as a flexibility tool in the pharmaceutical
+sector depends on the institutional framework of each country. Unlike in IP law,
+there is no binding multilateral instrument that regulates competition law.12 The use
+of competition law as a flexibility tool is optional. Member States are given leeway
+to define their own policies when it comes to applying their competition law to
+IP-related restrictions.
+This situation creates an imbalance from an international perspective. On the one
+hand, there is a harmonization, from the top, of the protection of IPRs. On the other
+hand, the use of competition law is ‘deregulated’ and left to the choice of each
+member to define its own policy. This “deregulation” of competition law enforcement has consequences, especially for developing countries, when applying competition law in the pharmaceutical sector.
+7
+Ullrich (2005), pp. 727–756. 8
+Article 40 TRIPS reads: “1. Members agree that some licensing practices or conditions pertaining
+to intellectual property rights which restrain competition may have adverse effects on trade and may
+impede the transfer and dissemination of technology.
+2. Nothing in this Agreement shall prevent Members from specifying in their legislation
+licensing practices or conditions that may in particular cases constitute an abuse of intellectual
+property rights having an adverse effect on competition in the relevant market. As provided above, a
+Member may adopt, consistently with the other provisions of this Agreement, appropriate measures
+to prevent or control such practices, which may include for example exclusive grantback conditions,
+conditions preventing challenges to validity and coercive package licensing, in the light of the
+relevant laws and regulations of that Member”. 9
+Bakhoum and Gallego (2016). 10See infra, enforcement trends in the pharmaceuticals sector. See also, European Commission
+(2009–2017) https://ec.europa.eu/competition/sectors/pharmaceuticals/report2019/report_en.pdf. 11See, Berger (2006), p. 182. 12Drexl (2004), pp. 419–457.
+280 M. Bakhoum",supported
+naive_rag,258|qwen/qwen3.8-flash,2,FDA strategies for naloxone access and availability.,"Generic products affected by the Narcan nasal spray switch must switch to nonprescription status, and FDA continues to work with stakeholders during the transition to ensure continued access.",(no source cited),not
+naive_rag,187|qwen/qwen3.8-flash,0,How do the core elements of the FDA Opioid Systems Model interact?,The core elements of the FDA opioid systems model are presented as connected parts of a pathway from population exposure to opioid use and overdose outcomes.,(no source cited),not
+naive_rag,333|qwen/qwen3.8-flash,2,How did the national debate in Chile influence the amendment of its patent law regarding data exclusivity and patent linkage?,"The rationale was to encourage early registration after first registration abroad, so that the period of data protection would begin earlier (Source 2).","[Source 2]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 324 | The Impact of `TRIPS-Plus´ Rules on the Use of TRIPS Flexibilities: Dealing with the Implementation Challenges > 7 What Could Be Done and What Is Done? > 7.2 Chile
+
+innovators for the aforementioned losses if an infringing product is launched
+prematurely.98
+Although such reforms are vital, they should not be viewed as the only solutions
+to the accessibility of medicines challange and therefore the intellectual property
+regime should be viewed as one of several components and government strategies—
+one element of an eco-system—in this regard which would improve accessibility and
+affordability of medicines. For an example, in February 2019, the Australian government signed a five-year deal with pharmaceutical companies, involving a lump
+sum payment of about $ 766 million for an unlimited five-year supply of the most
+advanced Hepatitis C (HCV) drugs.99 This innovative approach which has been
+called the “subscription” or “Netflix” model, have reduced the per-patient costs of
+these cutting-edge treatments by roughly 85% in the country.100
+7.2 Chile
+Chile also proved an interesting case of a developing country which adopted a
+TRIPS-Plus regime as a result of signing an FTA with the US in 2006 (the
+US-Chile FTA). Following a rigorous national debate with relation to the negative
+effect of data exclusivity and patent linkage included under the FTA, the Chilean
+government amended the patent law by limiting the availability of data protection
+under its national law to those pharmaceutical products that have been marketed in
+the national territory in the year after the grant of marketing approval and therefore if
+the drug was not marketed within a year, the test data submitted for approval
+purposes will not be protected.101 The rationale behind such a requirement is to
+encourage early registration of drugs after first registration abroad, so that the period
+of protection for the pharmaceutical test data starts early.
+In addition, the law excluded several elements from the scope of protection.
+Accordingly, article 91 of the Chilean law states:
+The protection of this Paragraph shall not apply when:
+98GIPC (2019). 99The government also announced an investment of more than 1 Billion USD to enable universal
+access to HVC treatment. See Velásquez (2017). https://www.southcentre.int/wp-content/uploads/
+2017/05/RP77_Access-to-Hepatitis-C-Treatment-A-Global-Problem_EN-2.pdf. 100Moon and Erickson (2019), p. 607. Furthermore, the State of Louisiana announced in January
+2019 that it was pursuing a similar approach for HCV. For more see Crisp (2019) https://www.
+theadvocate.com/baton_rouge/news/politics/article_614e4f42-1523-11e9-8c90-4fcb305d17e8.
+html. 101Law No. 19,039 art. 90, September 30, 1991 (modified on December 1, 2005 by Law 19,996,
+which classifies active ingredients as new chemical entities if they have not been marketed in the
+country prior to the health registration or authorization application). See also Biadgleng and Maur
+(2011), p. 20.
+The Impact of ‘TRIPS-Plus’ Rules on the Use of TRIPS Flexibilities:... 319",supported
+naive_rag,186|openai/gpt-6-luna,1,"How is the FDA using RWD to study the safety and use of CBD, and what are the limitations of this approach?",It sees RWD as a crucial complement to other types of studies for informing public-health decisions and addressing current data gaps (Source 1).,"[Source 1]
+# FDA Role in Regulation of Cannabis Products, NJACCHO Meeting (2021) | PDF page 21 | Other FDA Activities: Real-World Data
+
+21
+ 
+Other FDA Activities: Real-World Data 
+•	 FDA Voices Blog includes: 
+–	 FDA ongoing work on CBD 
+–	 Engagement with stakeholders on CBD issues 
+–	 FDA’s CBD product sampling and testing activities 
+–	 Additional work is needed to build data on CBD use and safety 
+– Practical framework for robust, collaborative CBD data projects to 
+inform public health decisions 
+•	 FDA thinks real-world data (RWD) on CBD use and safety has a 
+crucial role alongside data from other types of studies to fill the 
+current gaps",supported
+naive_rag,210|openai/gpt-6-luna,0,Name the opponent of the Remdesivir Opposition case.,LowCost Standard Therapeutics was the opponent in the Remdesivir opposition case (Source 1).,"[Source 1]
+# Access to Medicines and Vaccines: Implementing Flexibilities Under Intellectual Property Law (2022) | PDF page 176 | Patent Oppositions in India > 2 Patent Oppositions in India > 2.13 Veklury Opposition
+
+abandonment action is due to the patent applicant assessing the strength of its filing
+versus the legal arguments put forth by the pre-grant opponents [e.g. obviousness
+and S.3(d)] and the potential negative press related to drug access issues.
+2.13 Veklury Opposition
+The CoVid-19 pandemic has bought many drugs and issues surrounding drug access
+and patents, in the public limelight, at a scale, hitherto unseen. Gilead has at least
+4 patents/patent applications pertaining to Remdesivir (Gilead brand: Veklury), in
+India. Amidst the global medical crisis, in April 2020, the Cancer Patients Aid
+Association (‘CPAA’) and later Third World Network (both being civil society
+organizations) asked the Government of India to revoke Gilead’s granted Indian
+patent(s).
+A post-grant opposition under section 25(2) was filed by a not-for-profit civil
+society organisation—LowCost Standard Therapeutics—on the patent (IN332280)
+in June 2020 (see Table 14). The petitions/letters did not opt for filing the standard
+post-grant opposition(s) under S.25(2) but sought revocation of the patent(s) under
+S.66 (‘Revocation of patent in public interest’
+40).
+CPAA filed the request for revoking one patent (IN332280) with the Ministry of
+Chemicals and Fertilizers as well as the Health Secretary for the Government of
+India.
+Table 14 Remdesivir opposition
+Drug: Remdesivir
+Therapeutic area: CoVid-19
+Patents # IN275967 (from 7068/DELNP/2010)
+IN332280 (from IN201727012821)
+Petitioner(s) (i) Cancer Patients Aid Association (CPAA)
+(ii) Campaign for Access to Affordable Medicines, Diagnostics and
+Devices, India (CAMeD-India) + Third World Network (India)
+Opponent: (iii) LowCost Standard Therapeutics
+Copy of request
+letter:
+Copy of the Request letter dated 09/April/2020 is available at the CPAA
+website
+Copy of the Third World Network letter dated 13/May/2020 is available at
+their website.
+40Text of S.66 is available at <https://indiankanoon.org/doc/441313/>. It states:
+66 Revocation of patent in public interest. –
+Where the Central Government is of opinion that a patent or the mode in which it is
+exercised is mischievous to the State or generally prejudicial to the public, it may, after
+giving the patentee an opportunity to be heard, make a declaration to that effect in the
+Official Gazette and thereupon the patent shall be deemed to be revoked.
+170 S. K. Rathod",supported
+naive_rag,298|anthropic/claude-haiku-5.5,2,Naloxone vs. Medication Assisted Treatment (MAT),"Naloxone is listed alongside MAT as a treatment-focused item, but the documents do not state how the two differ in use or effectiveness.",(no source cited),not
+naive_rag,2071|qwen/qwen3.8-flash,3,"List down the objectives of the New Drugs Regulatory Program Modernization, and the Clinical Offices and Division Names.",We will grow our scientific expertise and clarify pathways to regulatory approval.,(no source cited),not
+naive_rag,2056|qwen/qwen3.8-flash,1,"Analyze the connection between Janus nonclinical and Kickstart services, and state the number of applications loaded/submitted in 2019 for both? ","KickStart is a support service requested by reviewers to help with their application in Janus Nonclinical, consisting of one-on-one training, data fitness analysis, and help with study data exploration/analysis (Source 2).","[Source 2]
+# CDISC-SEND Common Issues and CDER Policy Updates (2020) | PDF page 7 | Janus Nonclinical
+
+7
+1. Janus Nonclinical is a database and system that 
+allows reviewers to use SEND datasets for their 
+reviews
+2. Every SEND study received in an application goes 
+through Janus loading process automatically
+3. More than 1,740 studies loaded as of Dec. 2019
+4. Reviewers may request a Kickstart Service to help 
+them with their application in Janus Nonclinical 
+consisting of:
+• One-on-one training
+• Data Fitness Analysis
+• Help with study data exploration and analysis
+5. Reviewers may also receive support from the Office 
+of Computational Science (OCS) Service Desk
+Janus Nonclinical
+Key Concepts",supported
+naive_rag,182|openai/gpt-6-luna,2,Summarize points from the 2021 CGMP compliance quality system warning letter,"It also asks the company to describe how top management supports quality assurance and reliable operations, including timely resources to address emerging manufacturing or quality issues and maintain a continuing state of control (Source 4).","[Source 4]
+# PDA/FDA Joint Regulatory Conference (2021) | PDF page 25 | “Describe how top management supports quality assurance and reliable operations, including but not limited to timely provision of resources to proacti
+
+“Describe how top management supports quality 
+assurance and reliable operations, including but 
+not limited to timely provision of resources to 
+proactively address emerging 
+manufacturing/quality issues and to assure a 
+continuing state of control.”
+CGMP-Compliant Quality System (Warning Letter Excerpt)
+25",supported
+naive_rag,2063|anthropic/claude-haiku-5.5,1,How do FDA guidance and rules on insanitary conditions and biological product handling reflect its public health priorities?,"The revised draft guidance gives examples in aseptic practices, equipment/facilities, sterilization, and cleaning and disinfecting (Source 2).","[Source 2]
+# FDA Update on Drug Compounding (2018) | PDF page 32 | Insanitary Conditions
+
+Insanitary Conditions
+• Federal law provides that a drug is adulterated if it was prepared, 
+packed, or held under insanitary conditions whereby it may become 
+contaminated with filth or rendered injurious to health.
+• Under federal law, the prohibition on insanitary conditions applies 
+to compounders that meet the conditions of section 503A and 
+outsourcing facilities that meet the conditions of section 503B, and 
+other entities that produce drugs.
+• FDA revised draft guidance issued September 2018 provides 
+examples of insanitary conditions related to:
+– Aseptic practices
+– Equipment/facilities
+– Sterilization
+– Cleaning and disinfecting
+• The 60-day comment period ends November 26, 2018.",supported
+naive_rag,317|anthropic/claude-haiku-5.5,0,Did the study authored by Llewelyn in 2017 put forth the idea that taking a full course of antibiotics promotes the development of antibiotic resistance?,"No, the sources do not support that claim.",(no source cited),not
