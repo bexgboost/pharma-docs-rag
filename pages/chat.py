@@ -13,32 +13,51 @@ from rag.parse import page_image
 st.session_state.setdefault("turns", [])
 st.session_state.setdefault("asked", 0)  # "New chat" does not reset it: the limit is per browser session
 N_DOCS = len(dataset.doc_titles())
+AVATARS = {"user": ":material/person:", "assistant": ":material/library_books:"}
+EXAMPLES = [
+    "Summarize the steps involved in error reporting in ISMP's MERP.",
+    "Describe the process for a biosimilar to gain approval under the 351(k) pathway.",
+    "When was the opioid crisis declared a Public Health Emergency?",
+    "Which law was created due to the sulfanilamide incident?",
+]
 
 
 def short(model):
     return model.split("/")[1]
 
 
-def sources(pairs):
-    """One button per source; a click shows the page and a link to the PDF at that page."""
-    with st.container(horizontal=True):
-        for n, h in pairs:
-            with st.popover(f"{n} · {dataset.doc_titles()[h['doc_id']]}, p. {h['page']}"):
-                st.image(page_image(h["doc_id"], h["page"]))
-                st.markdown(f"[Open the PDF at this page](/app/static/pdfs/{h['doc_id']}.pdf#page={h['page']})")
+@st.dialog("Source", width="medium", position="right")
+def source_page(n, h):
+    st.markdown(f"**{n}** · {dataset.doc_titles()[h['doc_id']]}, PDF page {h['page']}")
+    st.markdown(f"[Open the PDF at this page](/app/static/pdfs/{h['doc_id']}.pdf#page={h['page']})")
+    st.image(page_image(h["doc_id"], h["page"]))
+
+
+def sources(i, pairs):
+    """The sources of turn i grouped by document: the title once, then one small button per page.
+    A click opens the page in a side panel (a popover opened below the last answer and was cut off)."""
+    docs = {}
+    for n, h in pairs:
+        docs.setdefault(h["doc_id"], []).append((n, h))
+    for doc_id, group in docs.items():
+        st.caption(f":material/description: {dataset.doc_titles()[doc_id]}")
+        with st.container(horizontal=True, gap="xsmall"):
+            for n, h in group:
+                if st.button(f"{n} · p. {h['page']}", key=f"source-{i}-{n}"):
+                    source_page(n, h)
 
 
 def how(turn):
     r, t = turn["result"], turn["times"]
-    with st.expander("How this answer was made"):
+    with st.expander("How this answer was made", type="compact"):
         st.caption("Setup: naive RAG. The PDF text layer, one chunk per page, embedding search, the top 5 pages to the model.")
         if turn["search_question"] != turn["question"]:
-            st.markdown(f"**The follow-up was rewritten to:** {chat.md(turn['search_question'])}")
-        st.dataframe([{"source": n, "document": dataset.doc_titles()[h["doc_id"]], "PDF page": h["page"], "rank": h["rank"],
-                       "cosine distance": round(h["distance"], 3)} for n, h in enumerate(turn["hits"], 1)], hide_index=True)
+            st.caption(f"**The follow-up was rewritten to:** {chat.md(turn['search_question'])}")
+        st.dataframe([{"source": n, "PDF page": h["page"], "rank": h["rank"], "cosine distance": round(h["distance"], 3),
+                       "document": dataset.doc_titles()[h["doc_id"]]} for n, h in enumerate(turn["hits"], 1)], hide_index=True)
         cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0)
-        st.markdown(f"**Model:** {short(turn['model'])} · **tokens:** {r['tokens']} · **cost:** \\${cost:.4f}")
-        st.markdown(" · ".join(f"**{k.replace('_', ' ')}:** {v:.2f} s" for k, v in t.items()))
+        st.caption(f"**Model:** {short(turn['model'])} · **tokens:** {r['tokens']} · **cost:** \\${cost:.4f}")
+        st.caption(" · ".join(f"**{k.replace('_', ' ')}:** {v:.2f} s" for k, v in t.items()))
         st.json(r["prompt"], expanded=False)
 
 
@@ -61,7 +80,7 @@ def folded_steps(turn):
         st.markdown(f"The first answer word came after {t['first_word']:.1f} s.")
 
 
-def answer_part(turn):
+def answer_part(i, turn):
     if turn["error"]:
         st.warning(chat.FAILED_MESSAGE)
         return
@@ -69,26 +88,26 @@ def answer_part(turn):
     if r["refused"]:
         st.info(chat.badges(chat.md(r["answer"])))
         st.caption("The closest pages:")
-        sources(list(enumerate(turn["hits"], 1)))
+        sources(i, list(enumerate(turn["hits"], 1)))
     else:
         st.markdown(chat.badges(chat.md(r["answer"])))
-        sources([(n, h) for n, h in enumerate(turn["hits"], 1) if [h["doc_id"], h["page"]] in r["cited"]])
+        sources(i, [(n, h) for n, h in enumerate(turn["hits"], 1) if [h["doc_id"], h["page"]] in r["cited"]])
     how(turn)
 
 
-def draw(turn):
-    with st.chat_message("user"):
+def draw(i, turn):
+    with st.chat_message("user", avatar=AVATARS["user"]):
         st.markdown(chat.md(turn["question"]))
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=AVATARS["assistant"]):
         folded_steps(turn)
-        answer_part(turn)
+        answer_part(i, turn)
 
 
 def ask_live(question, model):
     """One turn. One status line names the step now running; its body lists the steps done; the answer streams below.
     When the turn ends, the status folds into the same line that draw() shows, so the next rerun changes nothing."""
     history = [(t["question"], t["result"]["answer"]) for t in st.session_state.turns if not t["error"]]
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=AVATARS["assistant"]):
         status = st.status("Rewriting your follow-up…" if history else f"Searching {N_DOCS} documents…", type="compact")
         body = st.empty()
         body.markdown(f":shimmer[{'Rewriting your follow-up…' if history else f'Searching {N_DOCS} documents…'}]")
@@ -124,22 +143,36 @@ def ask_live(question, model):
             status.update(label=f"Answered in {t['full_answer']:.1f} s · {len(turn['hits'])} pages read", state="complete")
             status.markdown(f"The first answer word came after {t['first_word']:.1f} s.")
         with body.container():
-            answer_part(turn)
+            answer_part(len(st.session_state.turns), turn)
     return turn
 
 
-st.title("Ask the FDA documents")
-left, right = st.columns([3, 1], vertical_alignment="bottom")
-model = left.selectbox("Answer model", MODELS, index=MODELS.index(chat.DEFAULT_MODEL), format_func=short)
-if right.button("New chat"):
-    st.session_state.turns = []
+def pick(question):
+    st.session_state.example = question
 
-st.container()  # an empty first element keeps a ghost of the last message from showing, as in Streamlit's own demo chatbot
-for turn in st.session_state.turns:
-    draw(turn)
 
 full = st.session_state.asked >= chat.MAX_QUESTIONS
-question = st.chat_input("Ask a question about the FDA documents", disabled=full)
+# chat_input stays pinned at the bottom wherever it is called; it is read first so an empty chat knows a question is coming
+question = st.chat_input("Ask a question about the FDA documents", disabled=full) or st.session_state.pop("example", None)
+started = bool(st.session_state.turns or question)
+
+with st.container(horizontal=True, vertical_alignment="center"):
+    st.title("Ask the FDA documents", anchor=False)
+    if started:
+        st.button("New chat", icon=":material/add_comment:", type="tertiary", on_click=st.session_state.turns.clear)
+    with st.popover(short(st.session_state.get("model", chat.DEFAULT_MODEL)), icon=":material/tune:", type="tertiary"):
+        model = st.selectbox("Answer model", MODELS, index=MODELS.index(chat.DEFAULT_MODEL), format_func=short, key="model")
+if not started:
+    st.markdown(f"Answers come from {N_DOCS} public FDA presentations, webinars and reports (2017–2024) on generic drugs, "
+                "biosimilars, opioids, drug safety and regulation. Each answer cites the pages it used.")
+    st.caption("Try a question")
+    for col, q in zip(st.columns(2) * 2, EXAMPLES):
+        col.button(q, width="stretch", wrap=True, disabled=full, on_click=pick, args=(q,))
+
+st.container()  # an empty first element keeps a ghost of the last message from showing, as in Streamlit's own demo chatbot
+for i, turn in enumerate(st.session_state.turns):
+    draw(i, turn)
+
 if full:
     st.info(f"This browser session has reached its limit of {chat.MAX_QUESTIONS} questions. Thank you for trying the demo.")
 if question:
@@ -147,6 +180,6 @@ if question:
         st.warning(f"Please keep the question under {chat.MAX_CHARS:,} characters.")
         st.stop()
     st.session_state.asked += 1
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=AVATARS["user"]):
         st.markdown(chat.md(question))
     st.session_state.turns.append(ask_live(question, model))

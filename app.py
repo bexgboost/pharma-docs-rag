@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.set_page_config(page_title="Pharma docs RAG", layout="wide")
+st.set_page_config(page_title="Pharma docs RAG", layout="centered")
 st.navigation([
     st.Page("pages/chat.py", title="Chat", default=True),
     st.Page("pages/documents.py", title="Documents"),

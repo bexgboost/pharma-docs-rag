@@ -52,3 +52,15 @@ def test_chat_limits(monkeypatch):
     at.session_state["asked"] = chat.MAX_QUESTIONS
     at.run()
     assert at.chat_input[0].disabled and "limit" in at.info[0].value
+
+
+def test_chat_example_question(monkeypatch):
+    monkeypatch.setattr(chat, "ask", fake_ask)
+    at = page("chat").run()
+    example = next(b for b in at.button if b.label.startswith("Summarize"))
+    example.click().run()  # asked exactly as if typed
+    assert not at.exception
+    assert at.session_state.turns[0]["question"] == example.label and at.session_state.asked == 1
+    assert not any(b.label == example.label for b in at.button)  # the examples hide once the chat has started
+    next(b for b in at.button if b.label == "New chat").click().run()
+    assert at.session_state.turns == [] and at.session_state.asked == 1
