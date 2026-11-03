@@ -109,20 +109,17 @@ def ask_live(question, model):
     history = [(t["question"], t["result"]["answer"]) for t in st.session_state.turns if not t["error"]]
     with st.chat_message("assistant", avatar=AVATARS["assistant"]):
         status = st.status("Rewriting your follow-up…" if history else f"Searching {N_DOCS} documents…", type="compact")
-        body = st.empty()
-        body.markdown(f":shimmer[{'Rewriting your follow-up…' if history else f'Searching {N_DOCS} documents…'}]")
+        body = st.empty()  # the answer streams here; until then the status line is the only progress sign
         writing = []
 
         def on_rewritten(q):
             status.update(label=f"Searching {N_DOCS} documents…")
             status.markdown(f"Rewrote the follow-up as: {chat.md(q)}")
-            body.markdown(f":shimmer[Searching {N_DOCS} documents…]")
 
         def on_pages(hits):
             status.update(label=f"Reading {len(hits)} pages…")
             status.markdown(f"Found {len(hits)} pages:")  # not `with status`: leaving it marks the status complete
             found_lines(hits, status)
-            body.markdown(f":shimmer[Reading {len(hits)} pages and thinking…]")
 
         def on_answer(text):
             if not writing:
