@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from rag import answer as ans
@@ -51,6 +53,26 @@ def test_failed_search_is_an_error_not_a_crash(fakes, monkeypatch):
     monkeypatch.setattr(chat, "search", boom)
     turn = chat.ask("q?", [], chat.DEFAULT_MODEL)
     assert turn["error"] == "HTTP 500" and turn["result"] is None
+
+
+def test_failed_turn_is_logged_as_an_error(fakes, monkeypatch, capsys):
+    def boom(*a):
+        raise llm.CallError("HTTP 500")
+
+    monkeypatch.setattr(chat, "search", boom)
+    chat.ask("q?", [], chat.DEFAULT_MODEL)
+    line = json.loads(capsys.readouterr().out)
+    assert line["severity"] == "ERROR" and line["error"] == "HTTP 500" and "q?" not in json.dumps(line)
+
+
+def test_failed_rewrite_searches_the_question_as_typed(fakes, monkeypatch, capsys):
+    def boom(*a):
+        raise llm.CallError("finish_reason length: the token budget ran out")
+
+    monkeypatch.setattr(ans, "rewrite", boom)
+    turn = chat.ask("and in 2019?", [("q", "a")], chat.DEFAULT_MODEL)
+    assert turn["error"] is None and turn["search_question"] == "and in 2019?" and fake_answer.question == "and in 2019?"
+    assert "token budget" in capsys.readouterr().out  # logged as a warning
 
 
 def test_spent_key_stops_the_turn(fakes, monkeypatch):

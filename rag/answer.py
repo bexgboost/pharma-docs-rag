@@ -109,10 +109,11 @@ If the last question is already complete, return it unchanged. Return only the q
 def rewrite(question, history, model):
     """A follow-up ("and in 2019?") becomes a full question before search. `history` holds (question, answer) pairs.
 
-    No reasoning is requested, so haiku does not reason (decisions.md, App 13). Returns (question, cost).
+    Reasoning is turned off: left to its default, haiku reasoned on unclear input and ran out of the 300 tokens (decisions.md, App 13).
+    Returns (question, cost).
     """
     chat = "\n\n".join(f"Question: {q}\nAnswer: {a}" for q, a in history[-3:])
     messages = [{"role": "system", "content": REWRITE_SYSTEM},
                 {"role": "user", "content": f"Chat so far:\n{chat}\n\nLast question: {question}"}]
-    text, meta, _ = llm.call(model, messages, max_tokens=300)
+    text, meta, _ = llm.call(model, messages, max_tokens=300, reasoning={"enabled": False})
     return text.strip(), meta["cost"]

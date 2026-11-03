@@ -47,7 +47,10 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
             "rewrite_cost": None, "error": None, "times": times}
     try:
         if history:  # the first question goes straight to search (decisions.md, App 13)
-            turn["search_question"], turn["rewrite_cost"] = ans.rewrite(question, history, DEFAULT_MODEL)
+            try:
+                turn["search_question"], turn["rewrite_cost"] = ans.rewrite(question, history, DEFAULT_MODEL)
+            except llm.CallError as e:  # a failed rewrite does not cost the turn: search the question as typed
+                print(json.dumps({"severity": "WARNING", "rewrite_error": str(e)}), flush=True)
             times["rewrite"] = round(time.perf_counter() - start, 2)
             if on_rewritten:
                 on_rewritten(turn["search_question"])
@@ -56,6 +59,7 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
         times["search"] = round(time.perf_counter() - t, 2)
     except llm.CallError as e:
         turn["error"] = str(e)
+        _log(turn)
         return turn
     if on_pages:
         on_pages(turn["hits"])
@@ -69,5 +73,14 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
     turn["result"] = ans.answer(turn["search_question"], model, hits=turn["hits"], effort=SETUP["effort"], on_answer=on_text)
     turn["error"] = turn["result"]["error"]
     times["full_answer"] = round(time.perf_counter() - start, 2)
-    print(json.dumps({"turn_times": times, "model": model}), flush=True)  # Cloud Run keeps stdout; evals/speed.py reads it
+    _log(turn)
     return turn
+
+
+def _log(turn):
+    """One JSON line per turn on stdout. Cloud Run reads its `severity`, so a failed turn shows as an ERROR with its cause.
+    evals/speed.py reads the times. The question is left out: it is the visitor's text."""
+    line = {"turn_times": turn["times"], "model": turn["model"]}
+    if turn["error"]:
+        line.update(severity="ERROR", error=turn["error"])
+    print(json.dumps(line), flush=True)
