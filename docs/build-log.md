@@ -127,3 +127,10 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The instance start itself, before the page loads, is not measured. No cold start happened in a 19-minute idle wait, and the Cloud Run logs need a new `gcloud auth login`.
 - Found on the way: on a fresh process, Streamlit ran a file in `pages/` without `app.py` when a subpage was the first URL asked for, so the menu and the page settings were missing. The page files moved to `views/`.
 - The Documents page is live: the 52 PDFs with type, page count and a link, and one page at a time as an image.
+
+## 2026-11-04: The Evaluations and About pages
+
+- The Evaluations page shows the metrics in three tables: answers (pass rate, citation match, refusal), cost and time, and citations (the RAG setups only). One table with all 14 columns needed a sideways scroll at desktop width. The search scores show one row per score for the same reason.
+- The chart colours come from the theme, one set for light and one for dark, checked for colour blindness and contrast. Streamlit's default light blue failed the lightness check.
+- Found on the way: the question ids mix numbers (182) and text (f01, the added questions), so the plan's plain sort of the drill-down list fails with a TypeError. A test now picks f01.
+- The speed section waits for Task 11, when `results/speed.json` exists. The About page leaves out the GitHub link while the repo is private.
