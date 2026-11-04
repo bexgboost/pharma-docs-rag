@@ -4,7 +4,7 @@ from streamlit.testing.v1 import AppTest
 
 from rag import chat, llm
 
-PAGES = Path(__file__).parent.parent / "pages"
+PAGES = Path(__file__).parent.parent / "views"
 HIT = {"doc_id": "AAMkeynoteChoe2021", "page": 1, "rank": 1, "distance": 0.2, "bm25": None, "text": "x"}
 
 

@@ -47,7 +47,7 @@ One uv project, flat folders, no `src/`.
 ```text
 pharma-docs-rag/
   app.py          Streamlit entry; lists the pages with st.navigation
-  pages/          chat.py, documents.py, evaluations.py, about.py
+  views/          chat.py, documents.py, evaluations.py, about.py
   rag/            parse.py, index.py, search.py, answer.py, guard.py
   evals/          run.py, judge.py, faithfulness.py, added questions, parser test checks
   results/        committed eval outputs (JSON), read by the Evaluations page

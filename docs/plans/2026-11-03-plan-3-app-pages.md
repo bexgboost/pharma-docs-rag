@@ -6,7 +6,7 @@
 
 **Goal:** replace the hello-world page with the four app pages, on the naive RAG setup with haiku as the default model.
 
-**Architecture:** `app.py` lists four pages with `st.navigation`. Each page file in `pages/` only draws. The logic the tests need lives in plain modules with no Streamlit code: `rag/chat.py` (one chat turn), `rag/answer.py` (`rewrite()`), `rag/parse.py` (`page_image()`) and `evals/report.py` (the tables). The chat calls the same `search()` and `answer()` as the evals, so the metrics describe what visitors see.
+**Architecture:** `app.py` lists four pages with `st.navigation`. Each page file in `views/` only draws. The logic the tests need lives in plain modules with no Streamlit code: `rag/chat.py` (one chat turn), `rag/answer.py` (`rewrite()`), `rag/parse.py` (`page_image()`) and `evals/report.py` (the tables). The chat calls the same `search()` and `answer()` as the evals, so the metrics describe what visitors see.
 
 **Tech stack:** Streamlit 1.66.1 (`st.navigation`, `st.chat_input`, `st.status`, `st.badge`, `st.column_config.LinkColumn`, `streamlit.testing.v1.AppTest`), pypdfium2 5.14 (page images), pandas, LanceDB 0.41, the existing `rag/llm.py`.
 
@@ -65,10 +65,10 @@ Settled here, no choice needed: the Documents page shows one page at a time with
 
 ```text
 app.py                          st.navigation over the four pages (replaces the hello-world page)
-pages/chat.py                   Chat page: draws turns, streams the answer
-pages/documents.py              Documents page
-pages/evaluations.py            Evaluations page
-pages/about.py                  About page
+views/chat.py                   Chat page: draws turns, streams the answer
+views/documents.py              Documents page
+views/evaluations.py            Evaluations page
+views/about.py                  About page
 rag/chat.py                     ask(): one chat turn (rewrite, search, answer) with step times; limits and messages
 rag/answer.py                   + rewrite()
 rag/parse.py                    + page_image()
@@ -564,7 +564,7 @@ git commit -m "Tables and judge agreement for the Evaluations page"
 **Files:**
 
 - Modify: `app.py`, `.streamlit/config.toml`, `.dockerignore`, `.github/workflows/deploy.yml`
-- Create: `pages/chat.py`, `pages/documents.py`, `pages/evaluations.py`, `pages/about.py` (one line each here; Tasks 6–9 fill them)
+- Create: `views/chat.py`, `views/documents.py`, `views/evaluations.py`, `views/about.py` (one line each here; Tasks 6–9 fill them)
 
 - [ ] **Step 1: Write `app.py`**
 
@@ -573,16 +573,16 @@ import streamlit as st
 
 st.set_page_config(page_title="Pharma docs RAG", layout="wide")
 st.navigation([
-    st.Page("pages/chat.py", title="Chat", default=True),
-    st.Page("pages/documents.py", title="Documents"),
-    st.Page("pages/evaluations.py", title="Evaluations"),
-    st.Page("pages/about.py", title="About"),
+    st.Page("views/chat.py", title="Chat", default=True),
+    st.Page("views/documents.py", title="Documents"),
+    st.Page("views/evaluations.py", title="Evaluations"),
+    st.Page("views/about.py", title="About"),
 ], position="top").run()
 ```
 
 - [ ] **Step 2: Stub the four pages**
 
-Create each of `pages/chat.py`, `pages/documents.py`, `pages/evaluations.py` and `pages/about.py` with one line, for example `import streamlit as st; st.title("Chat")`, with the page's own title.
+Create each of `views/chat.py`, `views/documents.py`, `views/evaluations.py` and `views/about.py` with one line, for example `import streamlit as st; st.title("Chat")`, with the page's own title.
 
 - [ ] **Step 3: Hide stack traces**
 
@@ -633,7 +633,7 @@ git commit -m "App shell: four pages, no stack traces, evals in the image, 2 GiB
 
 **Files:**
 
-- Modify: `pages/chat.py`
+- Modify: `views/chat.py`
 - Test: `tests/test_pages.py`
 
 - [ ] **Step 1: Write the failing tests**
@@ -697,7 +697,7 @@ def test_chat_limits(monkeypatch):
 Run: `uv run pytest -q tests/test_pages.py`
 Expected: FAIL (the stub page has no chat input).
 
-- [ ] **Step 3: Write `pages/chat.py`**
+- [ ] **Step 3: Write `views/chat.py`**
 
 ```python
 """Chat: one conversation per browser session (decisions.md, App 4, 6, 8 and 11)."""
@@ -809,7 +809,7 @@ Expected: all pass.
 - [ ] **Step 5: Commit (no push)**
 
 ```bash
-git add pages/chat.py tests/test_pages.py
+git add views/chat.py tests/test_pages.py
 git commit -m "Chat page"
 ```
 
@@ -817,7 +817,7 @@ git commit -m "Chat page"
 
 **Files:**
 
-- Modify: `pages/documents.py`
+- Modify: `views/documents.py`
 - Test: `tests/test_pages.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -836,7 +836,7 @@ def test_documents_lists_52_and_shows_a_page():
 Run: `uv run pytest -q tests/test_pages.py -k documents`
 Expected: FAIL (`IndexError` on `at.dataframe`).
 
-- [ ] **Step 3: Write `pages/documents.py`**
+- [ ] **Step 3: Write `views/documents.py`**
 
 ```python
 """Documents: the 52 PDFs, one page at a time (decisions.md, App 2)."""
@@ -876,7 +876,7 @@ Expected: all pass. If `at.get("imgs")` finds nothing, read how `AppTest` names 
 - [ ] **Step 5: Commit (no push)**
 
 ```bash
-git add pages/documents.py tests/test_pages.py
+git add views/documents.py tests/test_pages.py
 git commit -m "Documents page"
 ```
 
@@ -884,7 +884,7 @@ git commit -m "Documents page"
 
 **Files:**
 
-- Modify: `pages/evaluations.py`
+- Modify: `views/evaluations.py`
 - Test: `tests/test_pages.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -904,7 +904,7 @@ def test_evaluations_shows_the_tables_and_a_question():
 Run: `uv run pytest -q tests/test_pages.py -k evaluations`
 Expected: FAIL.
 
-- [ ] **Step 3: Write `pages/evaluations.py`**
+- [ ] **Step 3: Write `views/evaluations.py`**
 
 ```python
 """Evaluations: the metrics table, a chart, the checks on the judges and a drill-down to each answer (decisions.md, App 5)."""
@@ -1035,7 +1035,7 @@ Expected: all pass.
 - [ ] **Step 5: Commit (no push)**
 
 ```bash
-git add pages/evaluations.py tests/test_pages.py
+git add views/evaluations.py tests/test_pages.py
 git commit -m "Evaluations page"
 ```
 
@@ -1043,7 +1043,7 @@ git commit -m "Evaluations page"
 
 **Files:**
 
-- Modify: `pages/about.py`
+- Modify: `views/about.py`
 - Test: `tests/test_pages.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -1062,7 +1062,7 @@ def test_about_credits_the_books():
 Run: `uv run pytest -q tests/test_pages.py -k about`
 Expected: FAIL.
 
-- [ ] **Step 3: Write `pages/about.py`**
+- [ ] **Step 3: Write `views/about.py`**
 
 ```python
 """About: how it works, its limits and the credits (decisions.md, App 2)."""
@@ -1110,7 +1110,7 @@ Expected: all pass.
 - [ ] **Step 5: Commit (no push)**
 
 ```bash
-git add pages/about.py tests/test_pages.py
+git add views/about.py tests/test_pages.py
 git commit -m "About page"
 ```
 
