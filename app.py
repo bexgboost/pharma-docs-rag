@@ -6,7 +6,7 @@ st.set_page_config(page_title="Pharma docs RAG", layout="centered", initial_side
 st.html("<style>@media (max-width: 640px) { html { font-size: 17px; } }</style>")
 
 
-@st.cache_resource(show_spinner="The app was asleep and is waking up. This takes a few seconds.")
+@st.cache_resource(show_spinner="The app was asleep and is waking up. This takes about 15 seconds.")
 def wake():
     """Cloud Run stops the app after a quiet spell. The first visit after that loads the search, PDF and model libraries,
     which takes seconds; the spinner tells the visitor why the page waits. Later visits find them loaded."""
