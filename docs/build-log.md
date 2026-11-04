@@ -120,3 +120,10 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The shell's default Google Cloud project was another one, with no billing. The deploy uses the project made for this repo on 29 Oct, named pharma-docs-rag; the default was not changed, and no project ID is in the repo.
 - The app runs as its own service account, which can read only the app's OpenRouter key in Secret Manager. The key went from `.env` to Secret Manager through a pipe, so it was never printed.
 - The first run failed: `astral-sh/setup-uv` publishes no `v10` tag, so the workflow pins `v10.3.3`. The second run passed the tests, built the image and deployed it. The page loads in about 0.9 s from Tashkent, and the PDFs are served from the image.
+
+## 2026-11-04: Cold start and the Documents page
+
+- On the first visit to a new Cloud Run instance, the page draws after about 12 s. The time goes to the first import of the search, PDF and model libraries: 2.2 s in Docker on the laptop, about 11 s on Cloud Run. A spinner now shows during that wait: "The app was asleep and is waking up. This takes about 15 seconds." It shows about 3 s after the page opens.
+- The instance start itself, before the page loads, is not measured. No cold start happened in a 19-minute idle wait, and the Cloud Run logs need a new `gcloud auth login`.
+- Found on the way: on a fresh process, Streamlit ran a file in `pages/` without `app.py` when a subpage was the first URL asked for, so the menu and the page settings were missing. The page files moved to `views/`.
+- The Documents page is live: the 52 PDFs with type, page count and a link, and one page at a time as an image.
