@@ -12,6 +12,9 @@ paddingTop = "3rem"
 
 [theme.light]
 primaryColor = "#1d5fa8"
+# One colour per answer model in the Evaluations chart; checked for colour blindness and contrast on this background
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a"]
 
 [theme.dark]
 primaryColor = "#6aa6e8"
+chartCategoricalColors = ["#3987e5", "#d95926", "#199e70"]

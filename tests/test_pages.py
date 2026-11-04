@@ -70,3 +70,18 @@ def test_documents_lists_52_and_shows_a_page():
     at = page("documents").run()
     assert not at.exception
     assert len(at.dataframe[0].value) == 52 and len(at.get("image")) == 1
+
+
+def test_evaluations_shows_the_tables_and_a_question():
+    at = page("evaluations").run()
+    assert not at.exception
+    assert len(at.dataframe[0].value) == 12  # 4 setups × 3 models
+    assert any("judge agrees" in m.value for m in at.markdown)
+    at.selectbox[1].set_value("f01").run()  # a question no page answers: ids mix numbers and text
+    assert not at.exception and any("Refused" in m.value for m in at.markdown)
+
+
+def test_about_credits_the_books():
+    at = page("about").run()
+    assert not at.exception
+    assert any("10.1007/978-3-030-27874-8" in m.value for m in at.markdown)
