@@ -64,3 +64,9 @@ def test_chat_example_question(monkeypatch):
     assert not any(b.label == example.label for b in at.button)  # the examples hide once the chat has started
     next(b for b in at.button if b.label == "New chat").click().run()
     assert at.session_state.turns == [] and at.session_state.asked == 1
+
+
+def test_documents_lists_52_and_shows_a_page():
+    at = page("documents").run()
+    assert not at.exception
+    assert len(at.dataframe[0].value) == 52 and len(at.get("image")) == 1
