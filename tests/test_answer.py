@@ -87,3 +87,16 @@ def test_rewrite_sends_the_chat_and_returns_the_question(monkeypatch):
     sent = fake_call.messages[1]["content"]
     assert "approve in 2018" in sent and sent.endswith("Last question: and in 2019?")
     assert "schema" not in fake_call.kw and "effort" not in fake_call.kw  # plain text, no reasoning request
+
+
+def test_images_send_each_page_as_a_picture_after_its_title(monkeypatch):
+    monkeypatch.setattr(llm, "call", fake_call({"answer": "foo (Source 1)", "cited_sources": [1], "refused": False}))
+    monkeypatch.setattr(ans, "page_image", lambda doc_id, page, width: b"jpeg")
+    monkeypatch.setattr(ans.dataset, "doc_titles", lambda: {"a": "Title A", "b": "Title B"})
+    r = ans.answer("q?", "m", hits=HITS, images=True)
+    content = fake_call.messages[1]["content"]
+    assert [c["type"] for c in content] == ["text", "image_url", "text", "image_url", "text"]
+    assert content[2]["text"] == "[Source 2] Title B, PDF page 9" and content[-1]["text"] == "Question: q?"
+    assert content[1]["image_url"]["url"] == "data:image/jpeg;base64,anBlZw=="
+    assert "foo" not in str(content)  # the page text is not sent
+    assert fake_call.messages[0]["content"] == ans.IMAGE_SYSTEM and r["cited"] == [["a", 3]]

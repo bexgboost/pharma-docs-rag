@@ -4,6 +4,7 @@ Resumes from results/<setup>.json when the settings hash matches; re-runs only u
 """
 import argparse
 import concurrent.futures as cf
+import functools
 import hashlib
 import json
 import statistics
@@ -21,6 +22,10 @@ SETUPS = {
     "web_search": {"kind": "web", "effort": "low"},
     "naive_rag": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low"},
     "dataset_ocr": {"kind": "rag", "parser": "dataset_ocr", "mode": "vector", "effort": "low"},
+    # naive RAG's search, but the model sees the 5 pages as pictures, not text
+    "page_images": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low", "pages": "image"},
+    # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
+    "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
 }
 RESULTS = Path("results")
 ADDED = Path("evals/added_questions.jsonl")
@@ -41,6 +46,18 @@ def load_questions(setup):
     if setup["kind"] == "rag":  # "not in the documents" only exists when there are documents
         qs += [q for q in map(json.loads, ADDED.read_text().splitlines()) if q["kind"].startswith("unanswerable")]
     return qs
+
+
+@functools.cache
+def _parsed(parser):
+    return {(p["doc_id"], p["page"]): p["text"]
+            for f in sorted(Path("data/parsed", parser).glob("*.jsonl")) for p in map(json.loads, f.read_text().splitlines())}
+
+
+def gold_pages(q, parser):
+    """Every evidence page of a question in document order, shaped like search hits. No cap: the paper's oracle has none."""
+    return [{"doc_id": d, "page": n, "rank": i, "distance": None, "bm25": None, "text": _parsed(parser)[(d, n)]}
+            for i, (d, n) in enumerate(sorted(q["evidence"]), 1)]
 
 
 def cite_match(cited, invalid, evidence):
@@ -103,6 +120,8 @@ def run(name, limit=None):
         if not models:
             return
         hits = None
+        if setup["kind"] == "oracle":
+            hits = gold_pages(q, setup["parser"])
         if setup["kind"] == "rag":
             from rag.search import search  # here, so the closed-book and web setups do not load LanceDB
 
@@ -117,14 +136,15 @@ def run(name, limit=None):
                     "hits": [{k: x[k] for k in ("doc_id", "page", "rank", "distance", "bm25")} for x in hits],
                     "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
                 }
+        shown = hits if setup["kind"] == "oracle" else hits[:5] if hits is not None else None
         for m in models:
-            a = ans.answer(q["question"], m, hits=hits[:5] if hits is not None else None, web=setup["kind"] == "web", effort=setup["effort"])
+            a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") == "image")
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
                     "verdict": None, "judge_reason": None, "judge_cost": None,
                     # the pages this model saw: a later re-run of another model can search again and change `retrieval`
-                    "pages": [(x["doc_id"], x["page"]) for x in hits[:5]] if hits is not None else None}
+                    "pages": [(x["doc_id"], x["page"]) for x in shown] if shown is not None else None}
             if a["error"]:
                 item["verdict"] = "error"
             elif q["kind"] == "labelled":

@@ -38,3 +38,14 @@ def test_rejudge_regrades_saved_answers_only(tmp_path, monkeypatch):
     assert out["items"]["1"]["verdict"] == "fail" and out["items"]["1"]["answer"] == "a"
     assert out["items"]["2"]["verdict"] == "error" and out["items"]["f1"]["verdict"] is None  # a failed answer needs a full run
     assert out["hash"] == run.setup_hash(run.SETUPS["closed_book"])
+
+
+def test_gold_pages_gives_every_evidence_page_with_its_text(monkeypatch):
+    monkeypatch.setattr(run, "_parsed", lambda parser: {("b", 2): "page b2", ("a", 7): "page a7", ("a", 1): "page a1"})
+    hits = run.gold_pages({"evidence": {("b", 2): 1, ("a", 7): 2, ("a", 1): 1}}, "text_layer")
+    assert [(h["doc_id"], h["page"], h["rank"], h["text"]) for h in hits] == [("a", 1, 1, "page a1"), ("a", 7, 2, "page a7"), ("b", 2, 3, "page b2")]
+
+
+def test_gold_pages_setup_has_no_unanswerable_questions():
+    qs = run.load_questions(run.SETUPS["gold_pages"])
+    assert len(qs) == 182 and {q["kind"] for q in qs} == {"labelled"}
