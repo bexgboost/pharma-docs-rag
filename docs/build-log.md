@@ -134,3 +134,12 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The chart colours come from the theme, one set for light and one for dark, checked for colour blindness and contrast. Streamlit's default light blue failed the lightness check.
 - Found on the way: the question ids mix numbers (182) and text (f01, the added questions), so the plan's plain sort of the drill-down list fails with a TypeError. A test now picks f01.
 - The speed section waits for Task 11, when `results/speed.json` exists. The About page leaves out the GitHub link while the repo is private.
+
+## 2026-12-21: The live app checked in a browser, speed and cold start
+
+- A headless Chromium driven by Playwright walked the six user-journey steps of Plan 3 on the deployed app. All six passed: the status line, the pages, the streamed answer, the cited page in a side panel with a link that opens the PDF at that page in a new tab, the follow-up rewrite, the refusal with the closest pages, the length message, "New chat", and the Documents, Evaluations and About pages with no error.
+- The plan's first test question, "When was Zarxio approved?", got a refusal. That is right: the documents list Zarxio among the approved biosimilars but give no approval date.
+- The Plan 3 speed code read the turn times from `textPayload`, which holds nothing. Cloud Run parses a JSON log line into `jsonPayload`, so `evals/speed.py` reads that.
+- `evals/speed.py` asks the first 20 questions in a headless browser, each in a new chat, so no follow-up rewrite runs. Medians in the browser, from Tashkent: status 0.15 s, pages 0.59 s, first answer word 1.54 s, full answer 2.74 s. On the server: search 0.41 s, first word 1.35 s, full answer 2.40 s. Both targets are met (pages under 1 s, first word under 2 s). The 95th percentile of the first word is 3.86 s in the browser.
+- In the browser, the Documents page drew its first page image 4.0 s after the page was asked for, and the Evaluations drill-down was ready after 2.6–3.6 s.
+- Cold start, after 32 idle minutes: Cloud Run logged a new instance. The first health check took 5.4 s, the next two 0.33 s. In a fresh browser the chat page drew after 16.5 s, so the wake message's "about 15 seconds" holds. The first visit right after a deploy took 40.5 s.
