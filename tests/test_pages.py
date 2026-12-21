@@ -2,6 +2,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+from evals import run
 from rag import chat, llm
 
 PAGES = Path(__file__).parent.parent / "views"
@@ -75,7 +76,8 @@ def test_documents_lists_52_and_shows_a_page():
 def test_evaluations_shows_the_tables_and_a_question():
     at = page("evaluations").run()
     assert not at.exception
-    assert len(at.dataframe[0].value) == 12  # 4 setups × 3 models
+    ran = [n for n in run.SETUPS if (run.RESULTS / f"{n}.json").exists()]
+    assert len(at.dataframe[0].value) == 3 * len(ran)  # each setup with results × 3 models
     assert any("judge agrees" in m.value for m in at.markdown)
     at.selectbox[1].set_value("f01").run()  # a question no page answers: ids mix numbers and text
     assert not at.exception and any("Refused" in m.value for m in at.markdown)

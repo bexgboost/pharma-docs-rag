@@ -42,9 +42,12 @@ def check(raw: dict, want_json: bool):
     if not want_json:
         return text
     try:
-        return json.loads(text)
+        reply = json.loads(text)
     except json.JSONDecodeError:
         raise CallError(f"reply is not JSON: {text[:200]}") from None
+    if not isinstance(reply, dict):  # a model can wrap the object in a list, which the schema does not allow
+        raise CallError(f"reply is not a JSON object: {text[:200]}")
+    return reply
 
 
 def _status_error(e: openai.APIStatusError):

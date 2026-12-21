@@ -27,6 +27,7 @@ def test_good_text_reply():
         (reply(None, finish="content_filter", refusal="no"), "content filter"),
         (reply("   "), "empty"),
         (reply('{"a": 1'), "not JSON"),
+        (reply('[{"a": 1}]'), "not a JSON object"),
     ],
 )
 def test_silent_failures_raise(raw, why):
