@@ -107,6 +107,15 @@ st.markdown(f"""The judges grade every answer, so their errors are in every numb
 - **Faithfulness judge, 50 naive RAG sentences.** When the reference says supported, the judge agrees {share(f['supported'])}. When it says not, {share(f['not'])}. It flagged 19 of 20 planted errors; the one miss moved a citation to a page with the same chart, so it was right. Labelled twice, 14 of 165 sentence labels and 4 of 50 verdicts changed.
 """)
 
+speed = load("speed")
+if speed:
+    st.subheader("Speed on the deployed app", anchor=False)
+    st.markdown(f"{speed['browser']['turns']} questions with the default model ({speed['model'].split('/')[1]}) on {speed['measured']}, "
+                "each in a new chat. **Browser:** from the press of Enter until each step shows on screen, in a browser in Tashkent, "
+                "so the network is included. **Server:** the step times the app logs on Cloud Run, without the network. Seconds:")
+    st.dataframe([{"measured in": where, "step": k.replace("_", " "), **v}
+                  for where in ("browser", "server") for k, v in speed[where].items() if isinstance(v, dict)], hide_index=True)
+
 st.subheader("Look at one question", anchor=False)
 names = [n for n in SETUPS if load(n)]
 name = st.selectbox("Setup", names, index=names.index("naive_rag"), format_func=report.LABELS.get)

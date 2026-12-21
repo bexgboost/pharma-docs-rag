@@ -1,0 +1,38 @@
+{
+ "measured": "2026-12-21",
+ "model": "anthropic/claude-haiku-5.5",
+ "browser": {
+  "turns": 20,
+  "status": {
+   "median": 0.15,
+   "p95": 0.16
+  },
+  "pages": {
+   "median": 0.59,
+   "p95": 0.75
+  },
+  "first_word": {
+   "median": 1.54,
+   "p95": 3.86
+  },
+  "full_answer": {
+   "median": 2.74,
+   "p95": 4.32
+  }
+ },
+ "server": {
+  "turns": 20,
+  "first_word": {
+   "median": 1.35,
+   "p95": 3.67
+  },
+  "full_answer": {
+   "median": 2.4,
+   "p95": 4.13
+  },
+  "search": {
+   "median": 0.41,
+   "p95": 0.55
+  }
+ }
+}
