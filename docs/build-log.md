@@ -151,3 +151,11 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - **Page images.** Naive RAG's search, but the model sees the 5 pages as 1,200-pixel JPEG images instead of their text. Pass rates: luna 45.6%, haiku 51.6%, qwen 53.0%: 1.6, 6.0 and 4.6 points above naive RAG. All 40 unanswerable answers were still refused. Cost per question rose from about $0.0014 to $0.0020; haiku took 3.7 s per question against 2.7 s. Cost: $1.29.
 - Found on the way: a model can wrap its JSON reply in a list. `answer()` then crashed the whole run. `llm.check()` now raises `CallError` for a reply that is not a JSON object, so the eval saves an error and a resume re-runs it. qwen did it again on one page-images question (249), which stays an error.
 - The paper's numbers use all Pharmaceuticals queries, and our runs use only the 182 human-written English ones, so the comparison is close but not exact.
+
+## 2026-12-22: Gold pages as images
+
+- No search: each model gets every evidence page of the question as a 1,200-pixel image. Pass rates with our strict judge: luna 57.1%, haiku 70.3%, qwen 72.0%. The same pages as text gave 52.2%, 61.5% and 65.9%, so images are worth 5 to 9 points when the pages are right. Cost: $1.14.
+- With the search of naive RAG, images gave 45.6%, 51.6% and 53.0%. So the search costs 11 to 19 points, more than the change from text to images brings.
+- Learning: with these three models, even a perfect search with images reaches about 72%, 4 points above the paper's best pipeline (68.1%) and below its own gold-page score (76.1%, Gemini 3 Pro with images). A wide margin over 68% also needs a stronger answer model.
+- 38 of 182 questions fail with all three models even on the right pages. The two causes seen in a sample of 12 are a missed point of the gold answer and a wrong value read from a chart. At least one gold answer in the sample is itself wrong (question 271, known since the spec).
+- 11 qwen replies came back as a JSON list or a copy of the schema, not an answer. Two resumes re-ran them, and none is left as an error.
