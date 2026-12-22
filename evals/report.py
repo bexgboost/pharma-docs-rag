@@ -7,7 +7,8 @@ from evals.run import MODELS, RESULTS, SETUPS
 from rag import dataset
 
 LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag": "Naive RAG", "dataset_ocr": "Dataset OCR",
-          "page_images": "Page images", "gold_pages": "Gold pages (text)"}
+          "page_images": "Page images", "gold_pages": "Gold pages (text)",
+          "gold_page_images": "Gold pages (images)"}
 
 
 def load(name, kind=""):

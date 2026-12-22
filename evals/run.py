@@ -26,6 +26,8 @@ SETUPS = {
     "page_images": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low", "pages": "image"},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
+    # the same pages as pictures: the score a perfect search would reach with page images
+    "gold_page_images": {"kind": "oracle", "parser": "text_layer", "effort": "low", "pages": "image"},
 }
 RESULTS = Path("results")
 ADDED = Path("evals/added_questions.jsonl")
