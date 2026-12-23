@@ -24,6 +24,8 @@ SETUPS = {
     "dataset_ocr": {"kind": "rag", "parser": "dataset_ocr", "mode": "vector", "effort": "low"},
     # naive RAG's search, but the model sees the 5 pages as pictures, not text
     "page_images": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low", "pages": "image"},
+    # the page images again, with a better search: vectors plus keywords, then the re-ranker picks the pages
+    "reranked_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image"},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -87,7 +89,7 @@ def summarize(res):
             "citation_match": _mean(i["citation_match"] for i in lab if i["citation_match"] is not None),
             "refusal_rate_far": _mean(i["refused"] for i in its if i["kind"] == "unanswerable_far" and not i["error"]),
             "refusal_rate_near": _mean(i["refused"] for i in its if i["kind"] == "unanswerable_near" and not i["error"]),
-            "cost_per_question": _mean(i["cost"] + (i["judge_cost"] or 0) for i in its if i["cost"] is not None),
+            "cost_per_question": _mean(i["cost"] + (i["judge_cost"] or 0) + (i.get("search_cost") or 0) for i in its if i["cost"] is not None),
             "seconds_per_question": _mean(i["seconds"] for i in its if i["seconds"] is not None),
         }
     if res["retrieval"]:
@@ -128,14 +130,14 @@ def run(name, limit=None):
             from rag.search import search  # here, so the closed-book and web setups do not load LanceDB
 
             try:
-                hits = search(q["question"], setup["parser"], setup["mode"])
+                hits = search(q["question"], setup["parser"], setup["mode"], setup.get("rerank", False))
             except llm.CallError as e:
                 print(f"{q['query_id']}: search failed: {e}")
                 return
             found = [(x["doc_id"], x["page"]) for x in hits]
             with lock:
                 res["retrieval"][str(q["query_id"])] = {
-                    "hits": [{k: x[k] for k in ("doc_id", "page", "rank", "distance", "bm25")} for x in hits],
+                    "hits": [{k: x[k] for k in ("doc_id", "page", "rank", "distance", "bm25", "rerank_score")} for x in hits],
                     "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
                 }
         shown = hits if setup["kind"] == "oracle" else hits[:5] if hits is not None else None
@@ -145,6 +147,7 @@ def run(name, limit=None):
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
                     "verdict": None, "judge_reason": None, "judge_cost": None,
+                    "search_cost": hits[0].get("rerank_cost") if hits else None,
                     # the pages this model saw: a later re-run of another model can search again and change `retrieval`
                     "pages": [(x["doc_id"], x["page"]) for x in shown] if shown is not None else None}
             if a["error"]:

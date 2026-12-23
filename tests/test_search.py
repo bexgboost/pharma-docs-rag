@@ -19,7 +19,7 @@ def test_vector_search(tmp_path, monkeypatch):
     make_table(tmp_path, monkeypatch, "t_vector")
     hits = search.search("naloxone dose?", "t_vector")
     assert hits[0]["page"] == 4 and hits[0]["rank"] == 1
-    assert set(hits[0]) == {"doc_id", "page", "rank", "distance", "bm25", "text"}
+    assert set(hits[0]) == {"doc_id", "page", "rank", "distance", "bm25", "rerank_score", "rerank_cost", "text"}
     assert len(hits) == 5
 
 
@@ -27,3 +27,11 @@ def test_hybrid_search_with_a_fully_quoted_question(tmp_path, monkeypatch):
     make_table(tmp_path, monkeypatch, "t_hybrid")
     hits = search.search('"REMS"', "t_hybrid", mode="hybrid")  # a phrase query: needs word positions in the index
     assert hits[0]["page"] == 1 and hits[0]["bm25"] is not None
+
+
+def test_rerank_orders_the_candidates_by_the_rerankers_score(tmp_path, monkeypatch):
+    make_table(tmp_path, monkeypatch, "t_rerank")
+    monkeypatch.setattr(llm, "rerank", lambda question, texts: ([float("shortage" in t) for t in texts], 0.002))
+    hits = search.search("naloxone dose?", "t_rerank", mode="hybrid", rerank=True)
+    assert hits[0]["page"] == 3 and hits[0]["rank"] == 1
+    assert hits[0]["rerank_score"] == 1.0 and hits[0]["rerank_cost"] == 0.002

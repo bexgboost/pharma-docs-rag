@@ -23,6 +23,8 @@ def test_summary_keeps_errors_out_of_the_pass_rate():
     assert s["citation_match"] == 0.5
     assert s["refusal_rate_far"] == 1.0 and s["refusal_rate_near"] == 0.0
     assert s["cost_per_question"] == 0.002
+    res["items"]["1"]["search_cost"] = 0.004
+    assert run.summarize(res)[m]["cost_per_question"] == 0.003  # 4 answers have a cost
 
 
 def test_rejudge_regrades_saved_answers_only(tmp_path, monkeypatch):

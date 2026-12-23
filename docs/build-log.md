@@ -177,3 +177,21 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The re-ranker's median time is 0.52 s and its 95th percentile is 1.03 s, with 4 calls at a time.
 - The 50 + 50 candidate pages hold 93% of the evidence pages on average, but the top 5 after re-ranking hold 64%. So most of the remaining loss is in the ranking and the cut at 5 pages, not in finding the pages.
 - These are search scores. What they are worth in pass rate is not measured yet.
+
+## 2026-12-23: Re-ranked page images: the better search with answers
+
+- The new setup `reranked_page_images` changes only the search of the page-images setup: vectors plus keywords, then the re-ranker sorts the 50 best pages, and the model sees the top 5 as images. Fifty candidates give the same scores as the pool of up to 100 pages in the search-only test, so `search(..., rerank=True)` uses 50. Cost: $1.77. The cost per question now includes the re-ranker.
+
+| Setup | luna | haiku | qwen |
+| --- | --- | --- | --- |
+| Naive RAG (the live app) | 44.0% | 45.6% | 48.4% |
+| Page images | 45.6% | 51.6% | 53.0% |
+| Re-ranked page images | 50.5% | 59.9% | 62.6% |
+| Gold pages (images), the limit | 57.1% | 70.3% | 72.0% |
+
+- Against page images, haiku gains 8.2 points (95% range 3.8 to 13.2) and qwen 9.9 (4.4 to 16.0). luna gains 4.9, which is inside the sampling variation (-1.1 to 11.0). The better search closes about half of the gap to gold pages.
+- All 60 answers to the unanswerable questions are still refusals. R_cap@5 is 69.2%, the same as in the search-only test.
+- With all evidence pages in the top 5 (84 questions), haiku passes 86% and qwen 85%. With only some of them (72 questions), 50% and 58%. With none (26 questions), 4%. The questions with few evidence pages can also be easier, so not all of this difference comes from the search.
+- The top 10 would hold all evidence pages for 103 questions, against 84 for the top 5.
+- haiku takes 3.8 s per question and qwen 16.2 s, without the search. The setup costs about $0.0043 per question with haiku, judge included, against $0.0014 for naive RAG.
+- 4 qwen replies came back in the wrong JSON shape. Two resumes re-ran them, and none is left as an error.
