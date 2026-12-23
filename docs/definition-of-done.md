@@ -52,7 +52,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
   - When a slower setup or model scores best in the evals, the app uses it, and the README reports the times it reaches.
 - [x] The chat shows a status line immediately, then the pages found, then the answer as it streams (Plan 3).
 - [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
-- [ ] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
+- [x] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
 - [x] The cold start is measured and recorded in the build log (Plan 3). The cold start is the time the page takes to open after the app has been idle.
 
@@ -106,10 +106,10 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 
 ## The repo (the reader)
 
-- [ ] The README says what the project is, links the live app, and shows the metrics table with how much each change improved the score (Plan 4).
-- [ ] The README states honestly what the project is and is not, and its limits, as on the About page (Plan 4).
-- [ ] The README gives the total cost to build it and the cost to run it per day (Plan 4).
-- [ ] The README tells a reader how to run it: `uv sync`, `.env` from `.env.example`, the app command, and one command per setup (Plan 4).
+- [x] The README says what the project is, links the live app, and shows the metrics table with how much each change improved the score (Plan 4).
+- [x] The README states honestly what the project is and is not, and its limits, as on the About page (Plan 4).
+- [x] The README gives the total cost to build it and the cost to run it per day (Plan 4).
+- [x] The README tells a reader how to run it: `uv sync`, `.env` from `.env.example`, the app command, and one command per setup (Plan 4).
 - [ ] The three parts of `docs/` are complete (Plans 1–4):
   - `docs/decisions.md` holds every current choice with its reason.
   - `docs/build-log.md` holds what failed and how it was fixed.
@@ -119,7 +119,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] The tests pass in CI on every push (Plan 1).
 - [ ] No secret, project ID or client material is anywhere in the history (Plans 1–4).
 - [ ] The repo is public (Bex decides when).
-- [ ] The code is under the MIT licence (`LICENSE`). The PDFs and the labels keep their own licences, and the README says which (Plan 1).
+- [x] The code is under the MIT licence (`LICENSE`). The PDFs and the labels keep their own licences, and the README says which (Plan 1).
 - [x] The repo has a `CLAUDE.md` that tells a coding agent how to work in it (Plan 1).
 
 ## The eval pipeline (Bex and the reader)

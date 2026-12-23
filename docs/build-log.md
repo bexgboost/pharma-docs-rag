@@ -815,3 +815,16 @@ The file `docs/explorations/2026-12-23-gemini-improvement-ideas.md` contains Gem
 
 - Adding the pages next to the top 3 results gives 105 questions.
 - Removing near-duplicate pages (cosine 0.94) gives 92 questions.
+
+## 2026-12-23: The README
+
+The repo now has a README. It starts with the live chat's result on the held-out questions, as the Evaluations page does.
+
+We tested its steps in a new clone of the repo, with no key: `uv sync`, the PDF copy, the tests and the app start. The app served its health check and a PDF. We did not ask a question there.
+
+The spend on evaluation model calls until now is $53.21:
+
+- $45.80 on OpenRouter, from the usage that OpenRouter reports for the eval key.
+- $7.41 on Anthropic, for the two Claude Sonnet 5.6 runs.
+
+This does not include hosting or the app's own key.
