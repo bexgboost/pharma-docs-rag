@@ -51,7 +51,7 @@ def how(turn):
     r, t = turn["result"], turn["times"]
     with st.expander("How this answer was made", type="compact"):
         st.caption("Setup: re-ranked page images. Embedding and keyword search over the text of each page, a re-ranker sorts the 50 best pages, "
-                   "and the model sees the top 5 as images.")
+                   "and the model gets the top 5, each as an image and as text.")
         if turn["search_question"] != turn["question"]:
             st.caption(f"**The follow-up was rewritten to:** {chat.md(turn['search_question'])}")
         st.dataframe([{"source": n, "PDF page": h["page"], "re-ranker score": round(h["rerank_score"], 3),

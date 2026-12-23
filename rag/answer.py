@@ -47,6 +47,9 @@ IMAGE_SYSTEM = RAG_SYSTEM.replace(
 COMPLETE = """Give a complete answer. Read every source, and include every point, condition, number and date in the sources that answers the question, not only the main one.
 If the question asks for one fact, give only that fact. Leave out points that do not answer the question."""
 IMAGE_WIDTH = 1200  # pixels; small chart labels stay readable
+# The fast variant: a small image for the layout and the charts, and the page text for the words. The first answer word comes sooner
+SMALL_WIDTH = 600
+IMAGE_TEXT_SYSTEM = IMAGE_SYSTEM.replace("PDF page number.\n", "PDF page number, and then the text of the page.\n", 1)
 
 CLOSED_SYSTEM = f"""Answer the question from your own knowledge. The questions are about US FDA drug regulation, drug resistance and vaccines.
 If you do not know the answer, set refused to true. Leave cited_sources empty.
@@ -70,25 +73,28 @@ def _answer_so_far(text: str) -> str:
     return reply.get("answer", "") if isinstance(reply, dict) else ""
 
 
-def _image_sources(hits, question):
-    """One title line and one JPEG per page, then the question: the content of the user message."""
+def _image_sources(hits, question, page_text=False):
+    """One title line and one JPEG per page, then the question: the content of the user message.
+    `page_text`: smaller JPEGs, each followed by the text of its page."""
     content = []
     for i, h in enumerate(hits, 1):
-        jpeg = base64.b64encode(page_image(h["doc_id"], h["page"], IMAGE_WIDTH)).decode()
+        jpeg = base64.b64encode(page_image(h["doc_id"], h["page"], SMALL_WIDTH if page_text else IMAGE_WIDTH)).decode()
         content += [{"type": "text", "text": f"[Source {i}] {dataset.doc_titles()[h['doc_id']]}, PDF page {h['page']}"},
                     {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{jpeg}"}}]
+        if page_text:
+            content.append({"type": "text", "text": f"Text of this page:\n{h['text']}"})
     return content + [{"type": "text", "text": f"Question: {question}"}]
 
 
-def answer(question, model, hits=None, web=False, effort="low", on_answer=None, images=False, complete=False):
+def answer(question, model, hits=None, web=False, effort="low", on_answer=None, images=False, complete=False, page_text=False):
     """`on_answer` (the chat) gets the answer text so far as it streams; the evals leave it out.
-    `images` sends each page as a picture instead of its text. `complete` asks for every point the sources give."""
+    `images` sends each page as a picture instead of its text; `page_text` with it sends a smaller picture and the text. `complete` asks for every point the sources give."""
     if web:
         system, user = WEB_SYSTEM, question
     elif hits is None:
         system, user = CLOSED_SYSTEM, f"Question: {question}"
     elif images:
-        system, user = IMAGE_SYSTEM, _image_sources(hits, question)
+        system, user = IMAGE_TEXT_SYSTEM if page_text else IMAGE_SYSTEM, _image_sources(hits, question, page_text)
     else:
         sources = "\n\n".join(f"[Source {i}]\n{h['text']}" for i, h in enumerate(hits, 1))
         system, user = RAG_SYSTEM, f"{sources}\n\nQuestion: {question}"

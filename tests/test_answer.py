@@ -106,3 +106,14 @@ def test_complete_adds_its_instruction_and_the_default_prompt_stays_the_same(mon
     monkeypatch.setattr(ans.llm, "call", lambda *a, **kw: ({"answer": "a", "cited_sources": [1], "refused": False}, {}, {}))
     system = [ans.answer("q?", "m", hits=HITS, complete=c)["prompt"][0]["content"] for c in (False, True)]
     assert system == [ans.RAG_SYSTEM, ans.RAG_SYSTEM + "\n" + ans.COMPLETE]
+
+
+def test_page_text_sends_small_images_each_with_its_text(monkeypatch):
+    widths = []
+    monkeypatch.setattr(ans.llm, "call", lambda *a, **kw: ({"answer": "a", "cited_sources": [1], "refused": False}, {}, {}))
+    monkeypatch.setattr(ans, "page_image", lambda doc_id, page, width: widths.append(width) or b"jpeg")
+    monkeypatch.setattr(ans.dataset, "doc_titles", lambda: {"a": "Title A", "b": "Title B"})
+    system, user = ans.answer("q?", "m", hits=HITS, images=True, page_text=True)["prompt"]
+    assert [c["type"] for c in user["content"]] == ["text", "image_url", "text"] * 2 + ["text"]
+    assert user["content"][2]["text"] == f"Text of this page:\n{HITS[0]['text']}" and widths == [ans.SMALL_WIDTH] * 2
+    assert "and then the text of the page" in system["content"]

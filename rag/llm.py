@@ -3,6 +3,7 @@ import json
 import os
 import time
 
+import httpx2
 import openai
 from dotenv import load_dotenv
 
@@ -14,7 +15,9 @@ DIRECT = {"anthropic/claude-sonnet-5.6": "claude-sonnet-5-6"}
 PRICES = {"claude-sonnet-5-6": (2, 10)}  # $ per million input and output tokens; the API does not send the cost
 # With no key (tests, CI) the client still builds; any real call then fails with HTTP 401
 client = openai.OpenAI(
-    base_url="https://openrouter.ai/api/v1", api_key=os.environ.get("OPENROUTER_API_KEY") or "no-key", timeout=180, max_retries=2
+    base_url="https://openrouter.ai/api/v1", api_key=os.environ.get("OPENROUTER_API_KEY") or "no-key", timeout=180, max_retries=2,
+    # The default closes an idle connection after 5 s, so each chat question had to open a new one
+    http_client=openai.DefaultHttpxClient(limits=httpx2.Limits(max_connections=1000, max_keepalive_connections=100, keepalive_expiry=300)),
 )
 
 

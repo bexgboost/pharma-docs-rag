@@ -305,3 +305,20 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 | Cost per question | $0.0005 | $0.0033 |
 
 - The median answer stays under the 10-second limit of App 12. Both targets of App 10 (pages under 1 s, first word under 2 s) are missed. The $2 daily budget covers about 600 questions, against about 4,400 before.
+
+## 2026-12-23: Making the new chat faster
+
+- Where the time goes, on the laptop: the model takes about 2.7 s to its first word, the embedding 0.5 to 0.7 s and the re-ranker 0.5 to 0.7 s. LanceDB takes 0.02 s, and drawing the 5 pages 0.06 s. The images are the main cost: with page text only, the first word comes after about 1.1 s.
+- Tried and dropped: a stronger JPEG compression (no gain), one fixed provider (no clear gain), reasoning off (no clear gain), no JSON schema (slower), and the re-ranker's 50 pages split into parallel calls (0.05 s faster at twice the cost).
+- **Small images with text.** The new setup `small_images_and_text` sends each of the 5 pages as a 600-pixel image plus its text, not as a 1,200-pixel image. haiku passes 58.8% (107 of 182) against 59.9% (109). The change is -1.1 points, inside the sampling variation (95% range -4.4 to 2.2). All 20 unanswerable questions are refused. The run reused the pages haiku saw in `reranked_page_images`, so only the page format differs, and the re-ranker's cost is copied from that run. Answers and judge cost about $0.33.
+- **Connection kept open.** The client closed an idle connection after 5 s, so each chat question opened a new one. It now stays open for 300 s. This saves 0.16 s on the embedding call after a pause (faster in 11 of 11 pairs).
+- The chat uses both. Timed with `chat.ask` on 16 questions, with a 6 s pause before each, all three versions at the same time:
+
+| Median | Naive RAG (live) | Re-ranked page images | With both changes |
+| --- | --- | --- | --- |
+| Pages found | 0.88 s | 1.82 s | 1.82 s |
+| First answer word | 1.96 s | 4.54 s | 3.76 s |
+| Full answer | 2.76 s | 5.48 s | 4.98 s |
+
+- The first word comes sooner on 14 of 16 questions, by a median of 0.7 s. This is not enough.
+- **Next idea, not tested on answers yet: no re-ranker, more pages.** From the saved search-only lists, the top 15 of hybrid search hold every evidence page for 102 questions, and the top 15 of keyword search for 95, against 85 for the re-ranked top 5. In a timing test on 12 questions, 15 pages as text with images for the first 5 started as fast as 5 pages with images (2.1 s against 2.3 s). So the chat can save the re-ranker's time, and with keyword search the embedding's time too. The OpenRouter key has $0.21 left of its $40 limit, so the evals wait.

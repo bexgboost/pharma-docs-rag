@@ -7,8 +7,8 @@ from rag import answer as ans
 from rag import llm
 from rag.search import search
 
-# reranked_page_images, the best setup of the evals (decisions.md, App 12)
-SETUP = {"parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image"}
+# small_images_and_text: the best setup of the evals, with smaller images so that the answer starts sooner (decisions.md, App 12)
+SETUP = {"parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image_and_text"}
 DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
 MAX_CHARS = 1000
 MAX_QUESTIONS = 20  # per browser session; a reload resets it, so the key's daily limit is the real limit
@@ -37,7 +37,7 @@ def badges(text: str) -> str:
 
 
 def without_images(prompt):
-    """The prompt for the page to show, with a short note in place of each image: 5 pages are about 1 MB of base64 text."""
+    """The prompt for the page to show, with a short note in place of each image: 5 images are several hundred KB of base64 text."""
     return [m if isinstance(m["content"], str) else
             {**m, "content": [c if c["type"] == "text" else {"type": "text", "text": "(the image of this page)"} for c in m["content"]]}
             for m in prompt]
@@ -79,7 +79,7 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
             on_answer(text)
 
     turn["result"] = ans.answer(turn["search_question"], model, hits=turn["hits"], effort=SETUP["effort"], on_answer=on_text,
-                                images=SETUP["pages"] == "image")
+                                images=True, page_text=SETUP["pages"] == "image_and_text")
     turn["result"]["prompt"] = without_images(turn["result"]["prompt"])
     turn["error"] = turn["result"]["error"]
     times["full_answer"] = round(time.perf_counter() - start, 2)

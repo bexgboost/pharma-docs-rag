@@ -32,6 +32,8 @@ SETUPS = {
     "reranked_10_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image", "shown": 10},
     # the re-ranked page images with 5 pages, and a prompt that asks for every point the pages give
     "complete_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image", "complete": True},
+    # the re-ranked page images, made faster: 600-pixel images, each with the text of its page
+    "small_images_and_text": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image_and_text"},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -43,7 +45,7 @@ ADDED = Path("evals/added_questions.jsonl")
 
 def models(name):
     """The answer models of a setup."""
-    if name in ("reranked_10_page_images", "complete_page_images"):
+    if name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text"):
         return [HAIKU]  # the cheap test first; the other models follow only if the change helps
     return MODELS + [STRONG] if name in ("reranked_page_images", "gold_page_images") else MODELS
 
@@ -155,7 +157,8 @@ def run(name, limit=None):
                 }
         shown = hits if setup["kind"] == "oracle" else hits[:setup.get("shown", 5)] if hits is not None else None
         for m in left:
-            a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") == "image",
+            a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") in ("image", "image_and_text"),
+                           page_text=setup.get("pages") == "image_and_text",
                            complete=setup.get("complete", False))
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),

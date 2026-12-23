@@ -9,8 +9,8 @@ from rag import chat, llm
 HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "rerank_score": 0.5, "rerank_cost": 0.002, "text": f"page {i}"} for i in range(1, 11)]
 
 
-def fake_answer(question, model, hits=None, effort="low", on_answer=None, images=False):
-    fake_answer.question, fake_answer.hits, fake_answer.images = question, hits, images
+def fake_answer(question, model, hits=None, effort="low", on_answer=None, images=False, page_text=False):
+    fake_answer.question, fake_answer.hits, fake_answer.images = question, hits, images and page_text
     on_answer("Zarxio")
     on_answer("Zarxio was approved in 2015 (Source 1).")
     return {"answer": "Zarxio was approved in 2015 (Source 1).", "refused": False, "cited": [["d1", 1]], "error": None,
@@ -98,9 +98,9 @@ def test_markers_become_badges():
     assert chat.badges("A cost (in USD) stays.") == "A cost (in USD) stays."
 
 
-def test_the_chat_runs_the_best_setup_of_the_evals(fakes):
+def test_the_chat_runs_a_setup_of_the_evals(fakes):
     chat.ask("q?", [], chat.DEFAULT_MODEL)
-    assert {"kind": "rag", **chat.SETUP} == run.SETUPS["reranked_page_images"] and fake_answer.images
+    assert {"kind": "rag", **chat.SETUP} == run.SETUPS["small_images_and_text"] and fake_answer.images
 
 
 def test_the_turn_keeps_the_prompt_without_the_images(fakes):
