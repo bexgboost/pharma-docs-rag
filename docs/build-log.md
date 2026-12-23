@@ -384,3 +384,22 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - With the new prompt, haiku sets the refusal flag on 16 of 20 unanswerable questions, against 20. The other 4 answers still say that the documents do not hold the answer, so none of them invents a fact.
 - Learning: a gain of 1 to 3 points on the human questions alone is not a reason to change the chat.
 - The held-out set stays useful only while nobody tunes on it: use it to confirm a choice, and do not read its failures to find ideas.
+
+## 2026-12-23: The best setups on the held-out questions
+
+- Bex asks to run the best setups again on the 182 held-out questions, and raises the OpenRouter key's limit to $50. All with haiku, no errors, $2.04. The three setups with the re-ranker use the same search, so it ran once: `small_images_and_text` and `complete_page_images` reuse the pages that `reranked_page_images` found, and their re-ranker cost is copied.
+
+| Setup | Human questions | Held-out questions | Against the live setup, all 364 questions (95% range) |
+| --- | --- | --- | --- |
+| `reranked_page_images` | 59.9% (109) | 54.9% (100) | +3.0 (-0.5 to 6.6) |
+| `complete_page_images` | 62.1% (113) | 52.2% (95) | +2.7 (-1.1 to 6.6) |
+| `small_images_and_text` | 58.8% (107) | 50.5% (92) | +0.3 (-3.3 to 3.8) |
+| `hybrid_15_pages` (live) | 57.7% (105) | 51.1% (93) | - |
+| `hybrid_15_combine` | 59.3% (108) | 49.5% (90) | 0.0 (-3.0 to 3.0) |
+| `keyword_15_pages` | 56.0% (102) | 44.5% (81) | -4.1 (-7.7 to -0.5) |
+| `naive_rag` | 45.6% (83) | 35.7% (65) | -13.7 (-18.1 to -9.3) |
+
+- The highest score on the human questions, 62.1% for the complete-answers prompt, does not hold. On the held-out questions the prompt is 2.7 points below the same setup without it (-7.1 to 1.1).
+- The re-ranked page images are first on the held-out questions and ahead of the live setup on both sets. The lead over the live setup is not proven.
+- Keyword search alone is clearly worse on the held-out questions: -6.6 points (-12.1 to -1.1). The human questions showed only -1.6.
+- The switch from `small_images_and_text` to the live setup cost no measurable quality.
