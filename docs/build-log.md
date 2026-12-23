@@ -365,3 +365,22 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 | Full answer | 2.74 s (4.32) | 3.23 s (4.13) |
 
 - The median first word misses the 2-second target by 0.08 s. The two runs are two days apart, so provider speed can also differ.
+
+## 2026-12-23: Are we overfitting? A held-out test
+
+- Bex asks if the choices slowly overfit to the 182 human questions. The dataset also holds 182 machine-written English questions that no run used before. `python -m evals.run <setup> --held-out` asks these, with haiku only, and writes `results/<setup>.held_out.json`. They are harder: a median of 4 evidence pages against 2, and longer gold answers.
+- A new setup, `hybrid_15_combine`, is the live setup plus a prompt that lets haiku combine sources, read charts and do simple arithmetic. The idea comes from Gemini 4 Neon High, which read our 77 failed questions. Both question sets, haiku, no errors, $1.68 in total:
+
+| Pass rate | Human questions (used for all choices) | Held-out questions |
+| --- | --- | --- |
+| Naive RAG | 45.6% (83) | 35.7% (65) |
+| `hybrid_15_pages` (live) | 57.7% (105) | 51.1% (93) |
+| `hybrid_15_combine` | 59.3% (108) | 49.5% (90) |
+| Live setup against naive RAG (95% range) | +12.1 (6.6 to 18.1) | +15.4 (9.3 to 22.0) |
+| New prompt against the live setup (95% range) | +1.6 (-2.2 to 6.0) | -1.6 (-6.0 to 2.7) |
+
+- The big choice holds: the live setup beats naive RAG by at least as much on questions it was never tuned on.
+- The new prompt does not hold: its small gain on the human questions becomes a small loss on the held-out ones, and both sets together give 0.0 (-3.0 to 3.0). It is not adopted.
+- With the new prompt, haiku sets the refusal flag on 16 of 20 unanswerable questions, against 20. The other 4 answers still say that the documents do not hold the answer, so none of them invents a fact.
+- Learning: a gain of 1 to 3 points on the human questions alone is not a reason to change the chat.
+- The held-out set stays useful only while nobody tunes on it: use it to confirm a choice, and do not read its failures to find ideas.

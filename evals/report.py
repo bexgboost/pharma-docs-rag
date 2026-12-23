@@ -12,6 +12,7 @@ LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag":
           "complete_page_images": "Re-ranked page images (complete answers)",
           "small_images_and_text": "Re-ranked small images with text",
           "hybrid_15_pages": "Hybrid search (15 pages)", "keyword_15_pages": "Keyword search (15 pages)",
+          "hybrid_15_combine": "Hybrid search (15 pages, combine sources)",
           "gold_pages": "Gold pages (text)", "gold_page_images": "Gold pages (images)"}
 
 

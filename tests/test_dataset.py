@@ -28,3 +28,9 @@ def test_every_document_has_a_title():
     titles = dataset.doc_titles()
     assert set(titles) == set(dataset.doc_types())
     assert all(t.strip() for t in titles.values())
+
+
+def test_held_out_questions_are_182_others_with_evidence():
+    held_out = dataset.questions("sdg")
+    assert len(held_out) == 182 and all(q["evidence"] and q["gold"] for q in held_out)
+    assert not {q["query_id"] for q in held_out} & {q["query_id"] for q in dataset.questions()}

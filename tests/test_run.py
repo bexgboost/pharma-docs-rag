@@ -73,7 +73,7 @@ def test_the_10_page_setup_shows_haiku_10_pages_and_the_others_show_5(tmp_path, 
 
     monkeypatch.setattr(run, "RESULTS", tmp_path)
     monkeypatch.setattr(run, "setup_hash", lambda setup: "h")
-    monkeypatch.setattr(run, "load_questions", lambda setup: [q])
+    monkeypatch.setattr(run, "load_questions", lambda setup, held_out: [q])
     monkeypatch.setattr(search, "search", lambda *a: hits)
     monkeypatch.setattr(run.ans, "answer", answer)
     monkeypatch.setattr(run.jd, "judge", lambda q, g, a: {"verdict": "pass", "judge_reason": "r", "judge_cost": 0.001})
@@ -81,3 +81,25 @@ def test_the_10_page_setup_shows_haiku_10_pages_and_the_others_show_5(tmp_path, 
     assert seen == {run.HAIKU: [10]}
     run.run("page_images")
     assert seen == {run.HAIKU: [10, 5], **{m: [5] for m in run.MODELS if m != run.HAIKU}}
+
+
+def test_a_held_out_run_has_its_own_questions_and_file_and_runs_haiku_only(tmp_path, monkeypatch):
+    from rag import search
+
+    asked = []
+    hits = [{"doc_id": "a", "page": n, "rank": n, "distance": 0.1, "bm25": None, "rerank_score": None, "rerank_cost": None, "text": "t"} for n in range(1, 16)]
+
+    def answer(question, model, hits, **kw):
+        asked.append((question, model))
+        return {"model": model, "answer": "a", "refused": False, "cited": [], "invalid_citations": 0, "cost": 0.001,
+                "seconds": 1.0, "error": None, "prompt": []}
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "setup_hash", lambda setup: "h")
+    monkeypatch.setattr(search, "search", lambda *a: hits)
+    monkeypatch.setattr(run.ans, "answer", answer)
+    monkeypatch.setattr(run.jd, "judge", lambda q, g, a: {"verdict": "pass", "judge_reason": "r", "judge_cost": 0.001})
+    run.run("naive_rag", limit=2, held_out=True)
+    assert sorted(asked) == sorted((q["question"], run.HAIKU) for q in run.dataset.questions("sdg")[:2])
+    summary = run.json.loads((tmp_path / "naive_rag.held_out.json").read_text())["summary"]
+    assert summary[run.HAIKU]["pass"] == 2 and not (tmp_path / "naive_rag.json").exists()

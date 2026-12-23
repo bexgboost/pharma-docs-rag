@@ -32,7 +32,7 @@ What is true now: each choice and the reason for it. When a decision changes, ed
 13. **Two gold-page setups show the limit of a perfect search.** `gold_pages` (text) and `gold_page_images` give the model every evidence page of the question, with no search and no unanswerable questions. With images, haiku reaches 70.3%, qwen 72.0% and Sonnet 5.6 72.5%.
 14. **No score target against the ViDoRe V3 paper** (Bex, 23 Dec). The plan was to beat its best pipeline, 68.1% on Pharmaceuticals, by a wide margin. The gold-page runs (entry 13) show that better search alone cannot do that. Our best score is 65.4% (Sonnet 5.6 on `reranked_page_images`); the paper's judge (`evals/paper_judge.py`) gives that run 62.6%. The paper uses all Pharmaceuticals queries and we use 182, so the comparison is close but not exact.
 15. **Wrong gold answers stay as they are.** Questions 230, 271, 284 and 2072 have a wrong gold answer. The paper was scored against the same answers, so a fix on our side only would break the comparison.
-16. **The default prompt stays; the complete-answers prompt is not adopted.** It gave haiku 62.1% against 59.9%, which is inside the sampling variation. It stays in the table as its own setup, `complete_page_images`.
+16. **The default prompt stays; the complete-answers prompt is not adopted.** It gave haiku 62.1% against 59.9%, which is inside the sampling variation. It stays in the table as its own setup, `complete_page_images`. The combine prompt (`hybrid_15_combine`: join facts, read charts, calculate) is not adopted either: +1.6 points on the 182 human questions, -1.6 on the 182 held-out ones.
 
 ## Models
 

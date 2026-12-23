@@ -130,3 +130,11 @@ def test_page_text_sends_images_for_the_first_5_pages_only(monkeypatch):
     assert user["content"][-2]["text"] == "Text of this page:\ntext 7" and r["cited"] == [["a", 7]]
     assert system["content"] == ans.IMAGE_TEXT_SYSTEM + "\n" + ans.TEXT_ONLY
     assert ans.answer("q?", "m", hits=hits[:5], images=True, page_text=True)["prompt"][0]["content"] == ans.IMAGE_TEXT_SYSTEM
+
+
+def test_combine_adds_its_instruction_after_the_page_text_prompt(monkeypatch):
+    monkeypatch.setattr(ans.llm, "call", lambda *a, **kw: ({"answer": "a", "cited_sources": [1], "refused": False}, {}, {}))
+    monkeypatch.setattr(ans, "page_image", lambda doc_id, page, width: b"jpeg")
+    monkeypatch.setattr(ans.dataset, "doc_titles", lambda: {"a": "Title A", "b": "Title B"})
+    system = [ans.answer("q?", "m", hits=HITS, images=True, page_text=True, combine=c)["prompt"][0]["content"] for c in (False, True)]
+    assert system == [ans.IMAGE_TEXT_SYSTEM, ans.IMAGE_TEXT_SYSTEM + "\n" + ans.COMBINE]

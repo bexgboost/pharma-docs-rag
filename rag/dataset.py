@@ -92,10 +92,10 @@ def doc_titles() -> dict[str, str]:
 
 
 @functools.cache
-def questions() -> tuple[dict, ...]:
-    """The 182 human-written English queries, each with its evidence pages: {(doc_id, page): grade 1 or 2}."""
+def questions(generator="human") -> tuple[dict, ...]:
+    """The 182 human-written English queries, or with "sdg" the 182 machine-written ones, each with its evidence pages: {(doc_id, page): grade 1 or 2}."""
     q = pd.read_parquet(DATA / "queries/test-00000-of-00001.parquet")
-    q = q[(q.query_generator == "human") & (q.language == "english")]
+    q = q[(q.query_generator == generator) & (q.language == "english")]
     qrels = pd.read_parquet(DATA / "qrels/test-00000-of-00001.parquet")
     pages = corpus_map()
     evidence = {}

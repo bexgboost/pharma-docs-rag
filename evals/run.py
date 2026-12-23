@@ -1,4 +1,6 @@
-"""Run the eval for one setup: python -m evals.run <setup> [--limit N]
+"""Run the eval for one setup: python -m evals.run <setup> [--limit N] [--held-out]
+
+--held-out asks the 182 machine-written questions, which no choice was tuned on, with haiku only, and writes results/<setup>.held_out.json.
 
 Resumes from results/<setup>.json when the settings hash matches; re-runs only unfinished pairs and pairs marked error.
 """
@@ -38,6 +40,8 @@ SETUPS = {
     "hybrid_15_pages": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15},
     # the same with keyword search only, which also saves the embedding call
     "keyword_15_pages": {"kind": "rag", "parser": "text_layer", "mode": "keyword", "effort": "low", "pages": "image_and_text", "shown": 15},
+    # the hybrid 15 pages, and a prompt that allows an answer to combine sources, read charts and calculate
+    "hybrid_15_combine": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15, "combine": True},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -47,9 +51,9 @@ RESULTS = Path("results")
 ADDED = Path("evals/added_questions.jsonl")
 
 
-def models(name):
+def models(name, held_out=False):
     """The answer models of a setup."""
-    if name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text", "hybrid_15_pages", "keyword_15_pages"):
+    if held_out or name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text", "hybrid_15_pages", "keyword_15_pages", "hybrid_15_combine"):
         return [HAIKU]  # the cheap test first; the other models follow only if the change helps
     return MODELS + [STRONG] if name in ("reranked_page_images", "gold_page_images") else MODELS
 
@@ -64,7 +68,9 @@ def setup_hash(setup):
     return h.hexdigest()[:16]
 
 
-def load_questions(setup):
+def load_questions(setup, held_out=False):
+    if held_out:
+        return list(dataset.questions("sdg"))
     qs = list(dataset.questions())
     if setup["kind"] == "rag":  # "not in the documents" only exists when there are documents
         qs += [q for q in map(json.loads, ADDED.read_text().splitlines()) if q["kind"].startswith("unanswerable")]
@@ -95,7 +101,7 @@ def _mean(xs):
 
 def summarize(res):
     out = {}
-    for m in models(res.get("setup")):
+    for m in models(res.get("setup"), res.get("held_out", False)):
         its = [i for i in res["items"].values() if i["model"] == m]
         lab = [i for i in its if i["kind"] == "labelled"]
         judged = [i for i in lab if i["verdict"] in ("pass", "fail")]
@@ -117,13 +123,13 @@ def summarize(res):
     return out
 
 
-def run(name, limit=None):
+def run(name, limit=None, held_out=False):
     setup = SETUPS[name]
-    path = RESULTS / f"{name}.json"
+    path = RESULTS / (f"{name}.held_out.json" if held_out else f"{name}.json")
     h = setup_hash(setup)
     res = json.loads(path.read_text()) if path.exists() else {
         "setup": name, "settings": setup, "hash": h, "prompt_version": ans.PROMPT_VERSION,
-        "judge": jd.JUDGE, "judge_effort": jd.JUDGE_EFFORT, "items": {}, "retrieval": {},
+        "judge": jd.JUDGE, "judge_effort": jd.JUDGE_EFFORT, "items": {}, "retrieval": {}, "held_out": held_out,
     }
     if res["hash"] != h:
         raise SystemExit(f"{path} was made with other settings ({res['hash']}, now {h}). Move it away to start over.")
@@ -139,7 +145,7 @@ def run(name, limit=None):
         return i is None or i["error"] or i["verdict"] == "error"
 
     def one_question(q):
-        left = [m for m in models(name) if todo(q, m)]
+        left = [m for m in models(name, held_out) if todo(q, m)]
         if not left:
             return
         hits = None
@@ -163,7 +169,7 @@ def run(name, limit=None):
         for m in left:
             a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") in ("image", "image_and_text"),
                            page_text=setup.get("pages") == "image_and_text",
-                           complete=setup.get("complete", False))
+                           complete=setup.get("complete", False), combine=setup.get("combine", False))
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,
@@ -179,7 +185,7 @@ def run(name, limit=None):
                 res["items"][f"{q['query_id']}|{m}"] = item
         print(f"{q['query_id']}: " + " ".join(str(res["items"][f"{q['query_id']}|{m}"]["verdict"]) for m in left))
 
-    qs = load_questions(setup)[:limit]
+    qs = load_questions(setup, held_out)[:limit]
     with cf.ThreadPoolExecutor(8) as pool:
         futures = [pool.submit(one_question, q) for q in qs]
         try:
@@ -222,5 +228,6 @@ if __name__ == "__main__":
     p.add_argument("setup", choices=SETUPS)
     p.add_argument("--limit", type=int)
     p.add_argument("--rejudge", action="store_true", help="grade the saved answers again with the current judge")
+    p.add_argument("--held-out", action="store_true", help="ask the 182 machine-written questions, haiku only")
     a = p.parse_args()
-    rejudge(a.setup) if a.rejudge else run(a.setup, a.limit)
+    rejudge(a.setup) if a.rejudge else run(a.setup, a.limit, a.held_out)

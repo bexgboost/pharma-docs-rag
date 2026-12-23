@@ -54,7 +54,7 @@ answers, search_scores, best5, best10 = tables()
 answers = answers.assign(**{c: answers[c] * 100 for c in SHARES})
 st.title("Evaluations", anchor=False)
 st.markdown("Every setup answers the same 182 questions, written by people with gold answers, with three answer models. "
-            "Two setups also run a stronger model, Claude Sonnet 5.6, and five variants run only Claude Haiku 5.5: three of the re-ranked page images, and two with 15 pages and no re-ranker. "
+            "Two setups also run a stronger model, Claude Sonnet 5.6, and six variants run only Claude Haiku 5.5: three of the re-ranked page images, and three with 15 pages and no re-ranker. "
             "The RAG setups also get 20 questions that no page answers. Each setup changes one thing, so the table shows what each change is worth.")
 
 st.subheader("Answers", anchor=False)
