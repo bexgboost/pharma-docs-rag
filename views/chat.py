@@ -50,13 +50,15 @@ def sources(i, pairs):
 def how(turn):
     r, t = turn["result"], turn["times"]
     with st.expander("How this answer was made", type="compact"):
-        st.caption("Setup: re-ranked page images. Embedding and keyword search over the text of each page, a re-ranker sorts the 50 best pages, "
-                   "and the model gets the top 5, each as an image and as text.")
+        st.caption("Setup: hybrid search, 15 pages. Embedding and keyword search over the text of each page, and the model gets the top 15 as text, "
+                   "the first 5 also as images.")
         if turn["search_question"] != turn["question"]:
             st.caption(f"**The follow-up was rewritten to:** {chat.md(turn['search_question'])}")
-        st.dataframe([{"source": n, "PDF page": h["page"], "re-ranker score": round(h["rerank_score"], 3),
-                       "document": dataset.doc_titles()[h["doc_id"]]} for n, h in enumerate(turn["hits"], 1)], hide_index=True)
-        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0) + (turn["hits"][0]["rerank_cost"] or 0)
+        st.dataframe([{"source": n, "PDF page": h["page"], "cosine distance": h["distance"], "keyword score": h["bm25"],
+                       "document": dataset.doc_titles()[h["doc_id"]]} for n, h in enumerate(turn["hits"], 1)], hide_index=True,
+                     placeholder="–",  # a page that only one of the two searches found has one score
+                     column_config={c: st.column_config.NumberColumn(format="%.3f") for c in ("cosine distance", "keyword score")})
+        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0)
         st.caption(f"**Model:** {short(turn['model'])} · **tokens:** {r['tokens']} · **cost:** \\${cost:.4f}")
         st.caption(" · ".join(f"**{k.replace('_', ' ')}:** {v:.2f} s" for k, v in t.items()))
         st.json(r["prompt"], expanded=False)
@@ -89,7 +91,7 @@ def answer_part(i, turn):
     if r["refused"]:
         st.info(chat.badges(chat.md(r["answer"])))
         st.caption("The closest pages:")
-        sources(i, list(enumerate(turn["hits"], 1)))
+        sources(i, list(enumerate(turn["hits"][:5], 1)))
     else:
         st.markdown(chat.badges(chat.md(r["answer"])))
         sources(i, [(n, h) for n, h in enumerate(turn["hits"], 1) if [h["doc_id"], h["page"]] in r["cited"]])

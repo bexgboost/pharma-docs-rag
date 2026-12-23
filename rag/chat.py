@@ -7,8 +7,8 @@ from rag import answer as ans
 from rag import llm
 from rag.search import search
 
-# small_images_and_text: the best setup of the evals, with smaller images so that the answer starts sooner (decisions.md, App 12)
-SETUP = {"parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image_and_text"}
+# hybrid_15_pages: as good as the best setup of the evals within the sampling variation, and its answer starts sooner (decisions.md, App 12)
+SETUP = {"parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15}
 DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
 MAX_CHARS = 1000
 MAX_QUESTIONS = 20  # per browser session; a reload resets it, so the key's daily limit is the real limit
@@ -44,7 +44,7 @@ def without_images(prompt):
 
 
 def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=None):
-    """Returns the turn: the question searched for, the 5 pages, the answer record and the time of each step in seconds.
+    """Returns the turn: the question searched for, the pages, the answer record and the time of each step in seconds.
 
     The callbacks let the page show each step as it happens: the rewritten question (follow-ups only), the pages, the answer so far.
     A failed call is the turn's `error`. A spent key raises llm.BudgetExhausted, so the page can show BUDGET_MESSAGE.
@@ -63,7 +63,7 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
             if on_rewritten:
                 on_rewritten(turn["search_question"])
         t = time.perf_counter()
-        turn["hits"] = search(turn["search_question"], SETUP["parser"], SETUP["mode"], SETUP["rerank"])[:5]
+        turn["hits"] = search(turn["search_question"], SETUP["parser"], SETUP["mode"], n=SETUP["shown"])
         times["search"] = round(time.perf_counter() - t, 2)
     except llm.CallError as e:
         turn["error"] = str(e)

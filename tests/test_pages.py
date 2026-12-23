@@ -7,7 +7,7 @@ from rag import chat, llm
 
 PAGES = Path(__file__).parent.parent / "views"
 HIT = {"doc_id": "AAMkeynoteChoe2021", "page": 1, "rank": 1, "distance": None, "bm25": 3.1,
-       "rerank_score": 0.9, "rerank_cost": 0.002, "text": "x"}  # found by keywords only, so it has no distance
+       "rerank_score": None, "rerank_cost": None, "text": "x"}  # found by keywords only, so it has no distance
 
 
 def page(name):
@@ -66,6 +66,17 @@ def test_chat_example_question(monkeypatch):
     assert not any(b.label == example.label for b in at.button)  # the examples hide once the chat has started
     next(b for b in at.button if b.label == "New chat").click().run()
     assert at.session_state.turns == [] and at.session_state.asked == 1
+
+
+def test_a_refusal_shows_the_5_closest_pages(monkeypatch):
+    def refuse(*a, **kw):
+        turn = fake_ask(*a, **kw)
+        return {**turn, "hits": [{**HIT, "page": n} for n in range(1, 16)], "result": {**turn["result"], "refused": True, "cited": []}}
+
+    monkeypatch.setattr(chat, "ask", refuse)
+    at = page("chat").run()
+    at.chat_input[0].set_value("q?").run()
+    assert not at.exception and sum("· p. " in b.label for b in at.button) == 5
 
 
 def test_documents_lists_52_and_shows_a_page():

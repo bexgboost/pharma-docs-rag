@@ -345,3 +345,10 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The first word comes sooner on 19 of 24 questions with hybrid (median gain 0.67 s) and on 23 of 24 with keyword (1.13 s).
 - Learning: more evidence pages do not give more passes, as in the 10-page test. With keyword search, almost all of the 2.3 s is haiku itself, so a faster search cannot make the first word come much sooner.
 - The chat is not changed yet. Bex chooses the setup.
+
+## 2026-12-23: The chat runs hybrid search with 15 pages (local only)
+
+- Bex chooses `hybrid_15_pages` for the chat. It is not pushed or deployed: the live app still runs naive RAG.
+- "How this answer was made" shows the cosine distance and the keyword score of each page in place of the re-ranker score. A refusal shows the 5 closest pages, not all 15. The About and Evaluations pages describe the new setups.
+- A headless browser asked three questions on the laptop: a date question, a follow-up and an off-topic question. There were no errors, the off-topic question was refused, and the full answers took 3.1 to 3.9 s.
+- One weak answer: the follow-up "Who declared it?" was rewritten and searched correctly, but the pages do not name a person. haiku repeated the date and did not say that the name is missing.

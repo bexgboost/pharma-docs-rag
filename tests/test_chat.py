@@ -6,7 +6,7 @@ from evals import run
 from rag import answer as ans
 from rag import chat, llm
 
-HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "rerank_score": 0.5, "rerank_cost": 0.002, "text": f"page {i}"} for i in range(1, 11)]
+HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "rerank_score": None, "rerank_cost": None, "text": f"page {i}"} for i in range(1, 16)]
 
 
 def fake_answer(question, model, hits=None, effort="low", on_answer=None, images=False, page_text=False):
@@ -20,7 +20,7 @@ def fake_answer(question, model, hits=None, effort="low", on_answer=None, images
 
 @pytest.fixture
 def fakes(monkeypatch):
-    monkeypatch.setattr(chat, "search", lambda q, table, mode, rerank: HITS)
+    monkeypatch.setattr(chat, "search", lambda q, table, mode, n: HITS[:n])
     monkeypatch.setattr(ans, "answer", fake_answer)
     monkeypatch.setattr(ans, "rewrite", lambda q, history, model: (f"full: {q}", 0.0002))
 
@@ -29,7 +29,7 @@ def test_first_question_goes_straight_to_search(fakes):
     seen, text = [], []
     turn = chat.ask("When was Zarxio approved?", [], chat.DEFAULT_MODEL, on_pages=seen.append, on_answer=text.append)
     assert turn["search_question"] == "When was Zarxio approved?" and "rewrite" not in turn["times"]
-    assert seen == [HITS[:5]] and fake_answer.hits == HITS[:5]
+    assert seen == [HITS] and fake_answer.hits == HITS  # all 15 pages
     assert text[-1] == "Zarxio was approved in 2015 (Source 1)."
     assert turn["times"]["first_word"] <= turn["times"]["full_answer"] and turn["error"] is None
 
@@ -49,7 +49,7 @@ def test_on_rewritten_gets_the_rewrite_only_on_a_follow_up(fakes):
 
 
 def test_failed_search_is_an_error_not_a_crash(fakes, monkeypatch):
-    def boom(*a):
+    def boom(*a, **k):
         raise llm.CallError("HTTP 500")
 
     monkeypatch.setattr(chat, "search", boom)
@@ -58,7 +58,7 @@ def test_failed_search_is_an_error_not_a_crash(fakes, monkeypatch):
 
 
 def test_failed_turn_is_logged_as_an_error(fakes, monkeypatch, capsys):
-    def boom(*a):
+    def boom(*a, **k):
         raise llm.CallError("HTTP 500")
 
     monkeypatch.setattr(chat, "search", boom)
@@ -78,7 +78,7 @@ def test_failed_rewrite_searches_the_question_as_typed(fakes, monkeypatch, capsy
 
 
 def test_spent_key_stops_the_turn(fakes, monkeypatch):
-    def spent(*a):
+    def spent(*a, **k):
         raise llm.BudgetExhausted("Key limit exceeded")
 
     monkeypatch.setattr(chat, "search", spent)
@@ -100,7 +100,7 @@ def test_markers_become_badges():
 
 def test_the_chat_runs_a_setup_of_the_evals(fakes):
     chat.ask("q?", [], chat.DEFAULT_MODEL)
-    assert {"kind": "rag", **chat.SETUP} == run.SETUPS["small_images_and_text"] and fake_answer.images
+    assert {"kind": "rag", **chat.SETUP} == run.SETUPS["hybrid_15_pages"] and fake_answer.images
 
 
 def test_the_turn_keeps_the_prompt_without_the_images(fakes):
