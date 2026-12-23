@@ -16,7 +16,8 @@ from evals import scores
 from rag import answer as ans
 from rag import dataset, llm
 
-MODELS = ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5", "qwen/qwen3.8-flash"]
+HAIKU = "anthropic/claude-haiku-5.5"
+MODELS = ["openai/gpt-6-luna", HAIKU, "qwen/qwen3.8-flash"]
 STRONG = "anthropic/claude-sonnet-5.6"  # 20 times the price of haiku, so not in MODELS, which the chat page offers
 SETUPS = {
     "closed_book": {"kind": "closed_book", "effort": "low"},
@@ -27,6 +28,8 @@ SETUPS = {
     "page_images": {"kind": "rag", "parser": "text_layer", "mode": "vector", "effort": "low", "pages": "image"},
     # the page images again, with a better search: vectors plus keywords, then the re-ranker picks the pages
     "reranked_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image"},
+    # the same search again, but the model sees the 10 best pages, not 5
+    "reranked_10_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image", "shown": 10},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -38,6 +41,8 @@ ADDED = Path("evals/added_questions.jsonl")
 
 def models(name):
     """The answer models of a setup."""
+    if name == "reranked_10_page_images":
+        return [HAIKU]  # the cheap test first; the other models follow only if 10 pages help
     return MODELS + [STRONG] if name == "reranked_page_images" else MODELS
 
 
@@ -146,7 +151,7 @@ def run(name, limit=None):
                     "hits": [{k: x[k] for k in ("doc_id", "page", "rank", "distance", "bm25", "rerank_score")} for x in hits],
                     "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
                 }
-        shown = hits if setup["kind"] == "oracle" else hits[:5] if hits is not None else None
+        shown = hits if setup["kind"] == "oracle" else hits[:setup.get("shown", 5)] if hits is not None else None
         for m in left:
             a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") == "image")
             a.pop("prompt")

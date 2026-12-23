@@ -54,7 +54,7 @@ answers, search_scores, best5, best10 = tables()
 answers = answers.assign(**{c: answers[c] * 100 for c in SHARES})
 st.title("Evaluations", anchor=False)
 st.markdown("Every setup answers the same 182 questions, written by people with gold answers, with three answer models. "
-            "One setup also runs a stronger model, Claude Sonnet 5.6. "
+            "One setup also runs a stronger model, Claude Sonnet 5.6, and the 10-page setup runs only Claude Haiku 5.5. "
             "The RAG setups also get 20 questions that no page answers. Each setup changes one thing, so the table shows what each change is worth.")
 
 st.subheader("Answers", anchor=False)
@@ -97,7 +97,7 @@ st.markdown(f"""
 - **MRR:** 1 divided by the rank of the first evidence page, averaged over the questions.
 - **nDCG@10:** rewards evidence pages near the top, with the dataset's grades (1 or 2) as gains.
 
-Only the top 5 pages go to the answer model.
+Only the top 5 pages go to the answer model, or the top 10 in the 10-page setup.
 """)
 
 st.subheader("How far to trust the judges", anchor=False)

@@ -57,3 +57,27 @@ def test_the_strong_model_runs_on_one_setup_only():
     assert run.models("reranked_page_images") == run.MODELS + [run.STRONG]
     assert run.models("naive_rag") == run.MODELS
     assert run.STRONG not in run.MODELS  # the chat page offers MODELS to visitors
+
+
+def test_the_10_page_setup_shows_haiku_10_pages_and_the_others_show_5(tmp_path, monkeypatch):
+    from rag import search
+
+    hits = [{"doc_id": "a", "page": n, "rank": n, "distance": 0.1, "bm25": None, "rerank_score": 0.5, "rerank_cost": 0.002, "text": "t"} for n in range(1, 11)]
+    q = {"query_id": 1, "kind": "labelled", "question": "q", "gold": "g", "evidence": {("a", 7): 2}}
+    seen = {}
+
+    def answer(question, model, hits, **kw):
+        seen.setdefault(model, []).append(len(hits))
+        return {"model": model, "answer": "a", "refused": False, "cited": [["a", 7]], "invalid_citations": 0, "cost": 0.001,
+                "seconds": 1.0, "error": None, "prompt": []}
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "setup_hash", lambda setup: "h")
+    monkeypatch.setattr(run, "load_questions", lambda setup: [q])
+    monkeypatch.setattr(search, "search", lambda *a: hits)
+    monkeypatch.setattr(run.ans, "answer", answer)
+    monkeypatch.setattr(run.jd, "judge", lambda q, g, a: {"verdict": "pass", "judge_reason": "r", "judge_cost": 0.001})
+    run.run("reranked_10_page_images")
+    assert seen == {run.HAIKU: [10]}
+    run.run("page_images")
+    assert seen == {run.HAIKU: [10, 5], **{m: [5] for m in run.MODELS if m != run.HAIKU}}

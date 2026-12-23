@@ -213,3 +213,22 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - So our judge does not hide a win: by the paper's own rule we are 5.5 points under its 68.1%. The paper's score is inside our 95% range, and the question sets differ (all Pharmaceuticals queries there, 182 human-written English ones here).
 - The paper's judge also fails Sonnet on questions 230, 284 and 2072, where the gold answer is wrong. It sees only the gold answer, not the page.
 - 53 of Sonnet's 63 failures (our judge) are on questions where the 5 pages miss at least one evidence page. This is the largest place to gain.
+
+## 2026-12-23: Ten pages instead of five
+
+- The new setup `reranked_10_page_images` changes one thing: the model sees the 10 best re-ranked pages as images, not 5. Only haiku runs, as a cheap test before the other models. Cost: $1.04, no errors.
+
+| haiku, re-ranked page images | 5 pages | 10 pages |
+| --- | --- | --- |
+| Pass rate | 59.9% (109 of 182) | 60.4% (110 of 182) |
+| Questions with every evidence page shown | 84 | 102 |
+| Citation match | 66.1% | 66.0% |
+| Refusals on the 20 unanswerable questions | 20 | 20 |
+| Cost per question, with judge and re-ranker | $0.0043 | $0.0051 |
+| Seconds per question, without the search | 3.8 | 4.1 |
+
+- Ten pages do not help: +0.5 points, inside the sampling variation (95% range -2.7 to 3.8). Five questions turn from fail to pass, and four from pass to fail. So luna, qwen and Sonnet do not run on this setup.
+- The run is valid. Every question got 10 pages, and 53 of the 182 answers cite at least one of pages 6 to 10. The search ran again, and 169 of 182 questions got the same top 5 in the same order.
+- Pages 6 to 10 hold evidence for 53 questions. On these, haiku passes 23 with 10 pages and 22 with 5.
+- Learning: the entries before this one read the missing evidence pages as the largest place to gain. This test does not support that for ranks 6 to 10. Questions with missing pages are often broad ("Summarize the efforts…") and have many evidence pages, so they are also harder to answer in full.
+- What fails now, from a keyword count over the judge's reasons for haiku's 72 failures: 48 answers miss a point of the gold answer, 13 give a wrong or contrary answer, and 11 are refusals. The same count on gold page images, where every evidence page is shown, gives 36, 11 and 7 of 54. So incomplete answers are the largest group even when the pages are right.
