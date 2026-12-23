@@ -1,7 +1,5 @@
 {
   "config": {
     "MD013": false
-  },
-  // Raw parser outputs are data, not prose
-  "ignores": ["docs/explorations/**/out/**"]
+  }
 }

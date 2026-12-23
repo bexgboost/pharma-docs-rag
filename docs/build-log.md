@@ -88,9 +88,9 @@ The file `decisions.md` holds what we decided, and why.
   - The evals have a separate key.
   - A minimal test page is deployed on the first day.
 
-## 2026-10-29: Dirty exploration
+## 2026-10-29: Tests of the data and the tools
 
-- Before the build, we ran practical tests of the dataset, the PDFs, three local parsers, OpenRouter, LanceDB, Streamlit, Docker and the deploy tools. The report is `explorations/2026-10-29-dirty-exploration.md`.
+- Before the build, we ran practical tests of the dataset, the PDFs, three local parsers, OpenRouter, LanceDB, Streamlit, Docker and the deploy tools.
 - Live OpenRouter calls cost $0.03, all with invented questions.
 - The most important results:
   - The dataset's page numbers are 0-based, and its page ids are sorted as text.

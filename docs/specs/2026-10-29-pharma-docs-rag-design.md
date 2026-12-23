@@ -1,6 +1,6 @@
 # pharma-docs-rag: design
 
-Date: 29 Oct 2026, updated 31 Oct with the findings of `docs/explorations/2026-10-29-dirty-exploration.md`.
+Date: 29 Oct 2026, updated 31 Oct with the results of tests of the data and the tools.
 
 This file says what to build. The reasons for each choice are in `docs/decisions.md`.
 

@@ -33,8 +33,6 @@ Every model call uses `rag/llm.py`. This file streams the reply. It also reports
 
 **Reasons:** `docs/decisions.md`.
 
-**Verified API behaviour:** `docs/explorations/2026-10-29-dirty-exploration/*/findings.md`.
-
 ---
 
 ## Scope: this plan and the next ones
@@ -529,7 +527,7 @@ Write a temporary script in `$CLAUDE_JOB_DIR/tmp/draft_titles.py` (not committed
 - the `doc_id`
 - the PDF metadata title
 - the metadata `url`
-- the largest-font text of page 1 (copy `largest_font_text` from `docs/explorations/2026-10-29-dirty-exploration/pdfs/03_titles.py`)
+- the largest-font text of page 1
 
 It also renders page 1 of each PDF at scale 0.5 to `$CLAUDE_JOB_DIR/tmp/covers/<doc_id>.png`.
 

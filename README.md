@@ -173,7 +173,7 @@ uv run python -m evals.run naive_rag
 | `data/` | The PDFs, questions, parsed pages and search index |
 | [`docs/decisions.md`](docs/decisions.md) | Every current choice and its reason |
 | [`docs/build-log.md`](docs/build-log.md) | What we tried, what failed and what fixed it |
-| [`docs/explorations/`](docs/explorations/) | Measured facts about the data and the tools |
+| [`docs/explorations/`](docs/explorations/) | Ideas from an outside model to improve the chat, and which ones failed |
 
 ## Licences and credits
 

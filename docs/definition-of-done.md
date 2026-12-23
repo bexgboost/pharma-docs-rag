@@ -110,10 +110,9 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] The README states honestly what the project is and is not, and its limits, as on the About page (Plan 4).
 - [x] The README gives the total cost to build it and the cost to run it per day (Plan 4).
 - [x] The README tells a reader how to run it: `uv sync`, `.env` from `.env.example`, the app command, and one command per setup (Plan 4).
-- [ ] The three parts of `docs/` are complete (Plans 1–4):
+- [ ] These two docs are complete (Plans 1–4):
   - `docs/decisions.md` holds every current choice with its reason.
   - `docs/build-log.md` holds what failed and how it was fixed.
-  - `docs/explorations/` holds the measured facts behind the spec.
 - [ ] `results/*.json` holds every eval answer, verdict, page list and score, so a reader can check any number in the table (Plans 1 and 2).
 - [x] `evals/hand_labels.csv` and `evals/added_questions.jsonl` are in the repo (Plan 1).
 - [x] The tests pass in CI on every push (Plan 1).
