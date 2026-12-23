@@ -53,8 +53,8 @@ def test_gold_pages_setup_has_no_unanswerable_questions():
     assert len(qs) == 182 and {q["kind"] for q in qs} == {"labelled"}
 
 
-def test_the_strong_model_runs_on_one_setup_only():
-    assert run.models("reranked_page_images") == run.MODELS + [run.STRONG]
+def test_the_strong_model_runs_on_two_setups_only():
+    assert [n for n in run.SETUPS if run.STRONG in run.models(n)] == ["reranked_page_images", "gold_page_images"]
     assert run.models("naive_rag") == run.MODELS
     assert run.STRONG not in run.MODELS  # the chat page offers MODELS to visitors
 

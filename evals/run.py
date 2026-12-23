@@ -45,7 +45,7 @@ def models(name):
     """The answer models of a setup."""
     if name in ("reranked_10_page_images", "complete_page_images"):
         return [HAIKU]  # the cheap test first; the other models follow only if the change helps
-    return MODELS + [STRONG] if name == "reranked_page_images" else MODELS
+    return MODELS + [STRONG] if name in ("reranked_page_images", "gold_page_images") else MODELS
 
 
 def setup_hash(setup):

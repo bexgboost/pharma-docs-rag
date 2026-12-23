@@ -276,3 +276,16 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The pick is slow: a median of 7.0 s, and 28 s at the 95th percentile, on top of the search and the answer. This leaves little room under the 10-second limit for a median answer (decisions.md, App 12).
 - The limit for any re-ordering of these 20 pages is an R_cap@5 of 87.0%. For 12 questions, the 20 pages hold no evidence page.
 - Learning: three changes in a row (10 pages, the complete-answers prompt, the image pick) are worth 0 to 3 points each. haiku reaches only 70.3% on the gold pages, so a wide margin over 68.1% is not possible with haiku, whatever the search does.
+
+## 2026-12-23: Claude Sonnet 5.6 on the gold page images
+
+- This run shows the limit of a perfect search for the stronger model. Sonnet gets every evidence page of the question as an image, with no search. It passes 72.5% (132 of 182, 95% range 65.9 to 79.1). Cost: $3.15 of Anthropic credit and $0.22 on OpenRouter for the judge. No errors.
+
+| Gold pages (images) | luna | haiku | qwen | Sonnet 5.6 |
+| --- | --- | --- | --- | --- |
+| Pass rate | 57.1% | 70.3% | 72.0% | 72.5% |
+
+- Sonnet is level with haiku (+2.2 points, -3.3 to 7.7) and qwen (+0.5, -4.9 to 6.0) when all three see the right pages.
+- A perfect search is worth 7.1 points to Sonnet (2.2 to 12.6): 65.4% with our best search, 72.5% with the gold pages.
+- 34 questions fail with all four models on the gold pages. At least 4 of them, 230, 271, 284 and 2072, have a wrong gold answer. In Sonnet's 50 failures, the keyword count gives 34 answers that miss a point, 12 wrong or contrary answers and 4 refusals.
+- Learning: with these four models and our strict judge, even a perfect search ends about 4 points above the paper's best pipeline (68.1%), and that number is inside Sonnet's 95% range. A wide margin over the paper is not realistic by better search alone.
