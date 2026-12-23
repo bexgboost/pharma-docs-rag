@@ -117,3 +117,16 @@ def test_page_text_sends_small_images_each_with_its_text(monkeypatch):
     assert [c["type"] for c in user["content"]] == ["text", "image_url", "text"] * 2 + ["text"]
     assert user["content"][2]["text"] == f"Text of this page:\n{HITS[0]['text']}" and widths == [ans.SMALL_WIDTH] * 2
     assert "and then the text of the page" in system["content"]
+
+
+def test_page_text_sends_images_for_the_first_5_pages_only(monkeypatch):
+    monkeypatch.setattr(ans.llm, "call", lambda *a, **kw: ({"answer": "a", "cited_sources": [7], "refused": False}, {}, {}))
+    monkeypatch.setattr(ans, "page_image", lambda doc_id, page, width: b"jpeg")
+    monkeypatch.setattr(ans.dataset, "doc_titles", lambda: {"a": "Title A"})
+    hits = [{"doc_id": "a", "page": n, "text": f"text {n}"} for n in range(1, 8)]
+    r = ans.answer("q?", "m", hits=hits, images=True, page_text=True)
+    system, user = r["prompt"]
+    assert [c["type"] for c in user["content"]] == ["text", "image_url", "text"] * 5 + ["text", "text"] * 2 + ["text"]
+    assert user["content"][-2]["text"] == "Text of this page:\ntext 7" and r["cited"] == [["a", 7]]
+    assert system["content"] == ans.IMAGE_TEXT_SYSTEM + "\n" + ans.TEXT_ONLY
+    assert ans.answer("q?", "m", hits=hits[:5], images=True, page_text=True)["prompt"][0]["content"] == ans.IMAGE_TEXT_SYSTEM

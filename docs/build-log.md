@@ -322,3 +322,26 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 
 - The first word comes sooner on 14 of 16 questions, by a median of 0.7 s. This is not enough.
 - **Next idea, not tested on answers yet: no re-ranker, more pages.** From the saved search-only lists, the top 15 of hybrid search hold every evidence page for 102 questions, and the top 15 of keyword search for 95, against 85 for the re-ranked top 5. In a timing test on 12 questions, 15 pages as text with images for the first 5 started as fast as 5 pages with images (2.1 s against 2.3 s). So the chat can save the re-ranker's time, and with keyword search the embedding's time too. The OpenRouter key has $0.21 left of its $40 limit, so the evals wait.
+
+## 2026-12-23: 15 pages and no re-ranker
+
+- Two new setups drop the re-ranker. haiku gets 15 pages as text, and the first 5 also as 600-pixel images. `hybrid_15_pages` finds the pages with embedding and keyword search, `keyword_15_pages` with keyword search only. Both ran on all 202 questions with haiku, with no errors. All 20 unanswerable questions are refused. Answers and judge cost about $0.90 in total.
+
+| haiku, 182 questions | Pass rate | Change from the current chat (95% range) | Every evidence page shown | Cost per answer, no judge |
+| --- | --- | --- | --- | --- |
+| Current chat: `small_images_and_text` | 58.8% (107) | - | 85 | $0.0029 |
+| `hybrid_15_pages` | 57.7% (105) | -1.1 (-6.0 to 3.8) | 102 | $0.0012 |
+| `keyword_15_pages` | 56.0% (102) | -2.7 (-6.6 to 1.1) | 95 | $0.0012 |
+
+- Against `reranked_page_images` (59.9%), hybrid changes by -2.2 points (-7.1 to 2.7) and keyword by -3.8 (-8.2 to 0.0). Against naive RAG, both are clearly better: +12.1 (6.6 to 18.1) and +10.4 (5.5 to 15.9).
+- Speed on the laptop: 24 questions, a 6 s pause before each, all three versions at the same time, in 6 parallel processes. These times cannot be compared with the earlier tables, which used other questions and one process.
+
+| Median (95th percentile) | Current chat | Hybrid, 15 pages | Keyword, 15 pages |
+| --- | --- | --- | --- |
+| Pages found | 1.46 s (2.03) | 0.76 s (0.94) | 0.01 s (0.02) |
+| First answer word | 3.18 s (5.78) | 2.56 s (4.56) | 2.31 s (3.02) |
+| Full answer | 4.07 s (6.63) | 3.48 s (5.34) | 3.05 s (4.08) |
+
+- The first word comes sooner on 19 of 24 questions with hybrid (median gain 0.67 s) and on 23 of 24 with keyword (1.13 s).
+- Learning: more evidence pages do not give more passes, as in the 10-page test. With keyword search, almost all of the 2.3 s is haiku itself, so a faster search cannot make the first word come much sooner.
+- The chat is not changed yet. Bex chooses the setup.

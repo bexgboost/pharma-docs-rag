@@ -34,6 +34,10 @@ SETUPS = {
     "complete_page_images": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image", "complete": True},
     # the re-ranked page images, made faster: 600-pixel images, each with the text of its page
     "small_images_and_text": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image_and_text"},
+    # no re-ranker, to save its time: 15 pages as text, the first 5 also as small images
+    "hybrid_15_pages": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15},
+    # the same with keyword search only, which also saves the embedding call
+    "keyword_15_pages": {"kind": "rag", "parser": "text_layer", "mode": "keyword", "effort": "low", "pages": "image_and_text", "shown": 15},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -45,7 +49,7 @@ ADDED = Path("evals/added_questions.jsonl")
 
 def models(name):
     """The answer models of a setup."""
-    if name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text"):
+    if name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text", "hybrid_15_pages", "keyword_15_pages"):
         return [HAIKU]  # the cheap test first; the other models follow only if the change helps
     return MODELS + [STRONG] if name in ("reranked_page_images", "gold_page_images") else MODELS
 
@@ -145,7 +149,7 @@ def run(name, limit=None):
             from rag.search import search  # here, so the closed-book and web setups do not load LanceDB
 
             try:
-                hits = search(q["question"], setup["parser"], setup["mode"], setup.get("rerank", False))
+                hits = search(q["question"], setup["parser"], setup["mode"], setup.get("rerank", False), max(10, setup.get("shown", 5)))
             except llm.CallError as e:
                 print(f"{q['query_id']}: search failed: {e}")
                 return

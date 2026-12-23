@@ -35,3 +35,11 @@ def test_rerank_orders_the_candidates_by_the_rerankers_score(tmp_path, monkeypat
     hits = search.search("naloxone dose?", "t_rerank", mode="hybrid", rerank=True)
     assert hits[0]["page"] == 3 and hits[0]["rank"] == 1
     assert hits[0]["rerank_score"] == 1.0 and hits[0]["rerank_cost"] == 0.002
+
+
+def test_keyword_search_needs_no_embedding_and_returns_n_pages(tmp_path, monkeypatch):
+    make_table(tmp_path, monkeypatch, "t_keyword")
+    monkeypatch.setattr(llm, "embed", None)  # a call would fail
+    hits = search.search("drug approvals or shortage", "t_keyword", mode="keyword")
+    assert {h["page"] for h in hits} == {3, 5} and hits[0]["bm25"] is not None and hits[0]["distance"] is None
+    assert len(search.search("drug approvals or shortage", "t_keyword", mode="keyword", n=1)) == 1
