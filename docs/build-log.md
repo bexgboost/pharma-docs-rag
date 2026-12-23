@@ -232,3 +232,29 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Pages 6 to 10 hold evidence for 53 questions. On these, haiku passes 23 with 10 pages and 22 with 5.
 - Learning: the entries before this one read the missing evidence pages as the largest place to gain. This test does not support that for ranks 6 to 10. Questions with missing pages are often broad ("Summarize the efforts…") and have many evidence pages, so they are also harder to answer in full.
 - What fails now, from a keyword count over the judge's reasons for haiku's 72 failures: 48 answers miss a point of the gold answer, 13 give a wrong or contrary answer, and 11 are refusals. The same count on gold page images, where every evidence page is shown, gives 36, 11 and 7 of 54. So incomplete answers are the largest group even when the pages are right.
+
+## 2026-12-23: A prompt that asks for complete answers
+
+- The new setup `complete_page_images` changes one thing in `reranked_page_images`: the system prompt also asks for every point the pages give on the question (`COMPLETE` in `rag/answer.py`). The model sees 5 pages. Only haiku runs. Cost: $0.87, no errors. The default prompt is unchanged, so all older results stay valid.
+
+| haiku, re-ranked page images | Default prompt | Complete answers |
+| --- | --- | --- |
+| Pass rate | 59.9% (109 of 182) | 62.1% (113 of 182) |
+| Citation match | 66.1% | 68.0% |
+| Refusals on the 20 unanswerable questions | 20 | 20 |
+| Answer length, median (mean) | 72 (90) words | 64 (91) words |
+| Seconds per question, median | 3.4 | 4.2 |
+
+- The gain is 2.2 points, inside the sampling variation (95% range -0.5 to 5.5). Six questions turn from fail to pass, and two from pass to fail.
+- The answers did not get longer on average. Answers that miss a point of the gold answer fall from 43 to 38, by the same keyword count as in the entry before. So the instruction does not solve the incomplete answers.
+- The mean time is 9.7 s, because six answers took 105 to 186 s. The cause is not known. Without them the mean is 5.5 s.
+- What a perfect search would fix, from the saved haiku answers on gold page images:
+
+| Evidence pages in the top 5 | Questions | Pass now | Pass with gold pages |
+| --- | --- | --- | --- |
+| All | 84 | 74 | 71 |
+| Some | 72 | 38 | 45 |
+| None | 26 | 1 | 12 |
+
+- Learning: the 26 questions with no evidence page in the top 5 are the most concentrated loss. For 23 of them, the pool of the search-only test holds an evidence page, and for 14 it ranks between 6 and 20. The re-ranker reads only the text of a page, not its charts.
+- Of the 69 failures, haiku passes 24 when it gets the gold pages. The other 45 fail on the gold pages too, so search alone cannot fix them for haiku.

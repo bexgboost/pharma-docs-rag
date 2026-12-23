@@ -9,6 +9,7 @@ from rag import dataset
 LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag": "Naive RAG", "dataset_ocr": "Dataset OCR",
           "page_images": "Page images", "reranked_page_images": "Re-ranked page images",
           "reranked_10_page_images": "Re-ranked page images (10 pages)",
+          "complete_page_images": "Re-ranked page images (complete answers)",
           "gold_pages": "Gold pages (text)", "gold_page_images": "Gold pages (images)"}
 
 

@@ -100,3 +100,9 @@ def test_images_send_each_page_as_a_picture_after_its_title(monkeypatch):
     assert content[1]["image_url"]["url"] == "data:image/jpeg;base64,anBlZw=="
     assert "foo" not in str(content)  # the page text is not sent
     assert fake_call.messages[0]["content"] == ans.IMAGE_SYSTEM and r["cited"] == [["a", 3]]
+
+
+def test_complete_adds_its_instruction_and_the_default_prompt_stays_the_same(monkeypatch):
+    monkeypatch.setattr(ans.llm, "call", lambda *a, **kw: ({"answer": "a", "cited_sources": [1], "refused": False}, {}, {}))
+    system = [ans.answer("q?", "m", hits=HITS, complete=c)["prompt"][0]["content"] for c in (False, True)]
+    assert system == [ans.RAG_SYSTEM, ans.RAG_SYSTEM + "\n" + ans.COMPLETE]
