@@ -74,3 +74,16 @@ def test_rate_limit_inside_the_stream_is_retried(monkeypatch):
     monkeypatch.setattr(llm.client.chat.completions, "create", create)
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
     assert llm.call("m", [], schema={"type": "object"})[0] == {"a": 1}
+
+
+def test_rerank_gives_one_score_per_document_in_document_order(monkeypatch):
+    raw = {"results": [{"index": 1, "relevance_score": 0.9}, {"index": 0, "relevance_score": 0.2}], "usage": {"cost": 0.002}}
+    monkeypatch.setattr(llm.client, "post", lambda path, **kw: raw)
+    assert llm.rerank("q", ["a", "b"]) == ([0.2, 0.9], 0.002)
+
+
+@pytest.mark.parametrize("raw", [{"error": {"message": "upstream failed"}}, {"results": [{"index": 0, "relevance_score": 0.2}]}])
+def test_rerank_raises_on_an_error_or_a_missing_document(monkeypatch, raw):
+    monkeypatch.setattr(llm.client, "post", lambda path, **kw: raw)
+    with pytest.raises(llm.CallError):
+        llm.rerank("q", ["a", "b"])

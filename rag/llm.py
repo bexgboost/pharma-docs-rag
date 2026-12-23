@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 EMBED_MODEL = "openai/text-embedding-3-small"
+RERANK_MODEL = "cohere/rerank-4-fast"
 # With no key (tests, CI) the client still builds; any real call then fails with HTTP 401
 client = openai.OpenAI(
     base_url="https://openrouter.ai/api/v1", api_key=os.environ.get("OPENROUTER_API_KEY") or "no-key", timeout=180, max_retries=2
@@ -128,3 +129,19 @@ def embed(texts: list[str]) -> list[list[float]]:
     except openai.APIError as e:
         raise CallError(f"{type(e).__name__}: {e}") from e
     return [d.embedding for d in sorted(resp.data, key=lambda d: d.index)]
+
+
+def rerank(question: str, texts: list[str]) -> tuple[list[float], float | None]:
+    """One relevance score per text, in the order of `texts`, and the cost. The scores are not calibrated: use them only to sort."""
+    try:
+        raw = client.post("/rerank", body={"model": RERANK_MODEL, "query": question, "documents": texts, "top_n": len(texts)}, cast_to=object)
+    except openai.APIStatusError as e:
+        _status_error(e)
+    except openai.APIError as e:
+        raise CallError(f"{type(e).__name__}: {e}") from e
+    if raw.get("error"):
+        raise CallError(f"error in 200 reply: {raw['error']}")
+    scores = {r["index"]: r["relevance_score"] for r in raw.get("results") or []}
+    if len(scores) != len(texts):
+        raise CallError(f"the re-ranker scored {len(scores)} of {len(texts)} texts")
+    return [scores[i] for i in range(len(texts))], (raw.get("usage") or {}).get("cost")

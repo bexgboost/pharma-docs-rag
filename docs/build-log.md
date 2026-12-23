@@ -159,3 +159,21 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Learning: with these three models, even a perfect search with images reaches about 72%, 4 points above the paper's best pipeline (68.1%) and below its own gold-page score (76.1%, Gemini 3 Pro with images). A wide margin over 68% also needs a stronger answer model.
 - 38 of 182 questions fail with all three models even on the right pages. The two causes seen in a sample of 12 are a missed point of the gold answer and a wrong value read from a chart. At least one gold answer in the sample is itself wrong (question 271, known since the spec).
 - 11 qwen replies came back as a JSON list or a copy of the schema, not an answer. Two resumes re-ran them, and none is left as an error.
+
+## 2026-12-23: Two search tests: keyword search and the re-ranker
+
+- `evals/search_only.py` scores search alone on the 182 questions, with no answers. It takes the 50 best pages by vector and the 50 best by keyword, and sends them together to `cohere/rerank-4-fast` once per question. All rankings come from those saved lists. The vector scores equal the saved naive RAG scores. Cost: $0.52, no errors.
+
+| Search | R_cap@5 | hit@5 | nDCG@10 |
+| --- | --- | --- | --- |
+| Vector (the live app) | 58.5% | 79.7% | 0.575 |
+| Keyword only | 60.0% | 80.8% | 0.591 |
+| Hybrid | 61.2% | 82.4% | 0.615 |
+| Vector + re-ranker | 68.3% | 85.2% | 0.685 |
+| Hybrid + re-ranker | 69.1% | 85.7% | 0.690 |
+
+- The re-ranker is the change that matters. On top of vector search it adds 9.8 points of R_cap@5 (95% range 5.9 to 13.9): 51 questions get better and 12 get worse.
+- Hybrid search alone adds 2.7 points of R_cap@5, which is inside the sampling variation (-0.6 to 6.1). Its gain in nDCG@10 is clear (0.040, range 0.018 to 0.064). Under the re-ranker it adds only 0.8 points of R_cap@5, also inside the variation.
+- The re-ranker's median time is 0.52 s and its 95th percentile is 1.03 s, with 4 calls at a time.
+- The 50 + 50 candidate pages hold 93% of the evidence pages on average, but the top 5 after re-ranking hold 64%. So most of the remaining loss is in the ranking and the cut at 5 pages, not in finding the pages.
+- These are search scores. What they are worth in pass rate is not measured yet.
