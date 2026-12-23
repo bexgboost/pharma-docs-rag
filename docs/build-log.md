@@ -205,3 +205,11 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - Found on the way: some gold answers are wrong. From the questions Sonnet failed with every evidence page in view, 6 were read, and the pages of 3 were checked by eye. Sonnet was right on all 3. Question 230: the page gives 2% and 0% for oncology; the gold answer gives the figures for all drugs, 22% and 7%. Question 284: 782,098 is the total of all report types in 2011, not the expedited reports. Question 2072: the gold answer mixes the rows for rare oncology and all rare diseases. The number of wrong gold answers in the 182 is not known.
 - Sonnet runs on the Anthropic API: $4.26 of Anthropic credit. The judge and the re-ranker cost about $0.67 on OpenRouter. The search ran again for Sonnet, and 12 questions got a slightly different set or order of pages than haiku's.
 - Two answers ended as errors (one was a timeout). One resume re-ran them, and none is left.
+
+## 2026-12-23: The paper's judge on Sonnet's answers
+
+- `python -m evals.paper_judge reranked_page_images --model anthropic/claude-sonnet-5.6` grades Sonnet's 182 answers with the paper's judge (GPT 5.2, medium effort). It marks 62.6% Correct (114 of 182, 95% range 55.5 to 69.8), 20.3% Partially Correct and 17.0% Incorrect. Our strict judge gives 65.4%. Cost: $0.56.
+- The two judges agree on 167 of 182 answers (91.8%), when "Correct" counts as a pass. The paper's judge lowers 10 of our passes to Partially Correct and raises 5 of our fails to Correct.
+- So our judge does not hide a win: by the paper's own rule we are 5.5 points under its 68.1%. The paper's score is inside our 95% range, and the question sets differ (all Pharmaceuticals queries there, 182 human-written English ones here).
+- The paper's judge also fails Sonnet on questions 230, 284 and 2072, where the gold answer is wrong. It sees only the gold answer, not the page.
+- 53 of Sonnet's 63 failures (our judge) are on questions where the 5 pages miss at least one evidence page. This is the largest place to gain.

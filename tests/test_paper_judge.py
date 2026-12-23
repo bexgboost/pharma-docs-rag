@@ -3,7 +3,7 @@ from rag import llm
 
 
 def test_summary_counts_each_label_and_keeps_errors_out():
-    m = pj.MODELS[0]
+    m = "openai/gpt-6-luna"
     items = {"1": {"model": m, "judgment": "Correct", "cost": 0.004}, "2": {"model": m, "judgment": "Partially Correct", "cost": 0.006},
              "3": {"model": m, "judgment": "Incorrect", "cost": 0.005}, "4": {"model": m, "judgment": "Correct", "cost": 0.005},
              "5": {"model": m, "judgment": "error", "cost": None}}
@@ -31,3 +31,12 @@ def test_failed_grade_is_an_error(monkeypatch):
 
     monkeypatch.setattr(llm, "call", boom)
     assert pj.grade({"question": "q", "gold": "g", "answer": "a"})["judgment"] == "error"
+
+
+def test_main_grades_only_the_model_asked_for(tmp_path, monkeypatch):
+    base = {"kind": "labelled", "error": None, "question": "q", "gold": "g", "answer": "a"}
+    (tmp_path / "s.json").write_text(pj.json.dumps({"items": {"1|a": {**base, "model": "a"}, "1|b": {**base, "model": "b"}}}))
+    monkeypatch.setattr(pj, "RESULTS", tmp_path)
+    monkeypatch.setattr(pj, "grade", lambda item: {"judgment": "Correct", "explanation": "", "cost": 0.003})
+    pj.main("s", model="b")
+    assert list(pj.json.loads((tmp_path / "s.paper_judge.json").read_text())["items"]) == ["1|b"]

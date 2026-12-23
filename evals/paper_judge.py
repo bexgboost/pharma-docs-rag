@@ -1,6 +1,6 @@
 """The ViDoRe V3 paper's own judge, so our scores compare with the paper's (arXiv 2601.08620, Appendix I and Figure 24).
 
-python -m evals.paper_judge <setup> [--limit N]    writes results/<setup>.paper_judge.json; a re-run grades only new and failed items
+python -m evals.paper_judge <setup> [--model M] [--limit N]    writes results/<setup>.paper_judge.json; a re-run grades only new and failed items
 
 The paper grades with GPT 5.2 at medium reasoning effort and three labels, and reports the share marked "Correct".
 Its rule lets minor omissions pass. Our own judge (evals/judge.py) is stricter: it fails an answer that misses any point.
@@ -11,7 +11,7 @@ import concurrent.futures as cf
 import json
 import statistics
 
-from evals.run import MODELS, RESULTS
+from evals.run import RESULTS
 from rag import llm
 
 JUDGE = "openai/gpt-5.2"
@@ -62,7 +62,7 @@ def grade(item):
 def summarize(items):
     """Per answer model: the share of each label among the graded answers (errors left out), the errors and the cost."""
     out = {}
-    for m in MODELS:
+    for m in dict.fromkeys(i["model"] for i in items.values()):
         its = [i for i in items.values() if i["model"] == m]
         graded = [i for i in its if i["judgment"] in LABELS]
         share = {lab: round(sum(i["judgment"] == lab for i in graded) / len(graded), 4) if graded else None for lab in LABELS}
@@ -73,12 +73,12 @@ def summarize(items):
     return out
 
 
-def main(setup, limit=None):
+def main(setup, limit=None, model=None):
     answers = json.loads((RESULTS / f"{setup}.json").read_text())["items"]
     path = RESULTS / f"{setup}.paper_judge.json"
     res = json.loads(path.read_text()) if path.exists() else {"setup": setup, "judge": JUDGE, "effort": EFFORT, "items": {}}
     # an answer that failed with an error is an error in the main results; it gets no grade here
-    keys = [k for k, i in answers.items() if i["kind"] == "labelled" and not i["error"]][:limit]
+    keys = [k for k, i in answers.items() if i["kind"] == "labelled" and not i["error"] and model in (None, i["model"])][:limit]
     todo = [k for k in keys if res["items"].get(k, {}).get("judgment") not in LABELS]
     with cf.ThreadPoolExecutor(8) as pool:
         for k, g in zip(todo, pool.map(lambda k: grade(answers[k]), todo)):
@@ -92,6 +92,7 @@ def main(setup, limit=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("setup")
+    p.add_argument("--model", help="grade only this answer model")
     p.add_argument("--limit", type=int)
     a = p.parse_args()
-    main(a.setup, a.limit)
+    main(a.setup, a.limit, a.model)
