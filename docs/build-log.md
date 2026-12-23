@@ -258,3 +258,21 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 
 - Learning: the 26 questions with no evidence page in the top 5 are the most concentrated loss. For 23 of them, the pool of the search-only test holds an evidence page, and for 14 it ranks between 6 and 20. The re-ranker reads only the text of a page, not its charts.
 - Of the 69 failures, haiku passes 24 when it gets the gold pages. The other 45 fail on the gold pages too, so search alone cannot fix them for haiku.
+
+## 2026-12-23: A vision model picks the pages
+
+- `evals/image_pick.py` scores search alone, with no answers. haiku sees the 20 best pages of "hybrid + re-ranker" as images and lists the 10 most useful ones. The candidates come from the saved search-only lists, so both rankings use the same pages. Cost: $0.60, no errors.
+
+| Search score, 182 questions | Re-ranker | Re-ranker + image pick | Change (95% range) |
+| --- | --- | --- | --- |
+| R_cap@5 | 69.1% | 71.6% | +2.5 (-1.0 to 6.2) |
+| hit@5 | 85.7% | 89.0% | +3.3 (0.0 to 7.1) |
+| nDCG@10 | 0.690 | 0.729 | +0.038 (0.014 to 0.064) |
+| MRR | 0.764 | 0.806 | +0.043 (0.011 to 0.075) |
+
+- The order of the pages gets better (nDCG@10 and MRR). The gain in the 5 pages the answer model sees is inside the sampling variation: R_cap@5 rises on 28 questions and falls on 18.
+- Questions with no evidence page in the top 5 fall from 26 to 20: 8 are rescued, and 2 lose all their evidence. haiku passes only 2 of the 8 rescued questions on gold page images, so few of them can become passes for haiku.
+- A rough estimate gives haiku 62 to 63% with these pages, from its pass rates with all, some and no evidence pages. No answers were run.
+- The pick is slow: a median of 7.0 s, and 28 s at the 95th percentile, on top of the search and the answer. This leaves little room under the 10-second limit for a median answer (decisions.md, App 12).
+- The limit for any re-ordering of these 20 pages is an R_cap@5 of 87.0%. For 12 questions, the 20 pages hold no evidence page.
+- Learning: three changes in a row (10 pages, the complete-answers prompt, the image pick) are worth 0 to 3 points each. haiku reaches only 70.3% on the gold pages, so a wide margin over 68.1% is not possible with haiku, whatever the search does.
