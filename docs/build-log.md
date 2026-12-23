@@ -289,3 +289,19 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - A perfect search is worth 7.1 points to Sonnet (2.2 to 12.6): 65.4% with our best search, 72.5% with the gold pages.
 - 34 questions fail with all four models on the gold pages. At least 4 of them, 230, 271, 284 and 2072, have a wrong gold answer. In Sonnet's 50 failures, the keyword count gives 34 answers that miss a point, 12 wrong or contrary answers and 4 refusals.
 - Learning: with these four models and our strict judge, even a perfect search ends about 4 points above the paper's best pipeline (68.1%), and that number is inside Sonnet's 95% range. A wide margin over the paper is not realistic by better search alone.
+
+## 2026-12-23: The best setup in the chat (local only)
+
+- Bex drops the "wide margin over the paper" target and chooses the live app instead. The chat now runs `reranked_page_images` with haiku: embedding and keyword search, the re-ranker on the 50 best pages, and the top 5 as images. In the evals this gives 59.9%, against 45.6% for naive RAG. It is not pushed or deployed, so the live app still runs naive RAG.
+- "How this answer was made" shows the re-ranker's scores and counts its cost. It shows a note in place of each page image, because the images are about 1 MB of text per answer. The About page describes the new search.
+- A headless browser asked three questions on the laptop: a chart question, a follow-up and an off-topic question. The answers, the refusals, the source panel and the details panel worked, with no errors.
+- Speed: the first 20 eval questions through `chat.ask` on the laptop, both setups at the same time. No browser and no Cloud Run, so these times cannot be compared with App 10.
+
+| Median (95th percentile) | Naive RAG | Re-ranked page images |
+| --- | --- | --- |
+| Pages found | 0.68 s (0.87) | 1.45 s (2.58) |
+| First answer word | 1.93 s (4.29) | 4.06 s (9.99) |
+| Full answer | 2.84 s (4.86) | 5.36 s (11.18) |
+| Cost per question | $0.0005 | $0.0033 |
+
+- The median answer stays under the 10-second limit of App 12. Both targets of App 10 (pages under 1 s, first word under 2 s) are missed. The $2 daily budget covers about 600 questions, against about 4,400 before.

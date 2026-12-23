@@ -6,7 +6,8 @@ from evals import run
 from rag import chat, llm
 
 PAGES = Path(__file__).parent.parent / "views"
-HIT = {"doc_id": "AAMkeynoteChoe2021", "page": 1, "rank": 1, "distance": 0.2, "bm25": None, "text": "x"}
+HIT = {"doc_id": "AAMkeynoteChoe2021", "page": 1, "rank": 1, "distance": None, "bm25": 3.1,
+       "rerank_score": 0.9, "rerank_cost": 0.002, "text": "x"}  # found by keywords only, so it has no distance
 
 
 def page(name):

@@ -2,23 +2,25 @@ import json
 
 import pytest
 
+from evals import run
 from rag import answer as ans
 from rag import chat, llm
 
-HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "text": f"page {i}"} for i in range(1, 11)]
+HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "rerank_score": 0.5, "rerank_cost": 0.002, "text": f"page {i}"} for i in range(1, 11)]
 
 
-def fake_answer(question, model, hits=None, effort="low", on_answer=None):
-    fake_answer.question, fake_answer.hits = question, hits
+def fake_answer(question, model, hits=None, effort="low", on_answer=None, images=False):
+    fake_answer.question, fake_answer.hits, fake_answer.images = question, hits, images
     on_answer("Zarxio")
     on_answer("Zarxio was approved in 2015 (Source 1).")
     return {"answer": "Zarxio was approved in 2015 (Source 1).", "refused": False, "cited": [["d1", 1]], "error": None,
-            "cost": 0.001, "tokens": 50, "prompt": []}
+            "cost": 0.001, "tokens": 50, "prompt": [{"role": "system", "content": "rules"}, {"role": "user", "content": [
+                {"type": "text", "text": "[Source 1] Title"}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,AAAA"}}]}]}
 
 
 @pytest.fixture
 def fakes(monkeypatch):
-    monkeypatch.setattr(chat, "search", lambda q, table, mode: HITS)
+    monkeypatch.setattr(chat, "search", lambda q, table, mode, rerank: HITS)
     monkeypatch.setattr(ans, "answer", fake_answer)
     monkeypatch.setattr(ans, "rewrite", lambda q, history, model: (f"full: {q}", 0.0002))
 
@@ -94,3 +96,14 @@ def test_markers_become_badges():
         "Approved in 2015 :gray-badge[1]. Made by Sandoz :gray-badge[2] :gray-badge[3]."
     assert chat.badges("See (Source 4, PDF page 12).") == "See :gray-badge[4]."
     assert chat.badges("A cost (in USD) stays.") == "A cost (in USD) stays."
+
+
+def test_the_chat_runs_the_best_setup_of_the_evals(fakes):
+    chat.ask("q?", [], chat.DEFAULT_MODEL)
+    assert {"kind": "rag", **chat.SETUP} == run.SETUPS["reranked_page_images"] and fake_answer.images
+
+
+def test_the_turn_keeps_the_prompt_without_the_images(fakes):
+    system, user = chat.ask("q?", [], chat.DEFAULT_MODEL)["result"]["prompt"]
+    assert system["content"] == "rules" and user["content"][0]["text"] == "[Source 1] Title"
+    assert "base64" not in json.dumps(user)

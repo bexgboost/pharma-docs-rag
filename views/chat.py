@@ -50,12 +50,13 @@ def sources(i, pairs):
 def how(turn):
     r, t = turn["result"], turn["times"]
     with st.expander("How this answer was made", type="compact"):
-        st.caption("Setup: naive RAG. The PDF text layer, one chunk per page, embedding search, the top 5 pages to the model.")
+        st.caption("Setup: re-ranked page images. Embedding and keyword search over the text of each page, a re-ranker sorts the 50 best pages, "
+                   "and the model sees the top 5 as images.")
         if turn["search_question"] != turn["question"]:
             st.caption(f"**The follow-up was rewritten to:** {chat.md(turn['search_question'])}")
-        st.dataframe([{"source": n, "PDF page": h["page"], "rank": h["rank"], "cosine distance": round(h["distance"], 3),
+        st.dataframe([{"source": n, "PDF page": h["page"], "re-ranker score": round(h["rerank_score"], 3),
                        "document": dataset.doc_titles()[h["doc_id"]]} for n, h in enumerate(turn["hits"], 1)], hide_index=True)
-        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0)
+        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0) + (turn["hits"][0]["rerank_cost"] or 0)
         st.caption(f"**Model:** {short(turn['model'])} · **tokens:** {r['tokens']} · **cost:** \\${cost:.4f}")
         st.caption(" · ".join(f"**{k.replace('_', ' ')}:** {v:.2f} s" for k, v in t.items()))
         st.json(r["prompt"], expanded=False)

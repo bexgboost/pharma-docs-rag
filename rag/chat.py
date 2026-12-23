@@ -7,7 +7,8 @@ from rag import answer as ans
 from rag import llm
 from rag.search import search
 
-SETUP = {"parser": "text_layer", "mode": "vector", "effort": "low"}  # naive RAG, the setup the evals chose (decisions.md, App 12)
+# reranked_page_images, the best setup of the evals (decisions.md, App 12)
+SETUP = {"parser": "text_layer", "mode": "hybrid", "rerank": True, "effort": "low", "pages": "image"}
 DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
 MAX_CHARS = 1000
 MAX_QUESTIONS = 20  # per browser session; a reload resets it, so the key's daily limit is the real limit
@@ -35,6 +36,13 @@ def badges(text: str) -> str:
     return MARKER.sub(one, text)
 
 
+def without_images(prompt):
+    """The prompt for the page to show, with a short note in place of each image: 5 pages are about 1 MB of base64 text."""
+    return [m if isinstance(m["content"], str) else
+            {**m, "content": [c if c["type"] == "text" else {"type": "text", "text": "(the image of this page)"} for c in m["content"]]}
+            for m in prompt]
+
+
 def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=None):
     """Returns the turn: the question searched for, the 5 pages, the answer record and the time of each step in seconds.
 
@@ -55,7 +63,7 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
             if on_rewritten:
                 on_rewritten(turn["search_question"])
         t = time.perf_counter()
-        turn["hits"] = search(turn["search_question"], SETUP["parser"], SETUP["mode"])[:5]
+        turn["hits"] = search(turn["search_question"], SETUP["parser"], SETUP["mode"], SETUP["rerank"])[:5]
         times["search"] = round(time.perf_counter() - t, 2)
     except llm.CallError as e:
         turn["error"] = str(e)
@@ -70,7 +78,9 @@ def ask(question, history, model, on_rewritten=None, on_pages=None, on_answer=No
         if on_answer:
             on_answer(text)
 
-    turn["result"] = ans.answer(turn["search_question"], model, hits=turn["hits"], effort=SETUP["effort"], on_answer=on_text)
+    turn["result"] = ans.answer(turn["search_question"], model, hits=turn["hits"], effort=SETUP["effort"], on_answer=on_text,
+                                images=SETUP["pages"] == "image")
+    turn["result"]["prompt"] = without_images(turn["result"]["prompt"])
     turn["error"] = turn["result"]["error"]
     times["full_answer"] = round(time.perf_counter() - start, 2)
     _log(turn)
