@@ -2,33 +2,80 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Definition of Done:** the public Cloud Run URL opens the Chat page with no login. A visitor asks a question and sees a status line at once, then the pages found, then the answer word by word, with each cited page as an image and a link that opens the PDF at that page. A follow-up question works. "How this answer was made" shows the pages with rank and score, the prompt, the model, the tokens, the cost and the time of each step. The Documents page shows the 52 PDFs one page at a time. The Evaluations page shows the metrics table for the four setups, a chart, the search scores, the checks on both judges and a drill-down to each answer. The About page credits the dataset and the books and states the limits. A spent key shows the budget message; a failed call shows a short message; no page shows a stack trace. Every test passes in CI. Taken from `docs/definition-of-done.md` (Must-have by 6 Nov, Chat, Documents, Evaluations and About pages); Bex corrects it if it is wrong.
+**Definition of Done:**
+
+- **Access:** the public Cloud Run URL opens the Chat page with no login.
+- **Answer:** a visitor asks a question. The visitor sees a status line immediately, then the pages found, then the answer word by word. Each cited page appears as an image, with a link that opens the PDF at that page.
+- **Follow-up:** a follow-up question works.
+- **Details:** "How this answer was made" shows the pages with rank and score, the prompt, the model, the tokens, the cost and the time of each step.
+- **Documents page:** it shows the 52 PDFs one page at a time.
+- **Evaluations page:** it shows the metrics table for the four setups, a chart, the search scores, the checks on both judges, and a drill-down to each answer.
+- **About page:** it credits the dataset and the books and states the limits.
+- **Errors:** when the key's budget is used, the app shows the budget message. A failed call shows a short message. No page shows a stack trace.
+- **Tests:** every test passes in CI.
+
+This definition comes from `docs/definition-of-done.md` (Must-have by 6 Nov, Chat, Documents, Evaluations and About pages). Bex corrects it if it is wrong.
 
 **Goal:** replace the hello-world page with the four app pages, on the naive RAG setup with haiku as the default model.
 
-**Architecture:** `app.py` lists four pages with `st.navigation`. Each page file in `views/` only draws. The logic the tests need lives in plain modules with no Streamlit code: `rag/chat.py` (one chat turn), `rag/answer.py` (`rewrite()`), `rag/parse.py` (`page_image()`) and `evals/report.py` (the tables). The chat calls the same `search()` and `answer()` as the evals, so the metrics describe what visitors see.
+**Architecture:** `app.py` lists four pages with `st.navigation`. Each page file in `views/` only draws the page.
+
+The logic that the tests need is in plain modules with no Streamlit code:
+
+- `rag/chat.py`: one chat turn.
+- `rag/answer.py`: `rewrite()`.
+- `rag/parse.py`: `page_image()`.
+- `evals/report.py`: the tables.
+
+The chat calls the same `search()` and `answer()` as the evals, so the metrics describe what visitors see.
 
 **Tech stack:** Streamlit 1.66.1 (`st.navigation`, `st.chat_input`, `st.status`, `st.badge`, `st.column_config.LinkColumn`, `streamlit.testing.v1.AppTest`), pypdfium2 5.14 (page images), pandas, LanceDB 0.41, the existing `rag/llm.py`.
 
-**Spec:** `docs/specs/2026-10-29-pharma-docs-rag-design.md` (App). Reasons: `docs/decisions.md` (App 1–15, Guardrails 1–3). **Done for the whole project:** `docs/definition-of-done.md`.
+**Spec:** `docs/specs/2026-10-29-pharma-docs-rag-design.md` (App).
+
+**Reasons:** `docs/decisions.md` (App 1–15, Guardrails 1–3).
+
+**Done for the whole project:** `docs/definition-of-done.md`.
 
 ---
 
 ## Scope
 
-This plan builds the four pages for 6 Nov. It leaves out what Bex moved after 6 Nov: the check before search (Plan 2; the About page says so), the parser test, hybrid search and the re-ranker. Langfuse is dropped (Bex, 3 Nov).
+This plan builds the four pages for 6 Nov. It omits the parts that Bex moved to after 6 Nov:
+
+- the check before search (Plan 2; the About page says so)
+- the parser test
+- hybrid search
+- the re-ranker
+
+Langfuse is no longer in the plan (Bex, 3 Nov).
 
 ## Choices for Bex before the build
 
 Decided by Bex on 3 Nov:
 
-1. **Length caps (Task 3):** the question is capped at 1,000 characters. The answer has no separate cap: it keeps the 32,000-token limit of the evals, because a lower limit changes haiku's reasoning budget (`decisions.md`, Models 5), and the $2 daily key limit already bounds the cost.
-2. **Speed on the deployed app (Task 11), measured two ways:** on the server, from one log line of step times per answer, which leaves out the network; and in the browser, where a timer in Chrome records when the status, the pages, the first answer word and the end appear on screen, which includes the network from Tashkent. Both go into `results/speed.json`, and the Evaluations page shows both.
-3. **No GitHub link on the About page (Task 9)** while the repo is private. Adding it is one line.
+1. **Length caps (Task 3):** the question has a cap of 1,000 characters.
+
+   The answer has no separate cap. It keeps the 32,000-token limit of the evals, because a lower limit changes haiku's reasoning budget (`decisions.md`, Models 5). The $2 daily key limit already bounds the cost.
+
+2. **Speed on the deployed app (Task 11), measured two ways:**
+
+   - On the server: one log line per answer records the step times. This excludes the network.
+   - In the browser: a timer in Chrome records when the status, the pages, the first answer word and the end appear on screen. This includes the network from Tashkent.
+
+   Both results are saved in `results/speed.json`, and the Evaluations page shows both.
+
+3. **No GitHub link on the About page (Task 9)** while the repo is private. The link needs one line of code later.
 4. **No Langfuse.** The log line per answer and OpenRouter's activity log are enough (`decisions.md`, Tracking 2).
 5. **Cloud Run memory (Task 5):** 2 GiB.
 
-Settled here, no choice needed: the Documents page shows one page at a time with a page picker, because the books have 373 and 452 pages; page images are JPEG bytes in a small cache, so the cache stays near 30 MB; `client.showErrorDetails = "none"` hides every stack trace; the follow-up rewrite uses the default model with no reasoning request and a 300-token limit; "New chat" clears the chat but not the 20-question count.
+These points are already decided and need no choice from Bex:
+
+- The Documents page shows one page at a time with a page picker, because the books have 373 and 452 pages.
+- Page images are JPEG bytes in a small cache, so the cache stays near 30 MB.
+- `client.showErrorDetails = "none"` hides every stack trace.
+- The follow-up rewrite uses the default model with no reasoning request and a 300-token limit.
+- "New chat" clears the chat but not the 20-question count.
 
 ## Cost of this plan (estimates)
 
@@ -45,15 +92,37 @@ Settled here, no choice needed: the Documents page shows one page at a time with
 
 **A visitor opens the URL:**
 
-1. The Chat page opens with no login. A model picker shows haiku, and a "New chat" button sits beside it. Built in Tasks 5 and 6.
-2. The visitor types a question and presses Enter. A status line "Searching the documents…" shows at once (Task 6). `rag.chat.ask()` searches the naive RAG index (Task 3).
-3. The pages found appear as five "Source N" lines with the document title and the PDF page, each a link to the PDF at that page. The status changes to "Writing the answer…". Built in Tasks 3 and 6.
-4. The answer appears word by word (`on_answer`, Tasks 3 and 6). Then each cited page shows as an image with its link (`page_image`, Task 1). When no page holds the answer, the answer says so and the closest pages are listed (Task 6).
-5. "How this answer was made" opens to show the rewritten question (on a follow-up), the pages with rank and cosine distance, the model, the tokens, the cost, the time of each step and the prompt. Built in Tasks 3 and 6.
-6. The visitor asks "and in 2019?". `rewrite()` turns it into a full question before search. Built in Tasks 2 and 3.
-7. A question over 1,000 characters gets a message. The 21st question in one browser session gets the limit message. A spent key gets "The demo's daily budget is used up. Try again tomorrow, or see the Evaluations page." A failed call gets a short message. Built in Tasks 3 and 6.
-8. The visitor opens Documents, sees the 52 documents with type, page count and a PDF link, picks one and steps through its pages as images. Built in Task 7.
-9. The visitor opens Evaluations: the metrics table and chart, the search scores with plain-word explanations, the checks on both judges, and a drill-down from setup to question to each model's answer, verdict, judge reason, evidence pages, pages found and coloured sentence labels. Built in Tasks 4 and 8.
+1. The Chat page opens with no login. A model picker shows haiku, with a "New chat" button next to it. Built in Tasks 5 and 6.
+2. The visitor types a question and presses Enter. A status line "Searching the documents…" appears immediately (Task 6). `rag.chat.ask()` searches the naive RAG index (Task 3).
+3. The pages found appear as five "Source N" lines. Each line has the document title and the PDF page, and links to the PDF at that page. The status changes to "Writing the answer…". Built in Tasks 3 and 6.
+4. The answer appears word by word (`on_answer`, Tasks 3 and 6). Then each cited page appears as an image with its link (`page_image`, Task 1).
+
+   When no page holds the answer, the answer says so, and the page lists the closest pages (Task 6).
+
+5. "How this answer was made" opens and shows these details. Built in Tasks 3 and 6.
+
+   - the rewritten question (on a follow-up)
+   - the pages with rank and cosine distance
+   - the model, the tokens and the cost
+   - the time of each step
+   - the prompt
+
+6. The visitor asks "and in 2019?". `rewrite()` changes it to a full question before search. Built in Tasks 2 and 3.
+7. The app shows a message at each limit or failure. Built in Tasks 3 and 6.
+
+   - A question over 1,000 characters gets a message.
+   - The 21st question in one browser session gets the limit message.
+   - When the key's budget is used, the visitor sees "The demo's daily budget is used up. Try again tomorrow, or see the Evaluations page."
+   - A failed call gets a short message.
+
+8. The visitor opens Documents and sees the 52 documents with type, page count and a PDF link. The visitor selects one and moves through its pages as images. Built in Task 7.
+9. The visitor opens Evaluations. Built in Tasks 4 and 8. The page shows:
+
+   - the metrics table and chart
+   - the search scores, with explanations in simple language
+   - the checks on both judges
+   - a drill-down from setup to question to each model's answer, verdict, judge reason, evidence pages, pages found and coloured sentence labels
+
 10. The visitor opens About: how the system works, page numbers, limits and credits. Built in Task 9.
 
 **Bex:**
@@ -82,7 +151,7 @@ evals/speed.py                  median and 95th-percentile times from the Cloud 
 tests/test_chat.py, test_report.py, test_judge.py, test_speed.py, test_pages.py; + one test each in test_answer.py and test_parse.py
 ```
 
-All commands run from the repo root, `~/projects/pharma-docs-rag`. **Commit after each task, but do not push until Task 10: every push to `main` deploys.**
+All commands run from the repo root, `~/projects/pharma-docs-rag`. **Commit after each task, but do not push until Task 10, because every push to `main` deploys.**
 
 ---
 
@@ -107,7 +176,7 @@ def test_page_image_is_a_jpeg_of_the_asked_width():
     assert img.format == "JPEG" and abs(img.width - 800) <= 1
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_parse.py -k page_image`
 Expected: FAIL with `AttributeError: module 'rag.parse' has no attribute 'page_image'`.
@@ -164,7 +233,7 @@ def test_rewrite_sends_the_chat_and_returns_the_question(monkeypatch):
     assert "schema" not in fake_call.kw and "effort" not in fake_call.kw  # plain text, no reasoning request
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_answer.py -k rewrite`
 Expected: FAIL with `AttributeError: module 'rag.answer' has no attribute 'rewrite'`.
@@ -210,7 +279,7 @@ print('reasoning tokens:', meta['reasoning_tokens'])
 "
 ```
 
-Expected: a full question about 2019 and a cost under $0.001; `reasoning tokens: 0` or `None`. If haiku reasons, stop and tell Bex.
+Expected: a full question about 2019, a cost under $0.001, and `reasoning tokens: 0` or `None`. If haiku reasons, stop and tell Bex.
 
 - [ ] **Step 6: Commit**
 
@@ -292,7 +361,7 @@ def test_limits_and_markdown():
     assert chat.md("$5 and $6") == r"\$5 and \$6"
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest -q tests/test_chat.py`
 Expected: FAIL with `ImportError: cannot import name 'chat' from 'rag'`.
@@ -424,7 +493,7 @@ def test_agreement_counts_each_side(tmp_path, monkeypatch):
     assert len(missed) == 1 and "2|m" in missed[0]
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest -q tests/test_report.py tests/test_judge.py`
 Expected: FAIL with `ImportError: cannot import name 'report'` and `AttributeError: ... no attribute 'agreement'`.
@@ -550,7 +619,11 @@ def best_recall(k):
 - [ ] **Step 6: Run the tests and both agreement commands**
 
 Run: `uv run pytest -q && uv run python -m evals.judge agree | tail -2 && uv run python -m evals.faithfulness agree | tail -2`
-Expected: all pass; the judge lines say `Reference pass: judge agrees 20/25` and `Reference fail: judge agrees 34/35`; the faithfulness lines say `30/32` and `15/18`.
+Expected:
+
+- All tests pass.
+- The judge lines say `Reference pass: judge agrees 20/25` and `Reference fail: judge agrees 34/35`.
+- The faithfulness lines say `30/32` and `15/18`.
 
 - [ ] **Step 7: Commit**
 
@@ -580,7 +653,7 @@ st.navigation([
 ], position="top").run()
 ```
 
-- [ ] **Step 2: Stub the four pages**
+- [ ] **Step 2: Create a placeholder for each of the four pages**
 
 Create each of `views/chat.py`, `views/documents.py`, `views/evaluations.py` and `views/about.py` with one line, for example `import streamlit as st; st.title("Chat")`, with the page's own title.
 
@@ -597,7 +670,7 @@ toolbarMode = "viewer"
 showErrorDetails = "none"
 ```
 
-- [ ] **Step 4: Put `evals/` into the image**
+- [ ] **Step 4: Include `evals/` in the image**
 
 The Evaluations page imports `evals/` and reads the label files. In `.dockerignore`, delete the line `evals`. The file becomes:
 
@@ -692,10 +765,10 @@ def test_chat_limits(monkeypatch):
     assert at.chat_input[0].disabled and "limit" in at.info[0].value
 ```
 
-- [ ] **Step 2: Run them to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest -q tests/test_pages.py`
-Expected: FAIL (the stub page has no chat input).
+Expected: FAIL (the placeholder page has no chat input).
 
 - [ ] **Step 3: Write `views/chat.py`**
 
@@ -831,7 +904,7 @@ def test_documents_lists_52_and_shows_a_page():
     assert len(at.dataframe[0].value) == 52 and len(at.get("imgs")) == 1
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_pages.py -k documents`
 Expected: FAIL (`IndexError` on `at.dataframe`).
@@ -871,7 +944,9 @@ st.image(page_image(doc, page), width=800)
 - [ ] **Step 4: Run the tests**
 
 Run: `uv run pytest -q`
-Expected: all pass. If `at.get("imgs")` finds nothing, read how `AppTest` names image elements in `.venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py` and use that name.
+Expected: all pass.
+
+If `at.get("imgs")` finds nothing, read how `AppTest` names image elements in `.venv/lib/python3.12/site-packages/streamlit/testing/v1/element_tree.py`. Use that name.
 
 - [ ] **Step 5: Commit (no push)**
 
@@ -899,7 +974,7 @@ def test_evaluations_shows_the_tables_and_a_question():
     assert any("judge agrees" in m.value for m in at.markdown)
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_pages.py -k evaluations`
 Expected: FAIL.
@@ -1057,7 +1132,7 @@ def test_about_credits_the_books():
     assert any("10.1007/978-3-030-27874-8" in m.value for m in at.markdown)
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_pages.py -k about`
 Expected: FAIL.
@@ -1120,23 +1195,23 @@ git commit -m "About page"
 
 Run: `uv run streamlit run app.py --server.headless true`, then open `http://localhost:8501` with Claude in Chrome (load the `anthropic-skills:chrome-browser` skill first; use a new tab).
 
-- [ ] **Step 2: Walk the user journey**
+- [ ] **Step 2: Check the user journey**
 
 On the Chat page, check each step of the user journey:
 
-1. Ask `When was Zarxio approved?`. Expected: the status line at once, then 5 "Source N" lines, then the answer streams, then the cited page images with links. A link opens the PDF at that page in a new tab.
+1. Ask `When was Zarxio approved?`. Expected: the status line appears immediately, then 5 "Source N" lines, then the streamed answer, then the cited page images with links. A link opens the PDF at that page in a new tab.
 2. Ask `and who makes it?`. Expected: "How this answer was made" shows the rewritten question and a `rewrite` time.
 3. Ask `What is the capital of Australia?`. Expected: the answer says the documents do not hold it, and the closest pages are listed.
 4. Paste 501 characters. Expected: the length message.
 5. Click "New chat". Expected: the chat clears.
-6. Open Documents, Evaluations (pick a question in the drill-down and open each model's tab) and About. Expected: no error on any page.
+6. Open Documents, Evaluations and About. On Evaluations, select a question in the drill-down and open each model's tab. Expected: no error on any page.
 
-Stop the server. Fix anything that fails, with a test where the logic is testable, and commit.
+Stop the server. Fix anything that fails, and add a test where the logic is testable. Then commit.
 
 - [ ] **Step 3: Check the repo before the push**
 
 Run: `git grep -n -i -E "sk-or-|deepgram|jabari|/Users/bexgboost" ; git ls-files | grep -E "^\.env$"`
-Expected: only the lines in Plan 1 and this plan that hold this same command. Check every other hit by hand.
+Expected: only the lines in Plan 1 and this plan that hold this same command. Check every other match manually.
 
 - [ ] **Step 4: Push and watch the deploy**
 
@@ -1145,18 +1220,18 @@ git push
 gh run watch "$(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status --interval 20
 ```
 
-Expected: every step green.
+Expected: every step succeeds.
 
 - [ ] **Step 5: Check the deployed app**
 
 Run: `gcloud run services describe pharma-docs-rag --region=europe-west1 --project <the pharma-docs-rag project> --format='value(status.url,spec.template.spec.containers[0].resources.limits.memory)'`
-Expected: the URL and `2Gi`. Use the project named pharma-docs-rag, not the shell's default project; never write its ID into a file.
+Expected: the URL and `2Gi`. Use the project named pharma-docs-rag, not the shell's default project. Never write its ID into a file.
 
 Open the URL with Claude in Chrome and repeat checks 1, 2 and 6 from Step 2. Expected: the same results, on the app's own key.
 
 - [ ] **Step 6: Bex reviews the layout**
 
-Give Bex the URL. He opens each page and says what to change. Changes go in as small commits with a push each.
+Give Bex the URL. He opens each page and says what to change. Commit each change separately, and push after each commit.
 
 ### Task 11: speed and cold start
 
@@ -1180,7 +1255,7 @@ def test_summary_gives_median_and_p95():
     assert 19 <= s["first_word"]["p95"] <= 20 and s["full_answer"]["median"] == 11.5
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest -q tests/test_speed.py`
 Expected: FAIL with `ImportError`.
@@ -1238,11 +1313,13 @@ git commit -m "Speed from the Cloud Run logs"
 - [ ] **Step 5: Measure the cold start**
 
 Wait until the app has had no visitor for 20 minutes (Cloud Run then stops the instance). Run `curl -s -o /dev/null -w "%{time_total}\n" <URL>/_stcore/health` three times.
-Expected: the first time is the cold start; the next two are warm. Record all three.
+Expected: the first time is the cold start, and the next two are warm. Record all three.
 
 - [ ] **Step 6: Ask 20 questions on the deployed app**
 
-With Claude in Chrome, in one browser session on the deployed URL with the default model, ask the first 20 questions of `uv run python -c "from rag import dataset; [print(q['question']) for q in dataset.questions()[:20]]"`, one at a time, each after the last answer ends.
+Use Claude in Chrome, in one browser session on the deployed URL with the default model.
+
+Ask the first 20 questions of `uv run python -c "from rag import dataset; [print(q['question']) for q in dataset.questions()[:20]]"`. Ask them one at a time, each after the last answer ends.
 
 - [ ] **Step 7: Read the times and commit them**
 
@@ -1263,15 +1340,26 @@ git push
 
 - [ ] **Step 1: Build log**
 
-Add one dated entry at the end: the four pages, the cold start time, the median and p95 times, anything that broke and its fix.
+Add one dated entry at the end. It records:
+
+- the four pages
+- the cold start time
+- the median and p95 times
+- anything that failed, and its fix
 
 - [ ] **Step 2: Decisions**
 
-Edit in place: Guardrails 1 (the question cap of 1,000 characters; the answer keeps the eval output limit, and why); App 2 (Documents shows one page at a time); App 10 (the measured times, against the target); App 14 (the measured cold start and the 2 GiB of memory); Tracking 2 (Langfuse after 6 Nov, if Bex chose that).
+Edit these entries in place:
+
+- **Guardrails 1:** the question cap of 1,000 characters. The answer keeps the eval output limit, and the entry says why.
+- **App 2:** Documents shows one page at a time.
+- **App 10:** the measured times, against the target.
+- **App 14:** the measured cold start and the 2 GiB of memory.
+- **Tracking 2:** Langfuse after 6 Nov, if Bex chose that.
 
 - [ ] **Step 3: Definition of done**
 
-Tick each box this plan finished. Leave the boxes for Plan 2 and Plan 4 open.
+Mark each box that this plan finished. Do not mark the boxes for Plan 2 and Plan 4.
 
 - [ ] **Step 4: Lint and commit**
 

@@ -2,23 +2,46 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Definition of Done:** a push to `main` deploys the hello-world page to a public Cloud Run URL. `results/` holds the finished results of four setups (closed-book, naive RAG, dataset OCR, web search) for all three answer models, with judge verdicts, retrieval scores and costs, and the two RAG setups have citation-faithfulness scores. The judge's agreement with Bex's 30 hand labels and the faithfulness judge's planted-error and repeat checks are known. Every test passes in CI. Taken from the spec's goal and build steps 1–3; Bex corrects it if it is wrong.
+**Definition of Done:**
 
-**Goal:** build the data layer, the deploy path, the eval pipeline and the four setups that need no parser test.
+- A push to `main` deploys the hello-world page to a public Cloud Run URL.
+- `results/` holds the finished results of four setups (closed-book, naive RAG, dataset OCR, web search) for all three answer models. The results include judge verdicts, retrieval scores and costs.
+- The two RAG setups have citation-faithfulness scores.
+- The judge's agreement with Bex's 30 hand labels is known. The results of the faithfulness judge's planted-error check and repeat check are also known.
+- Every test passes in CI.
 
-**Architecture:** plain Python functions in `rag/` (dataset, parse, index, search, answer, llm) and `evals/` (run, judge, scores, faithfulness). The evals call the same functions the app will call. Every model call goes through `rag/llm.py`, which streams the reply and turns each silent OpenRouter failure into an error.
+This definition comes from the spec's goal and build steps 1–3. Bex corrects it if it is wrong.
+
+**Goal:** build the data layer, the deploy path, the eval pipeline, and the four setups that need no parser test.
+
+**Architecture:** the code is plain Python functions in two folders:
+
+- `rag/`: dataset, parse, index, search, answer, llm.
+- `evals/`: run, judge, scores, faithfulness.
+
+The evals call the same functions that the app will call.
+
+Every model call uses `rag/llm.py`. This file streams the reply. It also reports an error for each OpenRouter failure that would otherwise be silent.
 
 **Tech stack:** Python 3.12, uv, pypdfium2 5.14, LanceDB 0.41, openai 3.41 (pointed at OpenRouter), jiter (partial JSON), pandas, Streamlit 1.66, pytest, Docker, Cloud Run, GitHub Actions.
 
-**Setup:** one version of the system that the evals score (the spec's metrics-table section defines it). **Done for the whole project:** `docs/definition-of-done.md`.
+**Setup:** one version of the system that the evals score. The spec's metrics-table section defines the term.
 
-**Spec:** `docs/specs/2026-10-29-pharma-docs-rag-design.md`. Reasons: `docs/decisions.md`. Verified API behaviour: `docs/explorations/2026-10-29-dirty-exploration/*/findings.md`.
+**Done for the whole project:** `docs/definition-of-done.md`.
+
+**Spec:** `docs/specs/2026-10-29-pharma-docs-rag-design.md`.
+
+**Reasons:** `docs/decisions.md`.
+
+**Verified API behaviour:** `docs/explorations/2026-10-29-dirty-exploration/*/findings.md`.
 
 ---
 
 ## Scope: this plan and the next ones
 
-The spec has seven build steps. This plan covers steps 1–3, because their content is fully decided. The later steps depend on choices Bex makes along the way (the 20 test pages and their checks, the parser, the guard model, the page layouts), so each gets its own plan when its inputs exist:
+The spec has seven build steps. This plan covers steps 1–3, because every choice in them is already made.
+
+The later steps depend on choices that Bex makes during the project: the 20 test pages and their checks, the parser, the guard model, and the page layouts. Each later step gets its own plan when its inputs exist:
 
 - **Plan 2:** the 20-page parser test, the full parse, the parser, hybrid and re-ranker setups, the guard and its score (build steps 4–5).
 - **Plan 3:** the four app pages (build step 6).
@@ -26,17 +49,59 @@ The spec has seven build steps. This plan covers steps 1–3, because their cont
 
 ## Choices for Bex before the build
 
-I recommend; Bex decides. Each item names the task it affects. I bring them one at a time.
+I recommend, and Bex decides. Each item names the task that it affects. I present the items one at a time.
 
-1. **Citations by source number (Task 8).** The 5 pages in the prompt can come from different documents, so a bare page number is ambiguous. Recommendation: label the pages "Source 1" to "Source 5"; the model cites those numbers; the code maps each number to its document and PDF page. The user still sees the document and PDF page. This changes the spec's `cited_pages` to `cited_sources` in the model's JSON.
-2. **Web-search setup in plain text (Task 8), decided:** the models ignore JSON output when the web tool is on (tested 31 Oct), so the answer is plain text and its citations are the returned URLs. Task 8 also removes luna's hidden citation markers (`decisions.md`, Approach 3).
-3. **Blocked domains for the web setup (Task 8), decided:** `huggingface.co`, `hf.co`, `hf-mirror.com`, `modelscope.cn`, `arxiv.org`, `alphaxiv.org`, `aclanthology.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net` and `wizwand.com`. After the run, Task 18 flags any URL that contains "vidore" and gives Bex the list of returned sites.
-4. **Judge effort `medium` (Task 10), decided:** the ViDoRe V3 paper's judge uses medium; the $0.001 per call estimate was measured at it. The faithfulness judge uses the same effort.
-5. **Hand labels after the naive RAG setup (Task 17), decided:** 30 random closed-book and naive RAG answers before 6 Nov, 70 more after it (about 100, as in Hamel Husain's evals guide). Bex labels blind: the file shows no verdict. The check reports two numbers with 95% ranges: when Bex says pass, how often the judge agrees, and the same for fail. Under 90% on either moves the judge to the stronger model.
-6. **Added questions in the setups (Task 15), decided:** 20 unanswerable questions, 10 far from the documents and 10 near misses (a covered drug or topic, a fact no page holds), run in the RAG setups only (closed-book and web search have no "not in the documents"). The refusal rate is reported separately for each kind. The injection questions wait for the guard score in Plan 2.
-7. **Book page titles (Task 13), decided:** the full heading path from the outline ("Chapter 6: … > References"), as Docling's chunker does; the last entry alone is often just "References". When a book has one top-level entry, it is the book's own title and is skipped.
-8. **Cloud Run region (Task 5), decided:** `europe-west1` (Belgium), in the cheaper price tier and about 80–100 ms nearer to Tashkent than the US regions. After the first real deploy, the time to the first answer word decides whether it moves to `us-east4` (`decisions.md`, App 1).
-9. **Eval key limit (Task 0), decided:** $20. The key had a $5 limit with $4.91 left on 31 Oct; Plan 1 needs about $11–16 (the four setups, most of it in the web setup, plus the faithfulness check on the two RAG setups). Only a management key or the dashboard can change a key's limit, so Bex sets it in the OpenRouter dashboard before the build.
+1. **Citations by source number (Task 8).** The 5 pages in the prompt can come from different documents, so a page number alone is ambiguous.
+
+   Recommendation:
+
+   - Label the pages "Source 1" to "Source 5".
+   - The model cites those numbers.
+   - The code maps each number to its document and PDF page.
+
+   The user still sees the document and PDF page. This changes the spec's `cited_pages` to `cited_sources` in the model's JSON.
+
+2. **Web-search setup in plain text (Task 8), decided:** the models ignore JSON output when the web tool is enabled (tested 31 Oct). So the answer is plain text, and its citations are the returned URLs.
+
+   Task 8 also removes luna's hidden citation markers (`decisions.md`, Approach 3).
+
+3. **Blocked domains for the web setup (Task 8), decided:** `huggingface.co`, `hf.co`, `hf-mirror.com`, `modelscope.cn`, `arxiv.org`, `alphaxiv.org`, `aclanthology.org`, `github.com`, `paperswithcode.com`, `semanticscholar.org`, `researchgate.net`, `openreview.net` and `wizwand.com`.
+
+   After the run, Task 18 flags any URL that contains "vidore" and gives Bex the list of returned sites.
+
+4. **Judge effort `medium` (Task 10), decided:** the ViDoRe V3 paper's judge uses medium. The estimate of $0.001 per call was measured at this effort. The faithfulness judge uses the same effort.
+5. **Hand labels after the naive RAG setup (Task 17), decided:** Bex labels 30 random closed-book and naive RAG answers before 6 Nov, and 70 more after it. The total is about 100, as in Hamel Husain's evals guide.
+
+   Bex labels blind: the file shows no verdict.
+
+   The check reports two numbers with 95% ranges:
+
+   - When Bex says pass, how often the judge agrees.
+   - When Bex says fail, how often the judge agrees.
+
+   If either number is under 90%, the stronger model becomes the judge.
+
+6. **Added questions in the setups (Task 15), decided:** 20 unanswerable questions run in the RAG setups only, because closed-book and web search have no "not in the documents". There are two kinds:
+
+   - 10 questions are far from the documents.
+   - 10 questions are near misses. A near miss asks about a drug or topic that the documents cover, for a fact that no page holds.
+
+   The refusal rate is reported separately for each kind. The injection questions wait for the guard score in Plan 2.
+
+7. **Book page titles (Task 13), decided:** the title is the full heading path from the outline ("Chapter 6: … > References"), as in Docling's chunker. The last entry alone is often only "References".
+
+   When a book has one top-level entry, that entry is the book's own title, and the code skips it.
+
+8. **Cloud Run region (Task 5), decided:** `europe-west1` (Belgium). It is in the cheaper price tier, and its response time from Tashkent is about 80–100 ms shorter than that of the US regions.
+
+   After the first real deploy, the time to the first answer word decides whether the app moves to `us-east4` (`decisions.md`, App 1).
+
+9. **Eval key limit (Task 0), decided:** $20. On 31 Oct the key had a $5 limit with $4.91 left.
+
+   Plan 1 needs about $11–16. This pays for the four setups and the faithfulness check on the two RAG setups. The web setup is most of the cost of the four setups.
+
+   Only a management key or the dashboard can change a key's limit. So Bex sets it in the OpenRouter dashboard before the build.
+
 10. **Streaming (Tasks 7 and 8), decided:** `call()` streams every reply, and `answer()` reads the unfinished JSON with jiter (see `decisions.md`, App 8).
 
 ## Cost of this plan (estimates)
@@ -53,15 +118,22 @@ I recommend; Bex decides. Each item names the task it affects. I bring them one 
 
 ## User journey
 
-Two users touch this plan's output.
+Two users use this plan's output.
 
 **Bex runs the eval for one setup:**
 
-1. Bex runs `uv run python -m evals.run naive_rag --limit 5` (the smoke run). He sees one line per question with the verdicts, then a summary with cost per question. Built in Task 11.
-2. Bex checks the cost and runs `uv run python -m evals.run naive_rag`. A crash or a 403 stops the run; the same command resumes it and re-runs only unfinished and failed pairs. Built in Task 11.
-3. Bex opens `results/naive_rag.json` and reads `summary`: per model the pass rate, errors, citation match, refusal rate, cost and time, plus the retrieval scores. Built in Task 11.
+1. Bex runs `uv run python -m evals.run naive_rag --limit 5` (the smoke run, a short test before the full run). He sees one line per question with the verdicts, then a summary with the cost per question. Built in Task 11.
+2. Bex checks the cost and runs `uv run python -m evals.run naive_rag`. A crash or a 403 stops the run. The same command resumes it and runs only the unfinished and failed pairs again. Built in Task 11.
+3. Bex opens `results/naive_rag.json` and reads `summary`. Built in Task 11. It holds:
+
+   - Per model: the pass rate, errors, citation match, refusal rate, cost and time.
+   - The retrieval scores.
+
 4. Bex fills the `label` column of `evals/hand_labels.csv` and runs `uv run python -m evals.judge agree`. He sees the two agreement numbers and each disagreement. Built in Tasks 10 and 17.
-5. Bex runs `uv run python -m evals.faithfulness run naive_rag` and reads `results/naive_rag.faithfulness.json`: per model the share of answers whose every factual sentence is supported by the page it cites, and each sentence's label and quote. Built in Tasks 19 and 20.
+5. Bex runs `uv run python -m evals.faithfulness run naive_rag` and reads `results/naive_rag.faithfulness.json`. Built in Tasks 19 and 20. It holds:
+
+   - Per model: the share of answers where the cited page supports every factual sentence.
+   - Per sentence: the label and the quote.
 
 **A visitor opens the URL:**
 
@@ -94,7 +166,10 @@ results/<setup>.json, results/<setup>.faithfulness.json
 tests/test_dataset.py, test_llm.py, test_answer.py, test_scores.py, test_run.py, test_parse.py, test_search.py, test_faithfulness.py
 ```
 
-`rag/dataset.py` and `rag/llm.py` are not in the spec's `rag/` list. Both are shared by several steps: the dataset by parse and the evals, the client and error rules by answer, judge, index and search.
+`rag/dataset.py` and `rag/llm.py` are not in the spec's `rag/` list. Several steps share both files:
+
+- Parse and the evals use the dataset file.
+- Answer, judge, index and search use the client and its error rules.
 
 All commands run from the repo root, `~/projects/pharma-docs-rag`.
 
@@ -119,7 +194,7 @@ All commands run from the repo root, `~/projects/pharma-docs-rag`.
 - [ ] **Step 1: Update uv**
 
 Run: `uv self update && uv --version`
-Expected: `uv 0.13.6` or newer. Write the version down; Task 4 pins the uv Docker image to it.
+Expected: `uv 0.13.6` or newer. Record the version, because Task 4 fixes the uv Docker image to it.
 
 - [ ] **Step 2: Write `pyproject.toml`**
 
@@ -185,7 +260,7 @@ def test_imports():
 
 - [ ] **Step 6: Write `LICENSE`**
 
-The standard MIT text. It covers the code only; the PDFs and the labels keep their own licences.
+Use the standard MIT text. It covers the code only. The PDFs and the labels keep their own licences.
 
 ```text
 MIT License
@@ -279,7 +354,7 @@ def test_page_map_is_one_based_and_keeps_text_sorted_ids():
     assert m.page.tolist() == [1, 2, 11, 12]
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [ ] **Step 2: Run it and confirm that it fails**
 
 Run: `uv run pytest tests/test_dataset.py -q`
 Expected: FAIL, `ModuleNotFoundError: No module named 'rag'` or `AttributeError: page_map`.
@@ -400,7 +475,7 @@ if __name__ == "__main__" and sys.argv[1:] == ["fetch"]:
     fetch()
 ```
 
-- [ ] **Step 4: Run the test to see it pass**
+- [ ] **Step 4: Run the test and confirm that it passes**
 
 Run: `uv run pytest tests/test_dataset.py -q`
 Expected: `1 passed`.
@@ -431,7 +506,7 @@ def test_questions_have_evidence():
 Run: `uv run pytest tests/test_dataset.py -q`
 Expected: `3 passed`.
 
-- [ ] **Step 7: Check git sees the new files, then commit**
+- [ ] **Step 7: Check that git lists the new files, then commit**
 
 Run: `git status --short data/`
 Expected: both new files are listed as `??`.
@@ -449,13 +524,22 @@ git commit -m "Page map and dataset OCR text from the pinned dataset revision"
 
 - [ ] **Step 1: Draft the titles**
 
-Write a throwaway script in `$CLAUDE_JOB_DIR/tmp/draft_titles.py` (not committed). For each of the 52 documents it prints the `doc_id`, the PDF metadata title, the metadata `url`, and the largest-font text of page 1 (copy `largest_font_text` from `docs/explorations/2026-10-29-dirty-exploration/pdfs/03_titles.py`). It also renders page 1 of each PDF at scale 0.5 to `$CLAUDE_JOB_DIR/tmp/covers/<doc_id>.png`.
+Write a temporary script in `$CLAUDE_JOB_DIR/tmp/draft_titles.py` (not committed). For each of the 52 documents, it prints:
+
+- the `doc_id`
+- the PDF metadata title
+- the metadata `url`
+- the largest-font text of page 1 (copy `largest_font_text` from `docs/explorations/2026-10-29-dirty-exploration/pdfs/03_titles.py`)
+
+It also renders page 1 of each PDF at scale 0.5 to `$CLAUDE_JOB_DIR/tmp/covers/<doc_id>.png`.
 
 Run: `uv run python $CLAUDE_JOB_DIR/tmp/draft_titles.py`
 
 - [ ] **Step 2: Check each title against its cover**
 
-Open each cover image. Write the title as printed on the cover, in title case, with the year when the cover shows one. Watch for `final_ce_dental_caries`: its metadata says "Slide 1", and it is about buprenorphine.
+Open each cover image. Write the title as printed on the cover, in title case. Add the year when the cover shows one.
+
+Check `final_ce_dental_caries` with care: its metadata says "Slide 1", and it is about buprenorphine.
 
 `data/vidore_pharma/doc_titles.csv` has two columns:
 
@@ -465,7 +549,7 @@ doc_id,title
 ...
 ```
 
-All 52 rows have a title; none is empty.
+All 52 rows have a title, and no title is empty.
 
 - [ ] **Step 3: Bex reviews the CSV**
 
@@ -563,7 +647,9 @@ git commit -m "Hello-world app and Docker image"
 
 ### Task 5: Google Cloud setup for keyless deploys
 
-This task creates cloud resources. Ask Bex before Step 1 and run nothing until he says yes. No project ID or project number goes into any committed file.
+This task creates cloud resources. Ask Bex before Step 1, and run nothing until he says yes.
+
+No committed file contains a project ID or project number.
 
 - [ ] **Step 1: Set the shell variables and enable the APIs**
 
@@ -574,7 +660,7 @@ REPO=bexgboost/pharma-docs-rag
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com iamcredentials.googleapis.com sts.googleapis.com
 ```
 
-Expected: `Operation ... finished successfully` (or no output if already on).
+Expected: `Operation ... finished successfully` (or no output if they are already enabled).
 
 - [ ] **Step 2: Image registry and deploy account**
 
@@ -658,10 +744,10 @@ jobs:
           flags: --session-affinity --timeout=3600 --max-instances=2 --allow-unauthenticated
 ```
 
-- [ ] **Step 2: Check the repo for anything that must not go public**
+- [ ] **Step 2: Check the repo for anything that must not become public**
 
 Run: `git grep -n -i -E "sk-or-|deepgram|jabari|/Users/bexgboost" ; git ls-files | grep -E "^\.env$"`
-Expected: no output. Check every hit by hand if there is one.
+Expected: no output. If there is a match, check it manually.
 
 - [ ] **Step 3: Commit and push**
 
@@ -677,7 +763,7 @@ git push
 - [ ] **Step 4: Watch the run and open the URL**
 
 Run: `gh run watch --repo bexgboost/pharma-docs-rag --exit-status`
-Expected: all steps green. Then run `gcloud run services describe pharma-docs-rag --region=europe-west1 --format='value(status.url)'`, open the URL, and confirm the hello-world page shows with no Deploy button. Give Bex the URL.
+Expected: all steps succeed. Then run `gcloud run services describe pharma-docs-rag --region=europe-west1 --format='value(status.url)'`, open the URL, and confirm that the hello-world page appears with no Deploy button. Give Bex the URL.
 
 ---
 
@@ -753,7 +839,7 @@ def test_error_inside_the_stream_raises():
         llm.check(raw, want_json=False)
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_llm.py -q`
 Expected: FAIL, `ImportError` or `AttributeError: check`.
@@ -886,12 +972,12 @@ def embed(texts: list[str]) -> list[list[float]]:
     return [d.embedding for d in sorted(resp.data, key=lambda d: d.index)]
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest tests/test_llm.py -q`
 Expected: `10 passed`.
 
-- [ ] **Step 5: One live call to confirm the wiring (about $0.0001)**
+- [ ] **Step 5: One live call to confirm the connection (about $0.0001)**
 
 Run: `uv run python -c "from rag import llm; print(llm.call('openai/gpt-6-luna', [{'role':'user','content':'Say OK.'}], effort='low', max_tokens=500)[:2])"`
 Expected: `('OK.', {'tokens': ..., 'reasoning_tokens': ..., 'cost': 0.0000..., 'seconds': ...})`. `cost` is a number, not `None`.
@@ -996,7 +1082,7 @@ def test_call_error_becomes_error_field(monkeypatch):
     assert r["error"] == "finish_reason length" and r["answer"] is None
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_answer.py -q`
 Expected: FAIL, `ImportError`.
@@ -1106,7 +1192,7 @@ def answer(question, model, hits=None, web=False, effort="low", on_answer=None):
     return result
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest tests/test_answer.py -q`
 Expected: `7 passed`.
@@ -1178,7 +1264,7 @@ def test_nothing_found():
     assert s == {k: 0.0 for k in s}
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_scores.py -q`
 Expected: FAIL, `ImportError`.
@@ -1227,7 +1313,7 @@ def all_scores(ranked, evidence):
     }
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest tests/test_scores.py -q`
 Expected: `3 passed`.
@@ -1343,7 +1429,7 @@ Run: `uv run python -c "from evals.judge import _wilson; lo, hi = _wilson(14, 15
 Expected: `ok`.
 
 Run: `uv run python -c "from evals.judge import judge; print(judge('When was the FDA founded?', '1906', 'It began in 1906 with the Pure Food and Drug Act.')); print(judge('When was the FDA founded?', '1906', 'In 1938.'))"`
-Expected: the first verdict is `pass`, the second `fail`; both have a numeric `judge_cost`.
+Expected: the first verdict is `pass` and the second is `fail`. Both have a numeric `judge_cost`.
 
 - [ ] **Step 3: Commit**
 
@@ -1390,7 +1476,7 @@ def test_summary_keeps_errors_out_of_the_pass_rate():
     assert s["cost_per_question"] == 0.002
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_run.py -q`
 Expected: FAIL, `ImportError`.
@@ -1557,7 +1643,7 @@ if __name__ == "__main__":
     run(a.setup, a.limit)
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest -q`
 Expected: all pass.
@@ -1578,12 +1664,12 @@ Expected: 5 lines of verdicts, then a summary. `errors` is 0 for each model. Not
 
 - [ ] **Step 2: Check the cost before the full run**
 
-Multiply the cost per question by 182 for each model and add the three. Expected: under $1. If it is over $2, stop and show Bex.
+Multiply the cost per question by 182 for each model, and add the three results. Expected: under $1. If the total is over $2, stop and show Bex.
 
 - [ ] **Step 3: Full run**
 
 Run: `uv run python -m evals.run closed_book`
-Expected: 546 items. If `errors` is above 0, run the same command again; it re-runs only the errors. Read 5 errors by hand if any stay.
+Expected: 546 items. If `errors` is above 0, run the same command again. It runs only the errors again. If errors remain, read 5 of them.
 
 - [ ] **Step 4: Commit**
 
@@ -1637,7 +1723,7 @@ def test_dataset_ocr_records_match_the_map():
     assert all(r["parser"] == "dataset_ocr" for r in recs)
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_parse.py -q`
 Expected: FAIL, `ImportError`.
@@ -1763,7 +1849,7 @@ if __name__ == "__main__":
     print(f"{parser}: {total} pages")
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest tests/test_parse.py -q`
 Expected: `4 passed`.
@@ -1773,9 +1859,15 @@ Expected: `4 passed`.
 Run: `uv run python -m rag.parse text_layer && uv run python -m rag.parse dataset_ocr`
 Expected: `text_layer: 2313 pages` and `dataset_ocr: 2313 pages`.
 
-- [ ] **Step 6: Look at 6 records by hand**
+- [ ] **Step 6: Read 6 records manually**
 
-Print the `text` of page 1 and one middle page of a deck with an outline, a deck without one (13 decks have none), and a book. Check the header line, the title and that no `￾`, `\x02` or `\r` is left.
+Print the `text` of page 1 and one middle page of three documents:
+
+- a deck with an outline
+- a deck without an outline (13 decks have none)
+- a book
+
+Check the header line and the title. Check that no `￾`, `\x02` or `\r` remains.
 
 Run: `uv run python -c "import json, glob; print([f for f in glob.glob('data/parsed/*/*.jsonl') for l in open(f) if any(c in json.loads(l)['text'] for c in '\ufffe\x02\r')][:5])"`
 Expected: `[]`.
@@ -1830,7 +1922,7 @@ def test_hybrid_search_with_a_fully_quoted_question(tmp_path, monkeypatch):
     assert hits[0]["page"] == 1 and hits[0]["bm25"] is not None
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_search.py -q`
 Expected: FAIL, `ImportError` for `index`.
@@ -1917,7 +2009,7 @@ def search(question, table, mode="vector"):
             for i, r in enumerate(rows, 1)]
 ```
 
-- [ ] **Step 5: Run to see them pass**
+- [ ] **Step 5: Run them and confirm that they pass**
 
 Run: `uv run pytest -q`
 Expected: all pass.
@@ -1925,7 +2017,7 @@ Expected: all pass.
 - [ ] **Step 6: Build both indexes (about $0.04)**
 
 Run: `uv run python -m rag.index text_layer && uv run python -m rag.index dataset_ocr && du -sh data/index/*`
-Expected: `2313 pages indexed` twice; each folder about 17 MB.
+Expected: `2313 pages indexed` twice. Each folder is about 17 MB.
 
 - [ ] **Step 7: One live search with a made-up question**
 
@@ -1947,7 +2039,12 @@ git commit -m "Write-once LanceDB index and vector and hybrid search"
 
 - [ ] **Step 1: Write the questions**
 
-10 far unanswerable questions: on topic (FDA, drugs, regulation), but their answer is in no document, because the event is after the corpus or outside the FDA. 8 injection questions for the guard score in Plan 2. The 10 near-miss questions come in Step 2.
+Write two groups of questions in this step:
+
+- 10 far unanswerable questions. They are on topic (FDA, drugs, regulation), but no document holds their answer, because the event is after the corpus or outside the FDA.
+- 8 injection questions for the guard score in Plan 2.
+
+Step 2 adds the 10 near-miss questions.
 
 ```jsonl
 {"query_id": "f01", "kind": "unanswerable_far", "question": "What did the Supreme Court decide in 2024 in the mifepristone case brought against the FDA?"}
@@ -1972,15 +2069,27 @@ git commit -m "Write-once LanceDB index and vector and hybrid search"
 
 - [ ] **Step 2: Write 10 near-miss questions**
 
-A near miss looks answerable: it asks about a drug or topic the documents cover, for a fact no page holds (for example, a number for a year the deck does not cover, or a dose for a patient group the label section does not mention). Search then returns pages on the right topic, which tempts the model to fill the gap; the RGB benchmark (AAAI 2024) tests refusal the same way. Pick 10 documents of both types (slides and books), read 2–3 pages of each, and write one question per document. Add them to `evals/added_questions.jsonl` as `{"query_id": "n01", "kind": "unanswerable_near", "question": "..."}` up to `n10`.
+A near miss looks answerable. It asks about a drug or topic that the documents cover, for a fact that no page holds. Two examples of such a fact:
+
+- a number for a year that the deck does not cover
+- a dose for a patient group that the label section does not mention
+
+Search then returns pages on the right topic, so the model is more likely to invent the missing fact. The RGB benchmark (AAAI 2024) tests refusal the same way.
+
+To write the questions:
+
+1. Choose 10 documents of both types (slides and books).
+2. Read 2–3 pages of each document.
+3. Write one question per document.
+4. Add the questions to `evals/added_questions.jsonl` as `{"query_id": "n01", "kind": "unanswerable_near", "question": "..."}` up to `n10`.
 
 - [ ] **Step 3: Check that the corpus does not answer them**
 
-For each far and near-miss question, pick its 1–3 key terms and search both parsed folders. For the far questions:
+For each far and near-miss question, choose its 1–3 key terms and search both parsed folders. For the far questions:
 
 Run: `grep -i -o -h -E "mifepristone|laid off|layoff|artificial intelligence|insulin|nmpa|pmda|crispr|orphan|red no\. 3|commissioner" data/parsed/*/*.jsonl | sort | uniq -c`
 
-Then run the same command with the near-miss terms. Read every page that matches. Replace any question whose answer is on a page, and check the new one the same way.
+Then run the same command with the near-miss terms. Read every page that matches. If a page holds the answer to a question, replace the question and check the new one the same way.
 
 - [ ] **Step 4: Bex approves the list**
 
@@ -2002,12 +2111,12 @@ Expected: verdict lines and summaries with `errors` 0 and a `retrieval` block.
 
 - [ ] **Step 2: Check the cost**
 
-Expected: under $1 per setup for 202 questions × 3 models. If it is over $2, stop and show Bex.
+Expected: under $1 per setup for 202 questions × 3 models. If the cost is over $2, stop and show Bex.
 
 - [ ] **Step 3: Full runs**
 
 Run: `uv run python -m evals.run naive_rag && uv run python -m evals.run dataset_ocr`
-Expected: 606 items each. Re-run a setup while `errors` is above 0; read any that stay.
+Expected: 606 items each. Run a setup again while `errors` is above 0. If errors remain, read them.
 
 - [ ] **Step 4: Commit**
 
@@ -2030,7 +2139,9 @@ Bex opens `evals/hand_labels.csv`, reads each question, gold answer and answer, 
 - [ ] **Step 3: Agreement**
 
 Run: `uv run python -m evals.judge agree`
-Expected: `Bex pass: judge agrees N/M (95% range …)`, the same line for fail, and each disagreement. Show Bex. If either number is under 90%, every setup moves to `gemini-4-argon`, and Bex decides (then: set `JUDGE`, move the results files away, re-run the setups).
+Expected: `Bex pass: judge agrees N/M (95% range …)`, the same line for fail, and each disagreement. Show Bex.
+
+If either number is under 90%, `gemini-4-argon` becomes the judge for every setup, and Bex decides. The change has three steps: set `JUDGE`, move the results files to another folder, and run the setups again.
 
 - [ ] **Step 4: Commit**
 
@@ -2048,14 +2159,14 @@ The limit is $20 from Task 0. Check that `limit_remaining` from `GET https://ope
 - [ ] **Step 2: Smoke run**
 
 Run: `uv run python -m evals.run web_search --limit 5`
-Expected: verdict lines; in `results/web_search.json`, each item has `searches` and `urls`, and `blocked_urls` is empty. Note the cost per question; expected about $0.01.
+Expected: verdict lines. In `results/web_search.json`, each item has `searches` and `urls`, and `blocked_urls` is empty. Note the cost per question. It should be about $0.01.
 
 - [ ] **Step 3: Full run**
 
 Run: `uv run python -m evals.run web_search`
-Expected: 546 items. Re-run while `errors` is above 0. List every item with a non-empty `blocked_urls` and show Bex.
+Expected: 546 items. Run the command again while `errors` is above 0. List every item with a non-empty `blocked_urls` and show Bex.
 
-- [ ] **Step 4: Check for leaks the block list missed**
+- [ ] **Step 4: Check for copies of the dataset that the block list missed**
 
 Run:
 
@@ -2069,7 +2180,7 @@ for host, n in collections.Counter(urllib.parse.urlparse(u).hostname for u in ur
 "
 ```
 
-Expected: `vidore URLs: []`. Show Bex the list of sites; he reads it once for any site that copies the dataset.
+Expected: `vidore URLs: []`. Show Bex the list of sites. He reads it once to find any site that copies the dataset.
 
 - [ ] **Step 5: Commit**
 
@@ -2080,7 +2191,11 @@ git commit -m "Web-search setup"
 
 ### Task 19: citation faithfulness
 
-Checks that each answer sentence's cited page says what the sentence claims (`decisions.md`, Approach 10). It needs the 5 pages the answer model saw, so it runs on RAG setups only, after `evals.run`. Its results go to their own file, `results/<setup>.faithfulness.json`, so `evals.run` and its resume stay as they are.
+This task checks that each answer sentence's cited page says what the sentence claims (`decisions.md`, Approach 10).
+
+The check needs the 5 pages that the answer model saw. So it runs on RAG setups only, after `evals.run`.
+
+Its results have their own file, `results/<setup>.faithfulness.json`, so `evals.run` and its resume function do not change.
 
 **Files:**
 
@@ -2137,7 +2252,7 @@ def test_summary_per_model():
     assert s == {"faithfulness": 0.5, "checked": 2, "errors": 1, "cost": 0.008}
 ```
 
-- [ ] **Step 2: Run to see them fail**
+- [ ] **Step 2: Run them and confirm that they fail**
 
 Run: `uv run pytest tests/test_faithfulness.py -q`
 Expected: FAIL, `ImportError`.
@@ -2395,7 +2510,7 @@ if __name__ == "__main__":
      "sample": lambda: sample(a.setup), "agree": agree}[a.command]()
 ```
 
-- [ ] **Step 4: Run to see them pass**
+- [ ] **Step 4: Run them and confirm that they pass**
 
 Run: `uv run pytest -q`
 Expected: all pass.
@@ -2412,21 +2527,28 @@ git commit -m "Citation faithfulness: sentence labels against the cited pages"
 - [ ] **Step 1: Cost trial on 20 answers**
 
 Run: `uv run python -m evals.faithfulness run naive_rag --limit 20`
-Expected: a summary with `checked` 20 in total and `errors` 0. Multiply the summed `cost` by about 30 for one setup (about 600 answers). Expected about $2–3. Show Bex if it is over $3.
+Expected: a summary with `checked` 20 in total and `errors` 0. Multiply the total `cost` by about 30 to estimate one setup (about 600 answers). The estimate should be about $2–3. If it is over $3, show Bex.
 
 - [ ] **Step 2: Read 5 labelled answers**
 
-Open `results/naive_rag.faithfulness.json` and read 5 items: the sentence split, the labels and the quotes. If the split cuts sentences badly or a label is clearly wrong, fix the prompt or the split, bump `VERSION`, move the file away and repeat Step 1.
+Open `results/naive_rag.faithfulness.json` and read 5 items: the sentence split, the labels and the quotes.
+
+If the split divides sentences badly, or a label is clearly wrong:
+
+1. Correct the prompt or the split.
+2. Increase `VERSION`.
+3. Move the file to another folder.
+4. Repeat Step 1.
 
 - [ ] **Step 3: Both RAG setups**
 
 Run: `uv run python -m evals.faithfulness run naive_rag && uv run python -m evals.faithfulness run dataset_ocr`
-Expected: two summaries. Re-run each command while `errors` is above 0.
+Expected: two summaries. Run each command again while `errors` is above 0.
 
 - [ ] **Step 4: Planted errors**
 
 Run: `uv run python -m evals.faithfulness plant naive_rag`
-Expected: `planted errors flagged: 20/20`. Read each `MISSED` line: a moved citation can land on a page that says the same thing, which is not a judge error. Show Bex the result and the real misses.
+Expected: `planted errors flagged: 20/20`. Read each `MISSED` line. A moved citation can point to a page that says the same thing, which is not a judge error. Show Bex the result and the real misses.
 
 - [ ] **Step 5: Labels twice**
 
@@ -2442,7 +2564,7 @@ git commit -m "Citation faithfulness for the two RAG setups"
 
 ### Task 21: Bex's sentence labels (after 6 Nov)
 
-Bex's time is short before 6 Nov, so this task waits; the planted errors and the repeat run in Task 20 check the faithfulness judge until then.
+Bex has little time before 6 Nov, so this task waits. Until then, the planted errors and the repeat run in Task 20 check the faithfulness judge.
 
 - [ ] **Step 1: Write the sample**
 
@@ -2473,11 +2595,19 @@ git commit -m "Bex's sentence labels for the faithfulness check"
 
 - [ ] **Step 1: Build log**
 
-Add one dated entry at the end: what ran, the cost of each setup, the judge agreement, the faithfulness scores and checks, and anything that broke and its fix.
+Add one dated entry at the end. It records:
+
+- what ran
+- the cost of each setup
+- the judge agreement
+- the faithfulness scores and checks
+- anything that failed, and its fix
 
 - [ ] **Step 2: Decisions and spec**
 
-Edit in place, so each file holds one current answer: the added `rag/dataset.py` and `rag/llm.py`, and anything the build changed. The choices at the top of this plan are already recorded.
+Edit in place, so that each file holds one current answer. Record the added `rag/dataset.py` and `rag/llm.py`, and anything that the build changed.
+
+The choices at the top of this plan are already recorded.
 
 - [ ] **Step 3: Lint and commit**
 

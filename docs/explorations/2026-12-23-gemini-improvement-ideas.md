@@ -1,6 +1,11 @@
 # Gemini 4 Neon High: improvement ideas, 23 Dec 2026 (its answer is unedited)
 
-Two of its ideas failed a free test on the saved search lists the same day: neighbour pages (105 questions with all evidence, its own pass mark was 112) and duplicate removal (92, down from 102). Idea 4, the prompt, was tested and not adopted. Its claim that quoted questions crash the search is outdated. The build log has the prompt's results.
+These are the project's notes on Gemini's answer. Everything after them is Gemini's answer, then the brief it received.
+
+- **Idea 2, neighbour pages:** it failed a free test on the saved search lists on the same day. 105 questions had all evidence, and Gemini's own pass mark was 112.
+- **Idea 6, duplicate removal:** it failed the same free test. 92 questions had all evidence, down from 102.
+- **Idea 4, the prompt:** it was tested and not adopted. The build log has the prompt's results.
+- **Quoted questions:** Gemini claims that they crash the search. This claim is outdated.
 
 ## Failure causes
 
