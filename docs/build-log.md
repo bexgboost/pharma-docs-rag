@@ -352,3 +352,16 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - "How this answer was made" shows the cosine distance and the keyword score of each page in place of the re-ranker score. A refusal shows the 5 closest pages, not all 15. The About and Evaluations pages describe the new setups.
 - A headless browser asked three questions on the laptop: a date question, a follow-up and an off-topic question. There were no errors, the off-topic question was refused, and the full answers took 3.1 to 3.9 s.
 - One weak answer: the follow-up "Who declared it?" was rewritten and searched correctly, but the pages do not name a person. haiku repeated the date and did not say that the name is missing.
+
+## 2026-12-23: The 15-page chat is live
+
+- Bex approves the push. 17 commits go to `main`, and the deploy succeeds. A headless browser asked the live app the same three questions as the local test, and opened the Evaluations page, with no errors. This time the follow-up "Who declared it?" says that the sources do not name the official.
+- `evals/speed.py` ran again on the live app, with the same 20 questions as on 21 Dec:
+
+| Browser, median (95th percentile) | Naive RAG, 21 Dec | 15 pages, 23 Dec |
+| --- | --- | --- |
+| Pages found | 0.59 s (0.75) | 0.64 s (0.79) |
+| First answer word | 1.54 s (3.86) | 2.08 s (2.95) |
+| Full answer | 2.74 s (4.32) | 3.23 s (4.13) |
+
+- The median first word misses the 2-second target by 0.08 s. The two runs are two days apart, so provider speed can also differ.

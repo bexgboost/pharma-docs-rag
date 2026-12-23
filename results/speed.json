@@ -1,38 +1,38 @@
 {
- "measured": "2026-12-21",
+ "measured": "2026-12-23",
  "model": "anthropic/claude-haiku-5.5",
  "browser": {
   "turns": 20,
   "status": {
-   "median": 0.15,
-   "p95": 0.16
+   "median": 0.16,
+   "p95": 0.2
   },
   "pages": {
-   "median": 0.59,
-   "p95": 0.75
+   "median": 0.64,
+   "p95": 0.79
   },
   "first_word": {
-   "median": 1.54,
-   "p95": 3.86
+   "median": 2.08,
+   "p95": 2.95
   },
   "full_answer": {
-   "median": 2.74,
-   "p95": 4.32
+   "median": 3.23,
+   "p95": 4.13
   }
  },
  "server": {
   "turns": 20,
   "first_word": {
-   "median": 1.35,
-   "p95": 3.67
+   "median": 1.88,
+   "p95": 2.74
   },
   "full_answer": {
-   "median": 2.4,
-   "p95": 4.13
+   "median": 3.02,
+   "p95": 3.91
   },
   "search": {
-   "median": 0.41,
-   "p95": 0.55
+   "median": 0.4,
+   "p95": 0.59
   }
  }
 }
