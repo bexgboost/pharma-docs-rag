@@ -89,7 +89,8 @@ def test_evaluations_shows_the_tables_and_a_question():
     at = page("evaluations").run()
     assert not at.exception
     ran = [n for n in run.SETUPS if (run.RESULTS / f"{n}.json").exists()]
-    assert len(at.dataframe[0].value) == sum(len(run.models(n)) for n in ran)  # a row per model of each setup with results
+    assert len(at.dataframe[2].value) == sum(len(run.models(n)) for n in ran)  # a row per model of each setup with results
+    assert "51% of 182 questions" in at.markdown[0].value and "up from 36%" in at.markdown[0].value
     assert any("judge agrees" in m.value for m in at.markdown)
     at.selectbox[1].set_value("f01").run()  # a question no page answers: ids mix numbers and text
     assert not at.exception and any("Refused" in m.value for m in at.markdown)

@@ -417,3 +417,9 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 
 - So the usual failure is an incomplete answer or a refusal, not a false one. The chat gives an incorrect answer without a refusal on 24 of 364 questions (6.6%). Two of these, 230 and 284, have a wrong gold answer.
 - Both judges give almost the same share of correct answers: 59.3% against 57.7%, and 51.1% against 51.1%.
+
+## 2026-12-23: The Evaluations page leads with the live chat, and wrap-up
+
+- The Evaluations page now starts with the live chat on the held-out questions: 51% fully correct, up from 36% for naive RAG, and 5% incorrect without a refusal. A chart shows the four outcomes on both question sets, and a table compares seven setups on both. The old metrics tables follow under "Every setup". Checked in a headless browser in light, dark and phone widths.
+- The page now says that the citation check (faithfulness) ran on naive RAG and dataset OCR only, not on the live setup.
+- `docs/explorations/2026-12-23-gemini-improvement-ideas.md` holds Gemini 4 Neon High's improvement ideas. Two failed a free test on the saved search lists. Adding the pages next to the top 3 hits gives every evidence page for 105 questions, against 102 now and a pass mark of 112. Removing near-duplicate pages (cosine 0.94) gives 92.

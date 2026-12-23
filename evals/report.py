@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from evals.run import MODELS, RESULTS, SETUPS, models
+from evals.run import HAIKU, MODELS, RESULTS, SETUPS, models
 from rag import dataset
 
 LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag": "Naive RAG", "dataset_ocr": "Dataset OCR",
@@ -38,6 +38,26 @@ def metrics() -> pd.DataFrame:
                          "errors": s["errors"], "cost per question ($)": s["cost_per_question"],
                          "seconds per question": s["seconds_per_question"]})
     return pd.DataFrame(rows)
+
+
+OUTCOMES = ["Correct", "Partly correct", "Refused by mistake", "Incorrect"]
+
+
+def outcomes(name) -> dict[str, float]:
+    """The share of each outcome: the paper judge's three labels, with "Incorrect" split by refusal. `name` can end in ".held_out"."""
+    answers, grades = load(name)["items"], load(name, "paper_judge")["items"]
+    counts = dict.fromkeys(OUTCOMES, 0)
+    for k, g in grades.items():
+        i = {"Correct": 0, "Partially Correct": 1}.get(g["judgment"], 2 if answers[k]["refused"] else 3)
+        counts[OUTCOMES[i]] += 1
+    return {o: n / len(grades) for o, n in counts.items()}
+
+
+def held_out() -> pd.DataFrame:
+    """haiku's pass rate (%) on the questions that guided every choice and on those no choice used, best held-out score first."""
+    rows = [{"setup": LABELS[n], "tuned on": load(n)["summary"][HAIKU]["pass_rate"] * 100, "never used": r["summary"][HAIKU]["pass_rate"] * 100}
+            for n in SETUPS if (r := load(n, "held_out"))]
+    return pd.DataFrame(rows).sort_values("never used", ascending=False, ignore_index=True)
 
 
 def retrieval() -> pd.DataFrame:

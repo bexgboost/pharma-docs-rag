@@ -1,15 +1,22 @@
-"""Evaluations: the metrics tables, a chart, the checks on the judges and a drill-down to each answer (decisions.md, App 5).
+"""Evaluations: how good the live chat is, the test against overfitting, then the metrics of every setup, the checks on the judges
+and a drill-down to each answer (decisions.md, App 5).
 The metrics are three tables with short column names, so each fits the page width without a sideways scroll."""
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 from evals import faithfulness as fa
 from evals import judge as jd
 from evals import report
-from evals.run import SETUPS, models
-from rag import dataset
+from evals.run import HAIKU, SETUPS, models
+from rag import chat, dataset
 from rag.chat import md
 
 SHARES = ["pass rate", "citation match", "refusal (far)", "refusal (near miss)", "faithful answers", "cited sentences", "supported when cited"]
+LIVE = next(n for n, s in SETUPS.items() if s == {"kind": "rag", **chat.SETUP})
+# Fill and label colour per outcome: two blues for right, grey for a refusal, orange for wrong
+OUTCOME_COLOURS = {"light": (["#1b64be", "#84b9f3", "#b9b9b4", "#eb6834"], ["white", "black", "black", "black"]),
+                   "dark": (["#6aabf1", "#1757ac", "#707070", "#d95926"], ["black", "white", "white", "white"])}
 LABELS = {"supported": ":green-badge[supported]", "other_page": ":orange-badge[wrong citation]", "unsupported": ":red-badge[unsupported]",
           "no_claim": ":gray-badge[no claim]"}
 NO_ANSWER = {"unanswerable_far": "It is far from the documents.", "unanswerable_near": "It is a near miss: the topic is covered, but no page holds the fact."}
@@ -50,14 +57,63 @@ def by_document(pairs, evidence):
     return "; ".join(f"{dataset.doc_titles()[d]}, p. {', '.join(ps)}" for d, ps in docs.items())
 
 
+def outcome_chart(shares):
+    """One bar of 100% per question set, split by outcome, with each share printed in its part."""
+    fills, inks = OUTCOME_COLOURS[st.context.theme.type or "light"]
+    rows = []
+    for name, by in shares.items():
+        start = 0
+        for n, (outcome, x) in enumerate(by.items()):
+            rows.append({"questions": name, "outcome": outcome, "share": x, "start": start, "middle": start + x / 2, "end": start + x, "ink": inks[n]})
+            start += x
+    base = alt.Chart(pd.DataFrame(rows)).encode(
+        y=alt.Y("questions:N", title=None, sort=list(shares), axis=alt.Axis(labelLimit=260, ticks=False, domain=False)),
+        tooltip=[alt.Tooltip("questions:N"), alt.Tooltip("outcome:N"), alt.Tooltip("share:Q", format=".1%")])
+    bars = base.mark_bar(size=28, cornerRadius=4, xOffset=1, x2Offset=-1).encode(
+        x=alt.X("start:Q", axis=None, scale=alt.Scale(domain=[0, 1])), x2="end:Q",
+        color=alt.Color("outcome:N", scale=alt.Scale(domain=report.OUTCOMES, range=fills),
+                        legend=alt.Legend(title=None, orient="top", columns=2)))
+    text = base.mark_text(fontWeight=600).encode(x="middle:Q", text=alt.Text("share:Q", format=".0%"), color=alt.Color("ink:N", scale=None))
+    return (bars + text).properties(height=alt.Step(44))
+
+
 answers, search_scores, best5, best10 = tables()
 answers = answers.assign(**{c: answers[c] * 100 for c in SHARES})
 st.title("Evaluations", anchor=False)
+held = report.held_out().set_index("setup")["never used"]
+new, old = report.outcomes(f"{LIVE}.held_out"), report.outcomes(LIVE)
+st.markdown(f"**The live chat gives a fully correct answer to {held[report.LABELS[LIVE]]:.0f}% of 182 questions that were never used to tune it, "
+            f"up from {held[report.LABELS['naive_rag']]:.0f}% for a plain RAG baseline. {new[report.OUTCOMES[3]]:.0%} of its answers are incorrect without a refusal.**")
+
+st.subheader("What the live chat gets right and wrong", anchor=False)
+shares = {"New questions": new, "Tuning questions": old}
+st.altair_chart(outcome_chart(shares), width="stretch")
+with st.expander("The numbers as a table", type="compact"):
+    st.dataframe(pd.DataFrame(shares).mul(100).rename_axis("outcome"), column_config={c: pct(c) for c in shares})
+live = load(LIVE)["summary"][HAIKU]
+gold = load("gold_page_images")["summary"][HAIKU]
+st.markdown(f"""
+- **Most failures are incomplete answers or refusals, not false statements.** Do not use the chat for real decisions about medicines: some answers are still wrong.
+- **When no page holds the answer, it says so.** It refused {live["refusal_rate_far"] * 10 + live["refusal_rate_near"] * 10:.0f} of 20 questions that the documents do not answer.
+- **The benchmark is hard.** The best pipeline in the ViDoRe V3 paper scores 68.1% on these documents. With every correct page handed to it, the chat's own model passes {gold["pass_rate"]:.0%} of the tuning questions under the strict judge below.
+
+"New questions" were never used to tune the chat; "Tuning questions" guided every choice. The chart uses the paper's own judge and prompt (GPT 5.2), because it separates partly correct from incorrect. The rest of the page uses a stricter judge that fails an answer when one point is missing.
+""")
+
+st.subheader("Is the system overfitted to its test questions?", anchor=False)
+st.markdown("182 questions guided every choice, so a gain on them can be luck. The dataset holds 182 more, written by a model, that no choice used. "
+            "They are harder. Pass rates with Claude Haiku 5.5 on both:")
+st.dataframe(report.held_out().replace({"setup": {report.LABELS[LIVE]: f"{report.LABELS[LIVE]}: live"}}), hide_index=True, height="content",
+             column_config={"tuned on": pct("used for tuning"), "never used": pct("never used")})
+st.markdown("The large gains hold on the new questions. Small ones do not: the prompts that ask for complete answers or allow combined sources looked better "
+            "on the tuning questions and worse on the new ones, so the chat does not use them. The re-ranked page images lead the live setup by 3 points over both sets, "
+            "which is within the sampling variation, and they are slower and cost more.")
+
+st.subheader("Every setup", anchor=False)
 st.markdown("Every setup answers the same 182 questions, written by people with gold answers, with three answer models. "
             "Two setups also run a stronger model, Claude Sonnet 5.6, and six variants run only Claude Haiku 5.5: three of the re-ranked page images, and three with 15 pages and no re-ranker. "
             "The RAG setups also get 20 questions that no page answers. Each setup changes one thing, so the table shows what each change is worth.")
 
-st.subheader("Answers", anchor=False)
 st.dataframe(answers, hide_index=True, height="content", placeholder="–",
              column_order=["setup", "model", "pass rate", "citation match", "refusal (far)", "refusal (near miss)"],
              column_config={"pass rate": pct("pass rate"), "citation match": pct("citation match"), "refusal (far)": pct("refusal, far"),
@@ -85,6 +141,8 @@ st.dataframe(answers[answers["faithful answers"].notna()], hide_index=True, heig
 st.markdown("""
 - **Faithful answers:** the share of answers where every factual sentence is supported by the page it cites.
 - **Cited sentences** and **supported when cited** split its failures: a sentence with no citation, or a cited page that does not say what the sentence claims.
+
+This check ran on two setups only. It has not run on the live setup.
 """)
 
 st.subheader("Search", anchor=False)
