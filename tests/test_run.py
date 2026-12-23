@@ -51,3 +51,9 @@ def test_gold_pages_gives_every_evidence_page_with_its_text(monkeypatch):
 def test_gold_pages_setup_has_no_unanswerable_questions():
     qs = run.load_questions(run.SETUPS["gold_pages"])
     assert len(qs) == 182 and {q["kind"] for q in qs} == {"labelled"}
+
+
+def test_the_strong_model_runs_on_one_setup_only():
+    assert run.models("reranked_page_images") == run.MODELS + [run.STRONG]
+    assert run.models("naive_rag") == run.MODELS
+    assert run.STRONG not in run.MODELS  # the chat page offers MODELS to visitors

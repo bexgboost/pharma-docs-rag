@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from evals.run import MODELS, RESULTS, SETUPS
+from evals.run import MODELS, RESULTS, SETUPS, models
 from rag import dataset
 
 LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag": "Naive RAG", "dataset_ocr": "Dataset OCR",
@@ -24,7 +24,7 @@ def metrics() -> pd.DataFrame:
         res, faith = load(name), load(name, "faithfulness")
         if res is None:
             continue
-        for m in MODELS:
+        for m in models(name):
             s, f = res["summary"][m], faith["summary"][m] if faith else {}
             rows.append({"setup": LABELS[name], "model": m.split("/")[1], "pass rate": s["pass_rate"],
                          "citation match": s["citation_match"], "refusal (far)": s["refusal_rate_far"],

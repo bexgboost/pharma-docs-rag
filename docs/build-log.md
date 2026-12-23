@@ -195,3 +195,13 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The top 10 would hold all evidence pages for 103 questions, against 84 for the top 5.
 - haiku takes 3.8 s per question and qwen 16.2 s, without the search. The setup costs about $0.0043 per question with haiku, judge included, against $0.0014 for naive RAG.
 - 4 qwen replies came back in the wrong JSON shape. Two resumes re-ran them, and none is left as an error.
+
+## 2026-12-23: Claude Sonnet 5.6 on the re-ranked page images
+
+- A stronger answer model on the best setup: Sonnet 5.6 passes 65.4% (119 of 182, 95% range 58.2 to 72.5). haiku has 59.9% and qwen 62.6% on the same setup. Sonnet beats haiku by 5.5 points (1.6 to 9.3). Its 2.7 points over qwen are inside the sampling variation (-1.6 to 7.1).
+- The paper's best pipeline has 68.1%. Sonnet is 2.7 points under it, with our strict judge. The paper's own judge has not graded these answers yet.
+- With all evidence pages in the top 5, Sonnet passes 88% (haiku 86%). With some of them, 60% (haiku 50%). With none (26 questions), 8%. So the pages the search misses still cost more than the model does.
+- All 20 unanswerable questions are refused. Time: 3.9 s per question, without the search. Cost per question: $0.024 with the judge and the re-ranker, against $0.0043 for haiku.
+- Found on the way: some gold answers are wrong. From the questions Sonnet failed with every evidence page in view, 6 were read, and the pages of 3 were checked by eye. Sonnet was right on all 3. Question 230: the page gives 2% and 0% for oncology; the gold answer gives the figures for all drugs, 22% and 7%. Question 284: 782,098 is the total of all report types in 2011, not the expedited reports. Question 2072: the gold answer mixes the rows for rare oncology and all rare diseases. The number of wrong gold answers in the 182 is not known.
+- Sonnet runs on the Anthropic API: $4.26 of Anthropic credit. The judge and the re-ranker cost about $0.67 on OpenRouter. The search ran again for Sonnet, and 12 questions got a slightly different set or order of pages than haiku's.
+- Two answers ended as errors (one was a timeout). One resume re-ran them, and none is left.

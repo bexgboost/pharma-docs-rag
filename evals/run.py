@@ -17,6 +17,7 @@ from rag import answer as ans
 from rag import dataset, llm
 
 MODELS = ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5", "qwen/qwen3.8-flash"]
+STRONG = "anthropic/claude-sonnet-5.6"  # 20 times the price of haiku, so not in MODELS, which the chat page offers
 SETUPS = {
     "closed_book": {"kind": "closed_book", "effort": "low"},
     "web_search": {"kind": "web", "effort": "low"},
@@ -33,6 +34,11 @@ SETUPS = {
 }
 RESULTS = Path("results")
 ADDED = Path("evals/added_questions.jsonl")
+
+
+def models(name):
+    """The answer models of a setup."""
+    return MODELS + [STRONG] if name == "reranked_page_images" else MODELS
 
 
 def setup_hash(setup):
@@ -76,7 +82,7 @@ def _mean(xs):
 
 def summarize(res):
     out = {}
-    for m in MODELS:
+    for m in models(res.get("setup")):
         its = [i for i in res["items"].values() if i["model"] == m]
         lab = [i for i in its if i["kind"] == "labelled"]
         judged = [i for i in lab if i["verdict"] in ("pass", "fail")]
@@ -120,8 +126,8 @@ def run(name, limit=None):
         return i is None or i["error"] or i["verdict"] == "error"
 
     def one_question(q):
-        models = [m for m in MODELS if todo(q, m)]
-        if not models:
+        left = [m for m in models(name) if todo(q, m)]
+        if not left:
             return
         hits = None
         if setup["kind"] == "oracle":
@@ -141,7 +147,7 @@ def run(name, limit=None):
                     "scores": scores.all_scores(found, q["evidence"]) if q["kind"] == "labelled" else None,
                 }
         shown = hits if setup["kind"] == "oracle" else hits[:5] if hits is not None else None
-        for m in models:
+        for m in left:
             a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") == "image")
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
@@ -156,7 +162,7 @@ def run(name, limit=None):
                 item.update(jd.judge(q["question"], q["gold"], a["answer"]))
             with lock:
                 res["items"][f"{q['query_id']}|{m}"] = item
-        print(f"{q['query_id']}: " + " ".join(str(res["items"][f"{q['query_id']}|{m}"]["verdict"]) for m in models))
+        print(f"{q['query_id']}: " + " ".join(str(res["items"][f"{q['query_id']}|{m}"]["verdict"]) for m in left))
 
     qs = load_questions(setup)[:limit]
     with cf.ThreadPoolExecutor(8) as pool:

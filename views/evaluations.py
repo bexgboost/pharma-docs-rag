@@ -5,7 +5,7 @@ import streamlit as st
 from evals import faithfulness as fa
 from evals import judge as jd
 from evals import report
-from evals.run import MODELS, SETUPS
+from evals.run import SETUPS, models
 from rag import dataset
 from rag.chat import md
 
@@ -54,6 +54,7 @@ answers, search_scores, best5, best10 = tables()
 answers = answers.assign(**{c: answers[c] * 100 for c in SHARES})
 st.title("Evaluations", anchor=False)
 st.markdown("Every setup answers the same 182 questions, written by people with gold answers, with three answer models. "
+            "One setup also runs a stronger model, Claude Sonnet 5.6. "
             "The RAG setups also get 20 questions that no page answers. Each setup changes one thing, so the table shows what each change is worth.")
 
 st.subheader("Answers", anchor=False)
@@ -135,7 +136,7 @@ found = (res.get("retrieval") or {}).get(str(qid))
 if found:
     st.markdown("**The 5 pages the model saw, best first (✓ = evidence page):**\n" + "\n".join(
         f"{h['rank']}. {dataset.doc_titles()[h['doc_id']]}, p. {page(h['doc_id'], h['page'], evidence)}" for h in found["hits"][:5]))
-for tab, m in zip(st.tabs([m.split("/")[1] for m in MODELS]), MODELS):
+for tab, m in zip(st.tabs([m.split("/")[1] for m in models(name)]), models(name)):
     with tab:
         i = res["items"].get(f"{qid}|{m}")
         if i is None:

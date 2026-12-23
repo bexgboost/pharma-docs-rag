@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "requests"]
+dev = ["anthropic>=1", "pytest", "requests"]  # anthropic: evals only, the app does not call it
 
 [tool.uv]
 package = false

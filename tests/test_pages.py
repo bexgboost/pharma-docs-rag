@@ -77,7 +77,7 @@ def test_evaluations_shows_the_tables_and_a_question():
     at = page("evaluations").run()
     assert not at.exception
     ran = [n for n in run.SETUPS if (run.RESULTS / f"{n}.json").exists()]
-    assert len(at.dataframe[0].value) == 3 * len(ran)  # each setup with results × 3 models
+    assert len(at.dataframe[0].value) == sum(len(run.models(n)) for n in ran)  # a row per model of each setup with results
     assert any("judge agrees" in m.value for m in at.markdown)
     at.selectbox[1].set_value("f01").run()  # a question no page answers: ids mix numbers and text
     assert not at.exception and any("Refused" in m.value for m in at.markdown)

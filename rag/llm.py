@@ -1,4 +1,4 @@
-"""One OpenRouter client. `call()` and `embed()` turn every failure, including the silent ones, into an exception."""
+"""One OpenRouter client, plus a direct Anthropic call for the models in DIRECT. `call()` and `embed()` turn every failure, including the silent ones, into an exception."""
 import json
 import os
 import time
@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 load_dotenv()
 EMBED_MODEL = "openai/text-embedding-3-small"
 RERANK_MODEL = "cohere/rerank-4-fast"
+# Called on the Anthropic API with ANTHROPIC_API_KEY, not through OpenRouter: evals only (decisions.md, Models 1)
+DIRECT = {"anthropic/claude-sonnet-5.6": "claude-sonnet-5-6"}
+PRICES = {"claude-sonnet-5-6": (2, 10)}  # $ per million input and output tokens; the API does not send the cost
 # With no key (tests, CI) the client still builds; any real call then fails with HTTP 401
 client = openai.OpenAI(
     base_url="https://openrouter.ai/api/v1", api_key=os.environ.get("OPENROUTER_API_KEY") or "no-key", timeout=180, max_retries=2
@@ -84,11 +87,58 @@ def _collect(stream, on_text=None) -> dict:
             "choices": [{"finish_reason": finish, "message": {"content": text, "refusal": refusal, "annotations": notes}}]}
 
 
+def _to_anthropic(messages):
+    """OpenAI-style messages → (system, messages) for the Anthropic API."""
+    def block(b):
+        if b["type"] == "text":
+            return b
+        head, data = b["image_url"]["url"].split(";base64,", 1)
+        return {"type": "image", "source": {"type": "base64", "media_type": head.removeprefix("data:"), "data": data}}
+
+    rest = [m if isinstance(m["content"], str) else {**m, "content": [block(b) for b in m["content"]]}
+            for m in messages if m["role"] != "system"]
+    return messages[0]["content"], rest
+
+
+def _from_anthropic(stop, text, tokens_in, tokens_out, model):
+    """An Anthropic reply in the shape of an OpenRouter one, so check() reads both. Any other stop reason counts as an error."""
+    finish = {"end_turn": "stop", "max_tokens": "length", "refusal": "content_filter"}.get(stop, "error")
+    price_in, price_out = PRICES[model]
+    return {"choices": [{"finish_reason": finish, "message": {"content": text}}],
+            "usage": {"total_tokens": tokens_in + tokens_out, "cost": (tokens_in * price_in + tokens_out * price_out) / 1e6}}
+
+
+def _call_direct(model, messages, schema, effort, max_tokens):
+    """No refusal fallback to another model: the evals must score the model they name."""
+    import anthropic  # a dev dependency: the deployed app never gets here
+
+    system, messages = _to_anthropic(messages)
+    # an explicit URL: a shell can hold an empty ANTHROPIC_BASE_URL, which breaks the client
+    direct = anthropic.Anthropic(base_url="https://api.anthropic.com", max_retries=5)
+    try:
+        with direct.messages.stream(model=model, max_tokens=max_tokens, system=system, messages=messages,
+                                    output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}}) as stream:
+            m = stream.get_final_message()
+    except anthropic.APIStatusError as e:
+        if "credit balance is too low" in str(e.message):
+            raise BudgetExhausted(e.message) from e
+        raise CallError(f"HTTP {e.status_code}: {e.message}") from e
+    except (anthropic.APIError, ValueError) as e:  # ValueError: the reply does not match the schema
+        raise CallError(f"{type(e).__name__}: {e}") from e
+    text = "".join(b.text for b in m.content if b.type == "text")
+    return _from_anthropic(m.stop_reason, text, m.usage.input_tokens, m.usage.output_tokens, model)
+
+
 def call(model, messages, *, schema=None, effort=None, max_tokens=32000, on_text=None, **extra_body):
     """One streamed chat call. Returns (reply, meta, raw). Never sends temperature or seed: luna and haiku reject them.
 
     A failure inside the stream raises CallError like any other; the evals re-run failed items on resume.
     """
+    if model in DIRECT:
+        start = time.time()
+        raw = _call_direct(DIRECT[model], messages, schema, effort, max_tokens)
+        return check(raw, want_json=True), {"tokens": raw["usage"]["total_tokens"], "reasoning_tokens": None, "cost": raw["usage"]["cost"],
+                                            "seconds": round(time.time() - start, 2)}, raw
     body = {"model": model, "messages": messages, "max_tokens": max_tokens}
     if schema:
         body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reply", "strict": True, "schema": schema}}

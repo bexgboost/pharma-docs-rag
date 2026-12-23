@@ -87,3 +87,26 @@ def test_rerank_raises_on_an_error_or_a_missing_document(monkeypatch, raw):
     monkeypatch.setattr(llm.client, "post", lambda path, **kw: raw)
     with pytest.raises(llm.CallError):
         llm.rerank("q", ["a", "b"])
+
+
+def test_a_direct_model_gets_anthropic_messages():
+    system, messages = llm._to_anthropic([
+        {"role": "system", "content": "rules"},
+        {"role": "user", "content": [{"type": "text", "text": "page 1"},
+                                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,QUJD"}}]}])
+    assert system == "rules"
+    assert messages == [{"role": "user", "content": [
+        {"type": "text", "text": "page 1"},
+        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": "QUJD"}}]}]
+
+
+@pytest.mark.parametrize("stop, why", [("max_tokens", "length"), ("refusal", "content filter"), ("schema_enforcement_failed", "without a normal finish")])
+def test_a_direct_reply_that_did_not_finish_raises(stop, why):
+    with pytest.raises(llm.CallError, match=why):
+        llm.check(llm._from_anthropic(stop, '{"a": 1}', 1000, 100, "claude-sonnet-5-6"), want_json=True)
+
+
+def test_a_direct_reply_has_its_cost():
+    raw = llm._from_anthropic("end_turn", '{"a": 1}', 1_000_000, 100_000, "claude-sonnet-5-6")
+    assert llm.check(raw, want_json=True) == {"a": 1}
+    assert raw["usage"] == {"total_tokens": 1_100_000, "cost": 3.0}  # $2 in, $10 out per million tokens
