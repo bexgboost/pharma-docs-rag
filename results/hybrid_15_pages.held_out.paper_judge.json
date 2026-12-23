@@ -1,0 +1,1109 @@
+{
+ "setup": "hybrid_15_pages.held_out",
+ "judge": "openai/gpt-5.2",
+ "effort": "medium",
+ "items": {
+  "1|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core claim is that FDA meeting response times decreased by 50% during the pandemic surge compared to before. The test answer states the same 50% drop (framed as reduced time from request to meeting) and does not contradict it; extra context about workload/staffing is non-essential but not conflicting.",
+   "cost": 0.00244125
+  },
+  "0|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The query asks only for the year the Kefauver-Harris Amendments were passed; the test answer correctly states 1962, matching the true answer. The additional commentary does not contradict this core fact.",
+   "cost": 0.0019145
+  },
+  "4|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core point of the true answer: the Bolar exception allows generics to perform regulatory-testing/approval work during the patent term, reducing delay and enabling faster market entry after patent expiry. Extra policy/rationale details are consistent and non-contradictory.",
+   "cost": 0.00203525
+  },
+  "3|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly explains the key mechanism: the 503B bulks list controls which substances outsourcing facilities may use, so adding a substance permits compounding with it and leaving it off/removing it limits compounding. However, it largely hedges away the direct impact on patient availability/access (and the role of addressing clinical needs/shortages), which is central to the true answer.",
+   "cost": 0.004704
+  },
+  "2|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer identifies key elements from the true answer\u2014FDA guidance changes that reduced RTRs and GDUFA II pre-ANDA/early-interaction programs intended to improve application quality. However, it does not clearly attribute the reduction to proactive FDA guidances/MAPPs and improved industry practices as the main drivers (it hedges that causation isn\u2019t established), so it only partially captures the core explanation.",
+   "cost": 0.00522375
+  },
+  "12|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states there was an increase in opioid-related overdose deaths from 2000 to 2015 and includes the key true-answer figure of 33,091 opioid-involved deaths in 2015. Extra rate details are consistent and non-contradictory.",
+   "cost": 0.002275
+  },
+  "6|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The test answer wrongly states there are no FDA programs enhancing access to generic medications and provides only opioid-epidemic actions. It omits the core programs (DCAP and GDUFA II) and their linkage to opioid-related generic approvals (e.g., buprenorphine/naloxone), directly contradicting the true answer.",
+   "cost": 0.00257775
+  },
+  "10|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer accurately describes the FDA\u2019s totality-of-the-evidence, tiered/pyramidal approach with comparative analytical studies as the foundation, followed by animal and clinical components, and correctly explains that the purpose is to confirm no clinically meaningful differences rather than re-establish de novo efficacy/safety. Extra details (e.g., interchangeability) do not contradict the core points.",
+   "cost": 0.00327425
+  },
+  "9|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly contrasts premarket proactive risk assessment (evaluating design choices, identifying/removing error-prone features, learning from similar products before finalizing design) with postmarket surveillance (after approval, relying on real-world error reports/MedWatch and implementing interventions based on observed errors). Extra details about clinical trial limitations are non-essential and don\u2019t negate the core distinction.",
+   "cost": 0.00362775
+  },
+  "5|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: categorical lab results should not be treated as numeric (problematic placement in LBSTRESN), this causes inappropriate mean/SD reporting instead of incidence/count-style reporting, and FDA-identified issues include lack of a categorical flag and inconsistent/poorly standardized metadata per the Technical Conformance Guide. Minor phrasing differences (not explicitly stating the directive as \u201creport as counts\u201d) are still conveyed via the \u201cincidence counts\u201d contrast.",
+   "cost": 0.00459725
+  },
+  "8|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer\u2019s core points are FDA\u2019s 2017 public meetings on packaging/storage/disposal, development of data/methods to evaluate opioid formulations\u2019 impact, and prescriber training. The test answer mentions prescriber/provider education (partially overlapping with training) but omits the packaging/storage/disposal meetings and the data/methods work, and instead focuses on other 2017 actions (e.g., Opana ER, pediatric committee) not in the true answer.",
+   "cost": 0.006188
+  },
+  "11|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core reasons from the true answer: rare diseases are often serious/progressive with high unmet need and few/no approved therapies; their natural history is often poorly understood; small patient populations constrain study design (including statistical power/replication); and endpoints/biomarkers are often not well defined, making traditional development harder. Added statistics and regulatory flexibility are extra but not contradictory.",
+   "cost": 0.00337575
+  },
+  "7|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures Birn\u2019s core critique: an overemphasis on technical/biomedical fixes divorced from political-economic-social context, the importance of upstream social determinants (e.g., poor nutrition, overcrowding, economic insecurity, inadequate healthcare), and the need for integrated social + medical responses. It also correctly contrasts this with a purely biomedical proponent who would prioritize new drugs/technologies without addressing those determinants. Although it references Gates/Grand Challenges and gives examples from HIV/MDR-TB rather than focusing exclusively on AMR, the essential contrast and reasoning match the true answer.",
+   "cost": 0.00563325
+  },
+  "13|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer\u2019s core point is that specific past performance metrics (review cycles, approval rates, ANDA volumes, goal achievements) are used to guide FDA planning/resource allocation, program improvements, and future timeline/efficiency targets. The test answer acknowledges tracking of performance data and tentatively infers they may inform planned changes, but it explicitly says the documents don\u2019t directly link performance data to future regulatory approaches and does not clearly state the planning/resource-allocation/timeline-shaping role. Thus it only partially captures the core information.",
+   "cost": 0.003892
+  },
+  "19|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The core fact requested is the number of RPD Priority Review Vouchers awarded by September 2016. The test answer states 7 were awarded, matching the true answer; extra details about denied/pending are non-contradictory.",
+   "cost": 0.0014875
+  },
+  "15|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the key pattern (sharp increase from 2017 to 2019) and correctly reports the core figures from the true answer: studies loaded increasing from 33 to 1359 and applications loaded increasing from 25 to 539. Additional numbers (other sources/KickStart) are extra but do not contradict the core information.",
+   "cost": 0.00258825
+  },
+  "18|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies the FDA KickStart team and accurately states its core role (detecting SEND data issues, communicating with industry, identifying trends, and helping reviewers use SEND datasets). The added details about assessments and organizational placement are non-contradictory and not essential, so they do not detract from correctness.",
+   "cost": 0.002429
+  },
+  "14|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies key roles of international regulatory collaboration\u2014harmonizing standards and streamlining/relying on each other\u2019s inspections to reduce duplication and costs. However, it does not clearly capture the core point that these efforts enhance global access to safe and affordable generic medicines, and it even notes outcomes are not directly described, which omits an essential element of the true answer.",
+   "cost": 0.00384475
+  },
+  "17|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the FDA-required format: express strength as quantity per total volume, immediately/closely followed by the per-milliliter strength in parentheses, with a correct example. Extra note about prominence does not contradict the core requirement.",
+   "cost": 0.00245525
+  },
+  "20|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer is unequivocally \"Yes\"\u2014FDA used stakeholder insights in developing the 2018 REMS Resources Portal. The test answer instead claims the documents do not state this and effectively denies/withholds the affirmative, contradicting the core information.",
+   "cost": 0.00203875
+  },
+  "21|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The test answer provides no information about the differing concentration-related risks and instead claims the sources don\u2019t describe them. It therefore misses the core points about remdesivir\u2019s unclear concentration labeling leading to dosing errors and Propoven 2% overdose risk due to unrecognized higher concentration.",
+   "cost": 0.0021875
+  },
+  "16|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: FDAAA 2007 imposed a mandatory 18\u2011month/10,000\u2011patient postapproval safety summary review of adverse event reports; an impact analysis found limited value; and the 21st Century Cures Act removed this rigid requirement, moving toward a more flexible lifecycle surveillance approach. Although it doesn\u2019t explicitly use the phrase \u201creplaced with best practices,\u201d it conveys the same shift in surveillance flexibility.",
+   "cost": 0.00435925
+  },
+  "23|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies all five 2021 FDA events named in the true answer (April Generic Drug Forum on the lifecycle of a generic drug; June Generic Drug Regulatory Science Initiatives workshop; August IVRT/IVPT Methods for ANDA submissions; and the two September workshops on translating science to approval and mechanistic modeling for alternative BE). The added 2017\u20132018 events are extra but non-contradictory. Although it notes emphasis is only clear from titles, it still provides those titles, which match the true answer\u2019s stated areas of emphasis.",
+   "cost": 0.00497875
+  },
+  "22|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer accurately describes the FDA\u2019s expected switching study approach (alternating exposures, demonstrating no greater risk, appropriate condition of use, PK/PD/immunogenicity focus). However, it omits a key interchangeability requirement from the true answer: demonstrating the product can be expected to produce the same clinical result as the reference product in all licensed conditions of use (and it also doesn\u2019t mention the pharmacy-level substitution implication).",
+   "cost": 0.00544075
+  },
+  "24|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly describes the upward trend in first\u2011action approval rates during much of 2010\u20132018 and links higher first\u2011action rates to more first\u2011cycle approvals. However, it omits a core element of the true answer: the 2019 evidence of regulatory efficiency, specifically the stated 100% rate of meeting PDUFA goal dates in 2019 (and it does not cover 2019 first\u2011action/first\u2011cycle performance as summarized in the true answer).",
+   "cost": 0.00481775
+  },
+  "25|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: FDA requires biosimilars to be highly similar to the reference product with no clinically meaningful differences, uses the 351(k) abbreviated licensure pathway (the pathway created by the BPCI Act, even if not named), and requires manufacturing in facilities that meet standards to assure safety, purity, and potency.",
+   "cost": 0.00378175
+  },
+  "28|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer accurately states the FDA definitions: biosimilars are highly similar with no clinically meaningful differences, while interchangeables must also be expected to produce the same clinical result in any patient and show no greater risk with alternating/switching, enabling pharmacy-level substitution without prescriber intervention. Added notes about state pharmacy laws are extra but not contradictory.",
+   "cost": 0.00316225
+  },
+  "27|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer lists specific FDA initiatives from 2009\u20132018 (Sentinel, Opioids REMS, REMS Resources Portal, FAERS, and the 2009 POCA database update) and their measures. The test answer largely omits these named initiatives (especially Sentinel, FAERS, REMS Portal, POCA) and instead discusses broader opioid policy actions and legislation; it only partially overlaps by mentioning stricter REMS/prescriber training. It also contradicts the premise by claiming no 2009 initiatives are specified.",
+   "cost": 0.00611625
+  },
+  "29|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies the 1902 Biologics Control Act and accurately lists its key measures (scientific staffing, PHS licensing, inspections, purity/potency testing, standards). However, it hedges and largely fails to state the core second point from the true answer\u2014i.e., that these developments *significantly shaped FDA\u2019s (federal) regulatory power* by building a scientific infrastructure/standards framework to ensure drug safety\u2014instead claiming the sources don\u2019t describe that broader impact and introducing extraneous 1938 commentary.",
+   "cost": 0.00595175
+  },
+  "30|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core implications from the true answer: a science/evidence-driven research agenda to fill data gaps, exploration of new regulatory pathways for CBD products beyond the traditional drug route, continued enforcement to address public health risks, and ongoing engagement with consumers and other stakeholders. Extra details (e.g., reports to Congress, real\u2011world data) are additive and non-contradictory.",
+   "cost": 0.00412125
+  },
+  "33|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The test answer notes only that the U.S. has a large share of first launches (about 60\u201367%), but it omits key core points from the true answer: that the U.S. often exceeds 50% and reached ~78% in 2017, that EU and Japan lag, that filings/approvals are growing, and\u2014crucially\u2014the explanation that FDA expedited review programs (priority review, breakthrough therapy, fast track) drive faster first approvals in the U.S. It also incorrectly asserts that no reasons are provided.",
+   "cost": 0.00577675
+  },
+  "26|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly distinguishes pharmacist-level substitution of interchangeable biosimilars (no prescriber intervention; state law variation) from physician-directed switching (prescriber decision; switching studies relevant to interchangeability). However, it largely fails to state the core impact described in the true answer\u2014namely that pharmacist substitution tends to enable faster access/uptake while physician-directed switching, though supported by switching data and safety monitoring, can slow uptake. It even asserts the sources don\u2019t analyze access/uptake effects, which undercuts that core point.",
+   "cost": 0.00471625
+  },
+  "31|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core influences named in the true answer\u2014real-world evidence policy development, advancing patient-focused drug development, supporting the Drug Development Tools program, encouraging novel trial designs, and promoting model-based drug development\u2014while adding extra (non-contradictory) implementation details such as staffing and pharmacovigilance changes.",
+   "cost": 0.00357525
+  },
+  "32|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer says the specialized therapeutic offices within ORO are the eight Divisions of Regulatory Operations, and shared Pharm/Tox support is provided by Pharm/Tox ADs reporting to the OND Immediate Office. The test answer instead identifies various clinical offices as the specialized therapeutic offices and describes Pharm/Tox as divisions embedded within those offices, which contradicts both core points.",
+   "cost": 0.00333025
+  },
+  "34|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core elements of the true answer: secure electronic exchange of transaction information and transaction statements, inclusion of package-level product identifiers within the transaction information, and the need for package-level verification systems/processes. Added details (dates, extra system requirements, applicability) do not contradict the true answer.",
+   "cost": 0.002758
+  },
+  "37|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer\u2019s core elements are the REMS Resources Portal, REMS & Continuing Education, and Shared System REMS, with a brief safety contribution for each. The test answer mainly discusses REMS-related continuing education and other opioid-REMS/integration details, but it omits the REMS Resources Portal and Shared System REMS and does not clearly map each main element to its safety role.",
+   "cost": 0.00364875
+  },
+  "36|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core factors from the true answer: production capacity shortfall, manufacturing compliance issues, natural disasters, compliance remediations, geopolitical concerns, and financial pressures. Additional points (e.g., consolidation, demand spikes) are non-contradictory and do not omit any essential items.",
+   "cost": 0.0031045
+  },
+  "38|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly states the U.S. domestic exclusivity periods (4-year data exclusivity and 12-year market exclusivity) but omits the additional core point in the true answer about the U.S. position in trade agreements (pushing 10 years of effective protection and its removal from USMCA in 2019).",
+   "cost": 0.00347375
+  },
+  "35|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core comparison: both approaches treat AMR as a collective problem, while economics frames it as an externality/market failure addressed via incentive and regulatory policies (shaping individual behavior for collective benefit), and ethics emphasizes individuals\u2019 moral duties within a collective-action problem alongside a role for states/regulators. It omits the specific point about compensating/supporting individuals who make sacrifices, but that is secondary to the question\u2019s main individual-vs-collective responsibility contrast.",
+   "cost": 0.0062965
+  },
+  "40|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures the key 2017 Q3 spike in Summary Table analyses (56) and notes low Level 1/2 around that spike, matching core of the true answer for Q1\u2013Q3. However, it omits the true answer\u2019s important Q4 2017 shift where Summary Table drops to zero and activity is mostly Level 1 with a few Level 2. It also overstates 2016 Level 2/3 as \u201cnoticeable/spread across all levels,\u201d whereas the true answer emphasizes minimal Level 2/3 and an even split mainly between Summary Table and Level 1.",
+   "cost": 0.005222
+  },
+  "41|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core components\u2014analytical studies, animal studies, and clinical study/studies\u2014are all explicitly included in the test answer. The added details (e.g., 351(k), FDA review, post-market monitoring) do not contradict the core information.",
+   "cost": 0.002674
+  },
+  "39|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer states that visual presentation (layout, design, placement, disclosure prominence/context) meaningfully shapes consumer beliefs by affecting attention, comprehension, and interpretation of benefit/risk information. The test answer instead claims the documents report no such role or findings and reframes the initiatives as only study designs about comprehension, effectively denying the core conclusion.",
+   "cost": 0.00315
+  },
+  "42|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core points from the true answer: the system is almost unworkable, FDA has limited ability to address safety issues for monographed products, innovation has effectively been halted since 1972, and staffing is inadequate for the volume of products. The additional details about reform efforts are extra but do not contradict the true answer.",
+   "cost": 0.0019705
+  },
+  "44|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer states that 32 NMEs approved by CDER in FY2019 received priority review, which matches the true answer exactly; the added source context does not contradict it.",
+   "cost": 0.00134925
+  },
+  "46|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures several core stakeholder categories (academia, regulatory agencies, consortia, patient groups, foundations, professional societies, and federal partners) and loosely overlaps with sponsors via \u201cindustry/drug development.\u201d However, it omits key stakeholders explicitly required by the true answer, notably patients/caregivers and clinicians, and does not clearly include researchers/sponsors as stated in the gold answer.",
+   "cost": 0.0036995
+  },
+  "43|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer\u2019s core point is that (under Directive 87/21/EEC) EU data exclusivity for most small molecules is 6 years. The test answer does mention this 6\u2011year rule, but it foregrounds the later 8+2+1 regime as the general period, which conflicts with the true answer\u2019s intended response for this query and adds substantial extra context.",
+   "cost": 0.00414925
+  },
+  "47|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies the core impact: in 2017 the 21st Century Cures Act eliminated the FDA\u2019s scheduled 18-month/10,000-patient postmarketing safety review requirement. The added discussion of real-world evidence and Sentinel is extra but does not contradict the true answer.",
+   "cost": 0.00244125
+  },
+  "45|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures several core FDA innovation-support measures (adaptive trial designs, biomarkers/drug development tools, targeted meetings, real\u2011world evidence/decentralized trials, and updated approaches for digital health). However, it significantly under-specifies the key safety side of the true answer (explicit pre\u2011/post\u2011market review, inspections, and surveillance) and largely omits how the approach extends to fast-evolving areas like gene therapy (it even notes gene therapy isn\u2019t addressed).",
+   "cost": 0.005369
+  },
+  "51|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer states that 58% of 2020 drug approvals were for orphan drugs, matching the true answer exactly; additional source commentary is non-contradictory.",
+   "cost": 0.00133
+  },
+  "49|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The core comparison in the true answer is that in 2018 the U.S. approval rate was ~65%, far higher than the EU (~11%) and Japan (~13%). The test answer does convey that the U.S. was around 65% and much higher than EU/Japan, but it frames this as \u201claunch share rather than approval rate\u201d and only gives a vague EU/Japan range (10\u201315% or less) instead of the specific ~11% and ~13% approval rates. Thus it captures the general disparity but not the core metric/details accurately.",
+   "cost": 0.00462875
+  },
+  "50|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies the same three nonclinical study modules (4.2.3.1, 4.2.3.2, 4.2.3.4) as subject to FDA TRC for CDISC-SEND submissions. The additional note about module 4.2.1.3 not being subject to TRC is extra but does not contradict the true answer.",
+   "cost": 0.0025445
+  },
+  "48|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the core GDUFA II streamlining elements in the true answer: the pre-ANDA program for complex products (with meetings/timeframes/guidance), the PFC requirement tied to priority submissions and the 8\u2011month goal, DMF enhancements, accountability/reporting improvements, and small business relief. It also correctly explains the impact on sponsor/FDA roles (more structured touchpoints and sponsor obligations; increased FDA communication/reporting and workload management). Extra procedural detail does not contradict the gold answer.",
+   "cost": 0.004396
+  },
+  "53|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer specifies unit-of-use blister packs. The test answer explicitly mentions blister packs and unit-of-use/unit-dose blister pack packaging as the type being explored, matching the core information.",
+   "cost": 0.00191625
+  },
+  "52|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states that the FDA prioritizes early manufacturer notification as a key/core element of its drug shortage strategy, matching the true answer. Added details about timing and related communication do not contradict the core point.",
+   "cost": 0.00154
+  },
+  "54|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core mechanism: MDA increases antimalarial drug pressure, and if elimination is not achieved this selective pressure can favor survival and spread of resistant parasites. It omits the implementation details (high coverage/monitoring/surveillance), but those are secondary recommendations rather than the central explanation.",
+   "cost": 0.0030275
+  },
+  "55|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly describes the 351(k) biosimilarity showing (highly similar, supported by analytical/animal/clinical data to demonstrate safety, purity, and potency) and adds valid statutory details. However, it omits the true answer\u2019s core point about the separate \u201cinterchangeable\u201d designation standard (same clinical result in any given patient) and does not clearly state the \u201cno clinically meaningful differences\u201d criterion.",
+   "cost": 0.003997
+  },
+  "57|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: decentralized trials increase accessibility by bringing trial activities to patients (telemedicine, direct distribution, eConsent, home visits, local providers) and improve inclusivity; digital health enables remote/continuous data capture with more objective measures and less missingness, supporting improved data quality/integrity, and notes FDA/regulatory guidance context. The slight hedging about data integrity/regulatory compliance is minor and not a core contradiction.",
+   "cost": 0.0043225
+  },
+  "58|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The test answer accurately repeats some factual components (shared analytic center/tools, IMEDS public access, Sentinel\u2019s scale and privacy-preserving distributed data), but it explicitly declines to explain how integration improves monitoring and omits key core points from the true answer (that combining them expands usable data/analyses, supports drug review, and improves access to safety insights). Thus it fails to answer the query\u2019s central \u201ccontributes to improved monitoring\u201d aspect.",
+   "cost": 0.0043575
+  },
+  "61|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies the long-acting treatment CDER approved: a once-monthly depot (extended-release) form of buprenorphine for opioid use disorder. The added note about adherence is non-contradictory and does not change the core identification.",
+   "cost": 0.00282975
+  },
+  "56|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly covers several core FDA strategies: EUA use for early access, CTAP to accelerate development via frequent sponsor engagement, interagency/international coordination, and enhanced supply-chain monitoring for shortages/disruptions. However, it omits other key elements from the true answer\u2014especially public transparency (making scientific reviews public) and the specific modernization of safety-monitoring technology (e.g., LiST). It also adds substantial detail on generics/compounding that is not central to the gold summary.",
+   "cost": 0.00416675
+  },
+  "60|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly defines international vs. national exhaustion and captures the core affordability/access implications: international exhaustion enables parallel imports and price arbitrage to expand access, while national exhaustion lets IP holders block cheaper imports and maintain market control, often harming developing countries\u2019 access despite approvals. Extra discussion (e.g., R&D harm claims, country examples) is not contradictory and doesn\u2019t omit core points.",
+   "cost": 0.00360675
+  },
+  "59|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures the main trend that opioid overdose deaths rose, prescribing peaked around 2012 then declined, and that since ~2013 synthetic opioids (especially fentanyl) have driven a growing share of deaths. However, it omits key true-answer elements about continued deaths from abuse/illegal/leftover medications despite reduced prescribing, and it does not mention the 2017 opioid use disorder estimate (1.7M) or the increase in heroin use. It also adds substantial later-period detail (COVID/2022) not required.",
+   "cost": 0.004991
+  },
+  "63|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the core distinguishing evidence requirements for interchangeability\u2014(1) same clinical result in any given patient and (2) switching/alternation data showing no increased risk\u2014and correctly states the key clinical significance: enabling substitution at the pharmacy without prescriber involvement. Extra details (e.g., state law nuances, conditions of use) do not contradict the true answer.",
+   "cost": 0.00335125
+  },
+  "62|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly captures the core trend contrast and the key counts by year: Clinical Investigator warning letters occurred every year (6, 4, 6, 4), while IRB letters appeared only in FY14 (1) and FY16 (4) with none in FY15 or FY17. Any added commentary (e.g., \u201capproximate,\u201d \u201clargest category\u201d) does not contradict the true answer.",
+   "cost": 0.002695
+  },
+  "68|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer specifies a clear evolution (from ~250 CDER cases in 2011 to <50 CDER+CBER cases in 2017) and lists concrete contributing factors (prevention strategies, market assessments, MOU with DEA, taskforce, listening sessions, expediting reviews, extending expiration dates). The test answer instead claims the documents lack this information and does not provide these core details.",
+   "cost": 0.002877
+  },
+  "65|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: Sekine et al. evaluated the scheduled FDAAA 2007 postmarketing safety summary analyses, found they had little value, and this evidence supported the policy shift culminating in the 21st Century Cures Act removing the 18\u2011month/10,000\u2011patient review requirement. The added note about replacement provisions and lack of detail on legislative drafting does not contradict the core role described in the true answer.",
+   "cost": 0.00369425
+  },
+  "64|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core point of the true answer: DSCSA 2023 product identifier requirements do not apply to all prescription drugs because exemptions/exceptions (and related categories like waivers/grandfathering) exist. Extra verification advice is non-contradictory.",
+   "cost": 0.002233
+  },
+  "67|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures several key scientific uncertainties (long-term/cumulative exposure, vulnerable populations, reversibility, drug\u2013drug interactions, pharmacology/toxicology, excipients/bioavailability) and the need for more real\u2011world data. However, it omits other core complicating factors in the true answer, notably rapidly changing legal frameworks, the evolving market, and the FDA food-additive/food-producing animal safety data gaps.",
+   "cost": 0.0035
+  },
+  "66|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer states the core requirement that define.xml StudyName must contain the sponsor\u2019s study identifier and match the Module 4 eCTD folder study identifier, and notes it may need sponsor update before submission. Extra context (Janus, statistics) is non-contradictory and non-essential.",
+   "cost": 0.00285425
+  },
+  "69|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer agrees that the FDA may require postmarket studies only after determining existing surveillance/reporting systems are insufficient, which matches the core requirement described in the true answer. The mention of Section 901 is extraneous but not contradictory to the core point.",
+   "cost": 0.0026915
+  },
+  "70|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures one core element: the role/purpose of FDA\u2019s Emerging Technology Team in supporting innovative pharmaceutical design and manufacturing. However, it misses major 2017-specific regulatory efforts (improving consistency/efficiency/transparency in facility evaluations/inspections/decisions and eliminating overlap between CDER and ORA) and it misstates the timing (frames ETT as 2016) while adding unrelated points (QMM, ICH harmonization).",
+   "cost": 0.004739
+  },
+  "73|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer identifies only the accountability/reporting aspect and a general notion of shared responsibility, but it omits most core elements of the GDUFA II shared accountability framework (review-program touchpoints like mid-cycle/post-CR communications and dispute options, the Pre-ANDA program, pre-submission facility correspondence, DMF enhancements, and small business relief).",
+   "cost": 0.00383075
+  },
+  "74|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly explains the statutory definitions of biosimilar and interchangeable products under 351(k)(4), including the \u201csame clinical result\u201d and safe switching/no increased risk requirements. However, it omits key core elements from the true answer: that the framework was established by the BPCI Act of 2009 and the specific 351(k) licensure pathway requirements highlighted (same mechanism of action, identical route/dosage form/strength, and manufacturing facility compliance).",
+   "cost": 0.00466025
+  },
+  "72|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly distinguishes the basic mechanisms and their effects: patent linkage conditions approval on patent status (delaying entry), while data exclusivity prevents reliance on originator clinical data for a fixed period (also delaying entry). However, it omits several core comparative points from the true answer, such as patent linkage often creating broader/longer delays (including de facto extension beyond the patent term), data exclusivity potentially blocking generics even after patent expiry, and the automatic/independent nature of data exclusivity versus patent eligibility and public-interest flexibilities.",
+   "cost": 0.00557025
+  },
+  "71|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies cisplatin\u2019s shortage cause (quality issues leading to a production shutdown) and notes the key dynamic that cisplatin\u2019s unavailability increased demand for carboplatin. However, it inaccurately frames both drugs\u2019 shortages as directly caused by the same facility shutdown, rather than carboplatin\u2019s shortage being indirect via demand shift, and it does not clearly state the core impact of forced rationing/national health concern.",
+   "cost": 0.004508
+  },
+  "75|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly lists all five imperatives and correctly identifies #3 as public engagement and #5 as internal regulatory process. However, it additionally classifies #4 as an internal regulatory-process imperative, which is not indicated in the true answer and introduces a substantive misclassification beyond the requested mapping.",
+   "cost": 0.0040635
+  },
+  "78|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer explains the hierarchical pyramid model\u2019s tiered evidence approach (analytical foundation, then animal, clinical pharmacology, and clinical studies) and how it supports a 351(k) biosimilar showing high similarity. The test answer provides none of this and instead claims the information is not present.",
+   "cost": 0.00182
+  },
+  "79|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core point: SEND is not required for all juvenile animal toxicity studies\u2014only repeat-dose toxicology studies with standard endpoints in juvenile animals require SEND, while dedicated juvenile studies are not required. The additional module/catalog details do not contradict this.",
+   "cost": 0.003234
+  },
+  "76|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The core truth is that the mandate applies to both NDAs and commercial INDs, with key effective dates of March 15, 2019 (NDAs) and March 15, 2020 (commercial INDs). The test answer includes these dates and acknowledges applicability to both, but it explicitly answers \"No,\" which contradicts the true answer to the question as asked (whether it applies to both).",
+   "cost": 0.00372225
+  },
+  "77|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core factors from the true answer\u2014spelling, pronunciation, and appearance when written/scripted. The additional discussion (e.g., POCA, simulations, product characteristics, misbranding) is extra but does not contradict the core points.",
+   "cost": 0.00245
+  },
+  "82|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer covers several core issues from the true answer (timing variable misalignment/unscheduled tests, undefined/unexpected codes/abbreviations, and categorical-result problems involving LBSTRESN). However, it does not clearly include the core point about omitting numeric values in favor of text results, and it omits the specific issue of Janus misidentifying non-numeric tests. It also adds extra topics (e.g., Define.xml and ISO8601) not in the true answer.",
+   "cost": 0.0044695
+  },
+  "83|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer lists multiple specific types of FDA-cited violations (e.g., deficient investigations, contamination, deficient facilities/equipment, failure of quality unit responsibilities). The test answer instead claims no specific violation was named and only mentions unspecified \u201crepeated violations,\u201d missing the core required details.",
+   "cost": 0.002079
+  },
+  "84|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "Although the test answer initially claims no limitations are discussed, it explicitly states the key limitation: Sentinel has no existing tool to analyze all products and all outcomes simultaneously. This matches the core information in the true answer.",
+   "cost": 0.002415
+  },
+  "80|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly notes the updated web presence (www.fda.gov/genericdrugs) and that OGD hosted the 2018 Generic Drugs Forum and conducted stakeholder webinars/meetings (including with DIA). However, it omits a key core element from the true answer: publication of the specific \"Good ANDA Assessment Practices\" (MAPP 5241.3) (and related guidances), and it does not clearly capture the described DIA podcast/webinar series and example topics cited in the true answer. It also adds substantial additional material not in the gold answer.",
+   "cost": 0.004655
+  },
+  "81|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core trend: synthetic opioids (especially fentanyl) became the dominant driver of overdose deaths, with the synthetic-opioid death rate increasing from 0.4 per 100,000 (2002) to 22.7 (2022), while heroin and natural/semi-synthetic opioid death rates were stable or declining by 2022. It adds extra details, and it doesn\u2019t explicitly state the \u201cfourfold since 2002\u201d summary, but the essential information matches the true answer.",
+   "cost": 0.005299
+  },
+  "86|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer does state the key figure (~9%), which matches the true answer\u2019s 9%. However, it substantially qualifies and reframes it as \u201crefused to receive\u201d and suggests there is no separate rejection figure, which conflicts with the question/true answer framing of \u201crejected.\u201d",
+   "cost": 0.003129
+  },
+  "87|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures all core points from the true answer: color/typography affect legibility and differentiation of critical info; FDA recommends \u226512-point sans-serif font and good contrast/avoiding poor color combos; and highlighting strength via color differentiation, boxing, and prominent type/weight. Extra mention of clutter/spacing and lack of quantified data does not contradict the true answer.",
+   "cost": 0.00311325
+  },
+  "85|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures key core elements from the true answer\u2014especially the added flexibility via a Formal Communication Plan, the ability to hold late-cycle/late-stage communications by phone, and inclusion of application orientation meetings within the communication plan. However, it omits other core points from the true answer: codified expedited reviews and the later scheduling of Advisory Committee meetings with optional informal teleconferences to debrief feedback. It also includes substantial extra detail about other meeting categories not central to the gold answer.",
+   "cost": 0.004144
+  },
+  "92|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer agrees that quality control/quality issues were the leading/primary factor for U.S. drug shortages in 2013\u20132017 and includes the key quantitative detail (~62%). Extra context about supply disruptions and additional sources does not contradict the true answer.",
+   "cost": 0.001687
+  },
+  "88|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly describes Sentinel as a national, distributed postmarket safety monitoring system with 17 partners/178 million members and notes the privacy-preserving data control and overall safety objective. However, it omits key named components from the true answer (reusable programming tools, the common data model, and the ARIA system), replacing them with broader strategic goals and an unrelated \u201cproposed signal identification process.\u201d",
+   "cost": 0.003934
+  },
+  "90|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core information: it concludes approximately 9 months elapsed, consistent with the true answer of 9 months. The added date context and note about approximation do not contradict the true answer.",
+   "cost": 0.001988
+  },
+  "89|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly includes key RTR drivers like inadequate stability, inadequate dissolution, and (to some extent) missing information/missing datasets, but it omits several core reasons from the true answer\u2014especially fees not paid, impurities, and organization/format issues (and only indirectly addresses formulation issues). It also adds many cohort-specific items not in the gold list.",
+   "cost": 0.004018
+  },
+  "91|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures key mechanisms from the true answer\u2014interdisciplinary collaboration reducing redundancy/low-value work and improving knowledge management/precedent use to support more consistent decisions. However, it does not clearly state the core point that such collaboration enables a critical, collaborative, and consistent assessment of whether submissions meet statutory and regulatory requirements, and it hedges by saying no direct causal mechanism is stated.",
+   "cost": 0.004053
+  },
+  "93|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core information is that the implementation dates are 12 months apart, and the test answer states exactly that (with consistent example dates).",
+   "cost": 0.00131775
+  },
+  "94|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The test answer claims the documents do not contain information and provides no substantive impact. The true answer states specific measured improvements under GDUFA (lower RTR rate, shorter review times, and funded regulatory science improving submission quality). Thus it misses all core information.",
+   "cost": 0.0020195
+  },
+  "95|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer\u2019s core point is that GDUFA data indicate injectables have higher first-cycle approval success than solid oral formulations (injectables > solid oral). The test answer acknowledges the ranking but then claims a direct comparison isn\u2019t available, which contradicts the core information and negates the conclusion.",
+   "cost": 0.0025165
+  },
+  "100|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core point is that FDA/OPDP research generates science-based evidence and advice that informs guidance and policy development so that prescription drug promotion policies maximize public health benefit. The test answer clearly states this and adds non-contradictory details and examples, without undermining the core idea.",
+   "cost": 0.00276325
+  },
+  "97|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core comparison: SEND defines nonclinical data standards (noting supported SENDIG) and TRC is an automated eCTD validation mechanism enforcing SEND compliance, with a 90\u2011day notice before enforcement and initial scope limited to Modules 4.2.3.1, 4.2.3.2, and 4.2.3.4. It adds extra details (e.g., ts.xpt, other modules) but they don\u2019t contradict the true answer. While it doesn\u2019t explicitly say \u201cwill reject\u201d in so many words, TRC as \u201ctechnical rejection criteria\u201d enforcing compliance is essentially conveyed.",
+   "cost": 0.006503
+  },
+  "96|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer attributes the 2014\u20132017 increase to PDUFA V/VI programmatic changes that created more communication touchpoints and flexibility, implying higher FDA workload and resource demands. The test answer explicitly says causes cannot be confirmed and does not mention PDUFA changes, and it shifts to unrelated pandemic-era workload data rather than the 2014\u20132017 implications. This misses the core information and contradicts the true explanation of the cause.",
+   "cost": 0.0049315
+  },
+  "99|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core claim of the true answer: South Africa has laws permitting compulsory licensing but has never actually granted a compulsory license for pharmaceutical/chemical products. Extra context about competition law and voluntary licences does not contradict this.",
+   "cost": 0.00242725
+  },
+  "101|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly mentions most core FDA REMS enhancements from 2017\u20132018: the REMS Resources Portal, draft guidances on shared system REMS and waivers, the Drug Master File approach, putting REMS content into SPL format, and the continuing-education report. However, it omits the core item about improving access to adverse event reports (and adds extra opioid-REMS details not in the true answer).",
+   "cost": 0.00421925
+  },
+  "103|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly lists all three FDA inspection categories (For-cause, Surveillance, Follow-Up) and matches the inspection counts given in the true answer (>180, >230, >130). The additional descriptive context does not contradict the core information.",
+   "cost": 0.001995
+  },
+  "98|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies POCA as the key FDA drug-name similarity assessment tool and accurately states its core evaluation criterion (similarity scores) and scope (comparison against approved/proposed names, including biologic suffixes). However, it adds additional \u201ctools\u201d/methods (e.g., prescription simulation studies and general similarity assessments) that are not part of the gold-standard answer\u2019s referenced tool list, which is a substantial over-inclusion beyond the true answer.",
+   "cost": 0.00515725
+  },
+  "102|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: a major spike in ANDA submissions in September 2017 is associated with a wave of regulatory actions in July/mid-2018, implying roughly a 10-month FDA review timeline under GDUFA. Extra context about other spikes and GDUFA mechanics is non-contradictory and does not detract from the core information.",
+   "cost": 0.00290675
+  },
+  "106|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states the achieved rate (97%), the original goal (60%), and computes the percentage point increase as 37, matching the true answer.",
+   "cost": 0.00133
+  },
+  "105|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures some key elements (pandemic-era remote assessments/monitoring, increased familiarity with telehealth tech, and DCT benefits like convenience/inclusivity), but it explicitly denies the central point that COVID-19 accelerated adoption and solidified DCTs as a major modernization component. That omission/hedging misses core information of the true answer.",
+   "cost": 0.00409325
+  },
+  "107|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core point that mispopulating LBSTRESN (especially for categorical/semi-quantitative results) creates data inconsistency/fitness issues and can lead to incorrect summaries and interpretation during regulatory review. The added Janus-specific details do not contradict the true answer and further illustrate the impact.",
+   "cost": 0.0028245
+  },
+  "108|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states the core scope of India\u2019s Bolar exception under Section 107A: making, using, selling, or importing a patented invention solely for uses reasonably related to developing and submitting information required under Indian law or the law of another country. The additional details (examples and case law) do not contradict the true answer.",
+   "cost": 0.00300475
+  },
+  "111|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: reimbursement incentives favor opioid/prescription-based pain treatment and inadequate coverage for evidence-based nonpharmacologic therapies makes opioids the most accessible/affordable option, contributing to misuse. The added hedging about causality does not materially contradict the role described.",
+   "cost": 0.0030975
+  },
+  "109|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly mentions FDA issuing guidance for abuse-deterrent opioid development, which is one core incentive in the true answer. However, it omits other core incentives listed in the gold standard (sponsor discussions, expanded use of advisory committees, and developing warnings/safety info for immediate-release opioid labeling) and adds items not in the true answer (Hatch-Waxman exclusivity, required real-world studies).",
+   "cost": 0.003304
+  },
+  "110|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core comparison: under GDUFA II facility fees apply annually only in connection with approved ANDAs, and CMOs pay one-third of what ANDA-owning manufacturers pay. The added discussion of tiered program fees is extraneous but not contradictory.",
+   "cost": 0.0035
+  },
+  "104|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly includes most of the rare conditions in the true answer (Lennox-Gastaut syndrome, Dravet syndrome, Hutchinson-Gilford Progeria Syndrome, hereditary angioedema, and hemophilia A or B with inhibitors) but omits mantle cell lymphoma and adds several additional conditions not in the gold list. Missing a core item makes it only partially correct.",
+   "cost": 0.00348425
+  },
+  "112|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures many core FDA approaches mentioned in the true answer (regulatory/policy activities, improved science, communication/partnerships/collaboration, advisory committees, REMS, benefit\u2013risk assessment, and abuse\u2011deterrent formulations). However, it omits or only indirectly touches several core items explicitly listed in the true answer, such as the Opioids Action Plan, IR labeling as a tool, and broader post\u2011market study requirements/supporting treatments beyond the ADF context.",
+   "cost": 0.00565775
+  },
+  "115|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes both core milestones from the true answer: (1) completion of the FDA-supported study in December 2018, and (2) FDA scientists\u2019 January 2019 review finding the results sufficient to support the tested Drug Facts Label for OTC use. The added details about making results public are extra but non-contradictory.",
+   "cost": 0.00258825
+  },
+  "113|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states DSCSA generally covers most human prescription drugs in finished dosage form and lists the same key exclusions (blood/blood components for transfusion, radioactive drugs/biologics, imaging drugs, certain IV products, medical gas, homeopathic drugs, lawfully compounded drugs). It also correctly notes product identifier exemptions via grandfathering and waivers/exceptions. Added details about excluded transaction types go beyond the true answer but do not contradict it.",
+   "cost": 0.003577
+  },
+  "114|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core distinction: stand\u2011alone development requires an independent, full clinical safety/efficacy program to establish benefit, whereas biosimilar development relies on comparative clinical evaluation to show high similarity/no clinically meaningful differences and leverages the reference product\u2019s established safety and effectiveness. Although it overstates that stand\u2011alone drugs require pivotal Phase 3 trials for each indication, this does not negate the central comparison.",
+   "cost": 0.0040635
+  },
+  "116|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer explains that the three interlocking arrows symbolize an interconnected continuous cycle of Pre-Market Review, Product Safety & Compliance, and post-marketing Consumer & Patient Safety. The test answer instead claims no such symbolism is described, providing none of the core information and effectively contradicting the true answer.",
+   "cost": 0.0021105
+  },
+  "117|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies the core mechanism (Bayesian hierarchical shrinkage/borrowing across subgroups) and links borrowing to subgroup precision/sample size, implying smaller subgroups get more shrinkage and more stable estimates. However, it omits key elements of the true answer: explicit statement that smaller subgroups are pulled more strongly toward the overall mean than larger ones, the role of between-subgroup variability (\u03c4\u00b2) in modulating borrowing, and how larger \u03c4\u00b2 leads to more extreme/less stable subgroup treatment-effect interpretations. It also claims the sources don\u2019t state the small-vs-large difference, which is a core point in the true answer.",
+   "cost": 0.004949
+  },
+  "119|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer is about relative contributions over 2010\u20132017: CDER leading every year with a peak in 2011\u20132013, and CBER increasing in 2016\u20132017 but still far lower. The test answer does note that CDER makes up most of the total prevented shortages, but it shifts to other years (e.g., 2021, COVID) and activities, and it omits the key 2010\u20132017 trend details, especially the 2011\u20132013 peak and the 2016\u20132017 uptick for CBER.",
+   "cost": 0.004494
+  },
+  "123|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states that the FDA\u2019s 2018 Strategic Policy Roadmap did not eliminate clinical trials for biosimilar approvals, while noting it may reduce the need for certain clinical studies\u2014matching the core point of the true answer.",
+   "cost": 0.0021665
+  },
+  "120|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly notes that sterile injectables are especially prone to shortages due to manufacturing/aseptic control issues, limited/consolidated capacity, and disruptions that can cascade across multiple drugs. However, it omits key core points from the true answer (stringent quality/complexity and especially the lack of incentives to maintain excess supply) and it fails to capture the core oncology contrast: that major oncology drugs like cisplatin/carboplatin are sterile injectables, so a single site shutdown shifts demand to other manufacturers who cannot quickly ramp up, causing shortages. Instead it claims a direct contrast cannot be drawn, which misses the true answer\u2019s central linkage.",
+   "cost": 0.00511875
+  },
+  "125|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer lists specific prioritized visual features (pictorial step-by-step instructions, bold numbered labeling, color-coding, and ready-to-use compact formats). The test answer claims the documents do not address these and provides none of the core features, so it misses the essential information entirely.",
+   "cost": 0.002058
+  },
+  "118|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures the core differences: Oviedo is a binding human-rights treaty that bars heritable (descendant-affecting) modification, while WHO is a non-binding governance framework built around an expert committee and includes a call for a moratorium pending ethical/technical review. However, it does not clearly state the true answer\u2019s main similarity\u2014shared emphasis on protecting human dignity/identity (it links dignity to Oviedo but not explicitly as a common basis with WHO).",
+   "cost": 0.00552825
+  },
+  "124|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core reasons: CBD/THC are drug active ingredients (and/or under substantial clinical investigation), which makes them barred from use in foods/supplements under the FD&C Act, while specific hemp seed-derived ingredients have been evaluated and accepted as GRAS for human food use. Extra statutory detail and Farm Bill commentary are consistent and not contradictory.",
+   "cost": 0.00337225
+  },
+  "122|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core measures are: expediting review of new product applications, allowing temporary importation of unapproved products, and extending expiration dates based on manufacturer data. The test answer explicitly includes all three of these measures (and adds additional, largely non-contradictory details about misuse-prevention efforts).",
+   "cost": 0.00366975
+  },
+  "121|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly explains the basic distinction (compulsory licensing permits use without patent-holder consent; voluntary licensing is negotiated) and gives examples, but it fails to provide (and effectively denies) the core required conclusion from the true answer: that compulsory licensing is more frequently adopted by developing nations. This is a major omission/contradiction on the key comparative frequency point.",
+   "cost": 0.0038605
+  },
+  "128|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies all core scientific fields listed in the true answer (chemists, biologists, toxicologists, pharmacologists, statisticians, physicians/pharmacists, plus manufacturing science specialists and engineers) and accurately describes each role in the review process that supports safety and effectiveness. The added mention of project managers is extra but non-contradictory, and the note about sources not explicitly stating more than review functions does not undermine the core content.",
+   "cost": 0.00342125
+  },
+  "126|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core distinctions: 503A applies to state-licensed pharmacies/federal facilities (traditional compounding) with exemptions from certain FD&C Act requirements including CGMP, while 503B applies to FDA-registered outsourcing facilities (often sterile compounding) that remain subject to CGMP but gain exemptions including new drug approval/labeling and drug supply chain security requirements. Extra details (e.g., prescription and \u201cessentially a copy\u201d nuances) are additive and not contradictory.",
+   "cost": 0.0050295
+  },
+  "133|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly identifies Section 301(ll) of the FD&C Act and accurately describes its operative prohibition (barring adding drug-active ingredients or those under substantial clinical investigation to food in interstate commerce), which is the core legal provision referenced in the true answer.",
+   "cost": 0.002429
+  },
+  "132|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer says the document lacks sufficient information to determine the cause of the RTR decline. The test answer conveys the same core point (no analysis distinguishing scientific vs procedural drivers), adding non-contradictory detail about reported rates/deficiencies.",
+   "cost": 0.0020125
+  },
+  "127|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer gets the general pattern right that the U.S. usually had the highest share, especially after 2010, and that shares fluctuated. However, it misses/contradicts key core facts from the true answer: the U.S. dipped below 40% in 2006, and both the EU and Japan exceeded 40% in 2006\u20132007. It also does not clearly capture the specific >60% peaks in 2011 and 2018 (it mentions 2018 but not 2011).",
+   "cost": 0.0056
+  },
+  "131|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core implications: QMM moves beyond baseline cGMP compliance toward proactive, patient-focused quality performance; it uses maturity measures of process consistency/reliability/robustness to drive continual improvement and reduce defects, shortages, and adverse events; and it can enable greater regulatory flexibility for post-approval changes while supporting supply continuity/resilience. Extra pilot details do not contradict the true answer.",
+   "cost": 0.00410725
+  },
+  "130|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core three-priority framework: accelerating development/availability of safe and effective COVID-19 treatments, monitoring the drug supply chain to prevent/mitigate shortages, and continuing broader critical public health/regulatory work for non-COVID needs. It adds extra (coordination, inspections, workload) but does not contradict the true answer; omission of the specific CTAP name is not essential to the core strategy description.",
+   "cost": 0.0038465
+  },
+  "129|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer specifies mandatory SEND submission timelines of 3-19-2020 for cardiovascular safety pharmacology and 2-15-2015 for rat fertility/early embryonic development. The test answer gives different CV dates (2019/2020 based on application type) and explicitly claims the rat fertility/early embryonic study is not SEND-required and that DART has no mandatory timeline, directly contradicting the core required dates.",
+   "cost": 0.0035245
+  },
+  "137|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the true answer\u2019s core point: using (accredited) Continuing Education (CE) to educate healthcare providers is the practical tool for improving post-approval REMS implementation. Added details about FDA report/postapproval do not contradict.",
+   "cost": 0.00154175
+  },
+  "135|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the core FDA/SEND points: the define file must be named exactly \"define.xml\" (and contrasts this with improper variants like \"define-1.xml\"/\"define-2.xml\"), and it notes that the StudyName inside define.xml must be correct, citing the same 44% nonconformance rate. Extra details about stylesheets/folder structure are additional but non-contradictory.",
+   "cost": 0.004277
+  },
+  "134|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer covers the core review factors: patient population, route, dose, and duration of use, plus evaluation of the excipient\u2019s safety information and its physical/chemical properties, and it describes the use of bridging/justification to apply existing data. Although it adds extra considerations (e.g., manufacturing/impurities) and does not explicitly separate \u201cmolecular properties\u201d and \u201cprior use in approved products,\u201d these are largely encompassed by its discussion of properties and existing safety information and do not contradict the true answer.",
+   "cost": 0.00452375
+  },
+  "138|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core mechanism and outcome: hierarchical shrinkage borrows strength across subgroups, with borrowing governed by the within- vs between-subgroup variability ratio, yielding more precise (narrower) intervals than traditional subgroup analyses. Extra comments about random highs/lows and sample size are compatible and not contradictory.",
+   "cost": 0.0032165
+  },
+  "139|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly includes two core elements from the true answer: (1) lifecycle management awareness across CDER starting at approval, and (2) establishing a consistent, documented, automated, scalable QMS. However, it omits the third core modernization effort\u2014improving e-submissions to streamline the process and reduce cycling\u2014while adding extra post-market safety initiatives not in the true answer.",
+   "cost": 0.003472
+  },
+  "136|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer is an unqualified \u201cYes.\u201d The test answer instead claims the documents do not answer the question and does not affirm that such US-permitted patents exist, effectively denying/withholding the core point. This misses and contradicts the core information.",
+   "cost": 0.00216475
+  },
+  "141|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures the general balancing approach\u2014maintaining availability while minimizing patient risk, using regulatory flexibility/discretion, and addressing/mitigating drug shortages. However, it omits core elements from the true answer about broader tools (explicit policy development/science/collaboration) and, importantly, the crisis example of the opioid epidemic and the FDA\u2019s dual strategy of reducing opioid abuse while preserving appropriate access to pain treatment.",
+   "cost": 0.004011
+  },
+  "140|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures key timing/communication elements: FDA will communicate outstanding facility issues that could block approval, will communicate final inspection classifications that don\u2019t affect approvability within 90 days, and will improve transparency by updating a public database. However, it omits a core component of the true answer: FDA providing updates to and seeking feedback from industry stakeholders (and it doesn\u2019t explicitly mention the IR/DRL/CRL mechanisms, only the general idea).",
+   "cost": 0.00456575
+  },
+  "142|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: FDA support is delivered via Product-Specific Guidances (PSGs), which provide scientific advice for complex generic development, are updated based on science/research, and it correctly cites the FY21 figures (135 total PSGs; 53/39% complex; 20 with more efficient bioequivalence approaches). The additional discussion (e.g., Pre-ANDA/GDUFA details, other years) is extra but not contradictory.",
+   "cost": 0.00413175
+  },
+  "144|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core points: (1) full ts.xpt accompanies SEND datasets and follows CDISC, (2) simplified ts.xpt is used when SEND is not required for Modules 4.2.3.1/4.2.3.2/4.2.3.4 and with the specified STF file tags, and (3) if a full ts.xpt is submitted, a simplified one is not needed. Extra details added are non-contradictory.",
+   "cost": 0.00356125
+  },
+  "143|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies key determinants like study type and study initiation date and connects them to submission timelines and eCTD placement. However, it does not clearly include the core determinant that SEND applicability also depends on whether the study is modeled in an FDA-supported SEND Implementation Guide specifically as listed in the FDA Data Standards Catalog, and it omits the recommended use of a Study Data Standardization Plan (SDSP) to communicate SEND intent and resolve standardization issues.",
+   "cost": 0.00539875
+  },
+  "145|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core concept of FDA using bridging justifications to infer excipient safety from existing nonclinical/clinical data when direct data are lacking, by comparing similarity/differences in properties and context of use (route, dose, duration, patient population) to address gaps and potentially avoid new studies. Extra details (e.g., OGD processes, polymers, RLD framing) do not contradict the true answer.",
+   "cost": 0.004501
+  },
+  "146|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer accurately states the FDA\u2019s four core strategy components: decreasing exposure/preventing new addiction, supporting treatment for opioid use disorder, fostering novel non-addictive pain therapies, and improving enforcement/benefit-risk assessment. Extra contextual detail about HHS and related initiatives is non-contradictory and doesn\u2019t omit the essential points.",
+   "cost": 0.00292425
+  },
+  "148|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures that FDA weighs both patient-level benefits/risks and broader public health consequences (including misuse/abuse) in a benefit\u2013risk framework. However, it does not clearly state the core \u201cbalance\u201d emphasized in the true answer\u2014simultaneously addressing the opioid crisis while ensuring patients in pain retain access to effective treatment\u2014so it misses an essential part of the framing.",
+   "cost": 0.00391125
+  },
+  "147|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly includes key transparency/communication steps such as updating the web presence and publishing multiple program reports, and it mentions webinars. However, it does not clearly capture two core elements from the true answer\u2014podcasts and hosting free public workshops (it lists meetings/forums but not explicitly free public workshops). It also adds substantial extra details beyond what the true answer specifies.",
+   "cost": 0.004095
+  },
+  "150|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer explains how footnotes qualify and potentially change the interpretation of the visual chart (counting rules, exclusions, and timing mismatches). The test answer instead claims no relevant information exists, providing none of the core implications described in the true answer.",
+   "cost": 0.00199675
+  },
+  "151|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies \u201cclinical need\u201d as the central factor and touches on safety/effectiveness considerations, but it omits key core elements from the true answer\u2014especially the consideration of whether specific attributes of an FDA\u2011approved drug (dosage form/strength/inactive ingredients) make it unsuitable for certain patients and whether the bulk substance addresses that, as well as the requirement tied to the drug shortage list at the time of compounding/distribution/dispensing. It also adds non-core policy rationale (innovation incentives).",
+   "cost": 0.00441
+  },
+  "149|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures some core CTAP support elements\u2014especially the scale of trial reviews (~440+) and the issuance of 22+ guidances\u2014and roughly addresses development programs. However, it omits several key quantified contributions in the true answer: 1000+ Expanded Access requests, facilitation of EUA for 10 treatments, and approval of 1 treatment (and it doesn\u2019t clearly state 600+ development programs).",
+   "cost": 0.004333
+  },
+  "153|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer covers key elements like proactive mitigation efforts, supply chain surveillance/early notification, and working with firms on allocation to support equitable distribution during unavoidable shortages. However, it omits a core component of the true answer: CDER\u2019s emphasis on promoting mature quality management systems among manufacturers as a prevention strategy.",
+   "cost": 0.0035665
+  },
+  "152|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies the key hierarchical placement (DMEPA within OMEPRM within OSE within CDER), which is the main structural feature. However, it omits core true-answer content about what DMEPA does (e.g., proprietary name confusion reviews and reducing errors from naming/labeling/packaging/design) and adds substantial extra material (MOUs, FAERS) not part of the structural features described in the gold answer.",
+   "cost": 0.0055825
+  },
+  "156|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer\u2019s core factors are (1) immature quality management systems and (2) lack of manufacturing redundancy. The test answer discusses broader surveillance signals and mentions quality issues and sole/limited sourcing/diversification (which loosely relates to redundancy), but it does not clearly identify these two key factors as the FDA\u2019s cited contributors.",
+   "cost": 0.003598
+  },
+  "154|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the core elements from the true answer: it identifies the Biosimilar Product Development (BPD) Program as a major FDA program, notes the FDA\u2019s focus on integrating policy and review functions, developing information resources/tools, and modernizing regulatory policies to accommodate new scientific tools. It also describes major international partnerships (e.g., biosimilars cluster) consistent with the true answer\u2019s emphasis on fostering partnerships to support global biosimilar development. Extra details (guidances, outreach, BsUFA III) do not contradict the core points.",
+   "cost": 0.00487025
+  },
+  "157|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures some relevant elements (general emphasis on balancing access vs safety, modernization of review work, and implementation of PDUFA VI/21st Century Cures, plus post-market surveillance via Sentinel/RWD). However, it omits several core components from the true answer, including center-wide informatics, reauthorized BSUFA/GDUFA, specific actions on the opioid crisis, and key modernization initiatives like patient-focused drug development/drug development tools and the FNIH surrogate endpoint evidence-criteria work.",
+   "cost": 0.00487025
+  },
+  "159|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer is simply that patient population is considered, and the test answer explicitly affirms this and elaborates with consistent examples. The extra details do not contradict the core point.",
+   "cost": 0.00169225
+  },
+  "155|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: shrinkage borrows strength across regions, moderates extreme subgroup estimates caused by random variation, yields more stable/precise estimates closer to true effects, and in LEADER specifically adjusts Asia\u2019s HR from 0.622 to a Bayes shrinkage estimate of 0.803, changing interpretation to a less extreme regional effect. Omission of specific Europe/North America numbers is non-essential.",
+   "cost": 0.00516075
+  },
+  "158|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies the three targeted CDER initiatives (Orphan Drug Technology Modernization, Rare Disease Development Council, Rare Disease Cure Accelerator), but it fails to provide their specific objectives as stated in the true answer and even claims those objectives are not described. It instead discusses objectives under the broader Rare Diseases Program, only partially overlapping with the true objectives.",
+   "cost": 0.00442225
+  },
+  "161|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer provides specific IND counts for 2019 (1903) and 2004 (588) and the increase (1315). The test answer instead claims the documents do not contain the information and gives no numbers, so it misses the core information entirely.",
+   "cost": 0.0019565
+  },
+  "162|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer accurately states the core point that the 2018 Farm Bill preserved FDA\u2019s regulatory authority over hemp-derived/cannabis-derived products, keeping them subject to the same FDA requirements as other regulated products, and it ties this to public health safeguards (safety/labeling/marketing enforcement and drug-approval authority). Extra details about USDA/hemp production and specific CBD food/supplement limits do not contradict the true answer.",
+   "cost": 0.00376425
+  },
+  "163|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The true answer\u2019s core point is that CDER regulatory enhancements drive innovation by improving processes and directing/adding resources. The test answer aligns with this by describing multiple enhancements focused on process modernization/simplification (e.g., clarified pathways, guidance development, expanded access form) and resource/organizational targeting (e.g., growing expertise, assigning responsibility/committees for drug development tools). The added specifics do not contradict the core claim.",
+   "cost": 0.0040145
+  },
+  "164|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures the core points: ADF strategy incentivizes development of opioids with improved abuse-deterrent properties and FDA has issued development guidance including for generic ADFs; REMS requires manufacturers to fund continuing education and FDA plans to expand REMS to immediate-release opioids, pain management, and more healthcare professionals. Added details (e.g., real-world studies, disposal envelopes) are extra but not contradictory.",
+   "cost": 0.00374675
+  },
+  "160|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer\u2019s core points are specific 2017 advancements: a marked increase to a 21-year high, record numbers of Breakthrough Therapy (17) and Fast Track (18) approvals, heavy use of multiple expedited pathways (>2/3 of NMEs), strong oncology/hematology dominance in Breakthrough requests (41%), large orphan-drug share (43% of approvals; 56 indications), and the PDUFA V first\u2011cycle approval milestone (88%). The test answer does not report these key 2017 milestones/records, largely shifts to 2008\u20132016 aggregates and 2018 figures, and even asserts that a 2017 oncology/rare-disease comparison cannot be made, which conflicts with the gold-standard summary. As a result it misses the essential core information about 2017 trends and advancements.",
+   "cost": 0.00832125
+  },
+  "165|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer correctly states that novel clinical endpoints are used more than three times as often in rare-disease approvals than in non-rare approvals, matching the true answer; the added percentages/ratio are consistent and non-contradictory.",
+   "cost": 0.00222775
+  },
+  "167|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer is 2008, but the test answer says the year is not contained in the documents and does not provide 2008. It misses the core information requested.",
+   "cost": 0.001309
+  },
+  "168|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly includes most core contamination conditions from the true answer (exposed skin, filth/dust buildup, dirty equipment, visible ceiling contamination, poor ISO-5 hood practices, and inappropriate filtration like coffee filters). However, it omits two core items explicitly listed in the true answer: the presence of insects and the use of an ineffective \u201ctoaster oven\u201d for sterilization. Extra legal/compliance commentary is non-contradictory but not requested.",
+   "cost": 0.0044765
+  },
+  "166|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Incorrect",
+   "explanation": "The true answer says heroin deaths peaked around 2010 then plateaued/slightly declined, while synthetic opioid deaths surged starting ~2014 and surpassed heroin by 2017. The test answer instead claims heroin rose steadily from 2010\u20132015 and does not address (and explicitly omits) the key 2016\u20132017 period or the crossover by 2017, contradicting the core trend for heroin and missing the main comparative endpoint.",
+   "cost": 0.0037135
+  },
+  "173|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer clearly states that the 351(k) pathway does not require Phase III pivotal trial evidence and aligns with the totality-of-the-evidence approach described in the true answer, without introducing contradictions.",
+   "cost": 0.001869
+  },
+  "172|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes the core guideline from the true answer: a moratorium/no further clinical germline genome editing until technical, ethical, and safety implications are properly considered. The added references (WHO reports, Oviedo Convention, EU Charter) are extra but non-contradictory.",
+   "cost": 0.002688
+  },
+  "174|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The true answer is a single total of 26 countries. The test answer mentions \u201c26 countries\u201d for surveys but does not affirm that 26 is the overall total for surveys/reporting, instead adding uncertainty about overlap and separately citing 14 for reported data. This fails to clearly provide the requested total.",
+   "cost": 0.00394625
+  },
+  "169|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies several key 503B outsourcing facility policies (CGMP requirements/guidance, bulk drug substances and the related draft evaluation guidance, \u201cessentially copies,\u201d and repackaging guidance). However, it omits a core policy from the true answer: the prohibition of insanitary conditions under section 503B. Therefore it does not contain all essential items.",
+   "cost": 0.004046
+  },
+  "171|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies CTAP (April 2020), the use of cross\u2011agency resources, early/frequent sponsor interactions with trial-development feedback, and it largely matches the reported activity metrics (trials, programs, expanded access, one approval, ~10 EUAs, 22+ guidances). However, it omits a core step from the true answer: CDER\u2019s integration of data to assess risks to critical medicines used to treat COVID\u201119. It also adds unrelated steps (generic/ANDA bioequivalence guidance) not present in the gold answer, though not directly contradictory.",
+   "cost": 0.00605675
+  },
+  "170|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core points: hierarchical models borrow strength across subgroups (vs independent conventional analyses), the degree of borrowing is data-driven via within- vs between-subgroup variability, this shrinks away random highs/lows, and yields more precise estimates with narrower intervals closer to true effects. Extra comments (e.g., multi-way models, confounding) do not contradict the true answer.",
+   "cost": 0.00322
+  },
+  "175|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer includes all core PDUFA VI CDER meeting-procedure changes cited in the true answer: standardized Type B (EOP)/Type C categories, earlier meeting grant notification and background package submission, FDA preliminary comments and sponsor responses, 70\u2011day scheduling goal, Written Response Only option, and surrogate-endpoint consultations as Type C that must be face-to-face and not convertible to written-only. The additional LCM/Formal Communication Plan detail is extra but non-contradictory.",
+   "cost": 0.0048125
+  },
+  "177|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer affirms both core elements: (1) limiting opioid exposure via appropriate prescribing guidance/labeling and (2) promoting development of non-opioid/alternative pain therapies. Although it notes the sources don\u2019t explicitly say \u201cnon-addictive,\u201d it still captures the intended FDA emphasis on alternatives to opioids, which is the core information.",
+   "cost": 0.00299775
+  },
+  "176|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly identifies Hutt\u2019s moral imperatives (including protecting the public and consistent rules) and briefly notes the FDA\u2019s general need to balance fast access with preventing harm and supporting innovation. However, it omits key core points in the true answer: the historical crises (e.g., elixir sulfanilamide, thalidomide) and the resulting regulatory requirements (premarket safety/efficacy, IND studies, informed consent, effectiveness standards) and it largely declines to provide the requested ethical/historical analysis.",
+   "cost": 0.00503475
+  },
+  "178|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer correctly captures the shared core point that both AMR and climate change are collective action problems where individual contributions seem small, making individual moral responsibility difficult to assign. However, it does not clearly include the true answer\u2019s key contrast about public awareness\u2014AMR\u2019s limited awareness due to the invisibility of harm versus climate change\u2019s well-established public discourse (e.g., carbon footprint) that makes individual obligations clearer. It even states the sources don\u2019t directly compare awareness levels, which conflicts with the true answer\u2019s explicit comparison.",
+   "cost": 0.00480725
+  },
+  "181|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer captures all core elements of the true answer: prevention via reducing exposure/preventing new addiction (labeling, packaging, storage/disposal, provider education) and treatment via supporting OUD with naloxone and medication-assisted therapies, plus fostering novel pain treatments. Added details (e.g., enforcement priority, specific MAT/naloxone initiatives) are extra but not contradictory.",
+   "cost": 0.00332325
+  },
+  "180|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Correct",
+   "explanation": "The test answer matches the core points of the true answer: it clearly says the naming system does not guarantee safe substitution, notes the unique suffix requirement, and correctly explains that safety of switching/substitution depends on meeting the interchangeability standard (risk of alternating/switching not greater than reference alone), not on naming. Extra details about state law and suffix format do not contradict the true answer.",
+   "cost": 0.00337225
+  },
+  "179|anthropic/claude-haiku-5.5": {
+   "model": "anthropic/claude-haiku-5.5",
+   "judgment": "Partially Correct",
+   "explanation": "The test answer captures key FDA strategies around ensuring biosimilar safety/effectiveness (no clinically meaningful differences, comparative studies, manufacturing standards, guidance/high approval standards) and mentions promoting competition/lower-cost alternatives. However, it omits core elements in the true answer such as the specific 351(k) framework and the role of extrapolation for approving additional indications, and it does not include FDA\u2019s outreach/public-confidence efforts.",
+   "cost": 0.00476175
+  }
+ },
+ "summary": {
+  "anthropic/claude-haiku-5.5": {
+   "correct": 0.511,
+   "partially_correct": 0.3626,
+   "incorrect": 0.1264,
+   "graded": 182,
+   "errors": 0,
+   "cost_per_answer": 0.00364
+  }
+ }
+}

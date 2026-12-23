@@ -403,3 +403,17 @@ What happened, in date order: what we tried, what broke, and what fixed it. Add 
 - The re-ranked page images are first on the held-out questions and ahead of the live setup on both sets. The lead over the live setup is not proven.
 - Keyword search alone is clearly worse on the held-out questions: -6.6 points (-12.1 to -1.1). The human questions showed only -1.6.
 - The switch from `small_images_and_text` to the live setup cost no measurable quality.
+
+## 2026-12-23: What the live chat's failures are
+
+- The strict judge fails an answer that misses one point, so its pass rate hides how bad a failure is. The ViDoRe V3 paper's judge (`evals/paper_judge.py`, GPT 5.2) has three labels. It graded the saved answers of the live setup, `hybrid_15_pages` with haiku, on both question sets. No errors, $1.17.
+
+| Live setup, paper's judge | Human questions | Held-out questions |
+| --- | --- | --- |
+| Correct | 59.3% (108) | 51.1% (93) |
+| Partially correct | 23.6% (43) | 36.3% (66) |
+| Incorrect, and the chat refused | 8.8% (16) | 7.7% (14) |
+| Incorrect, and the chat did not refuse | 8.2% (15) | 4.9% (9) |
+
+- So the usual failure is an incomplete answer or a refusal, not a false one. The chat gives an incorrect answer without a refusal on 24 of 364 questions (6.6%). Two of these, 230 and 284, have a wrong gold answer.
+- Both judges give almost the same share of correct answers: 59.3% against 57.7%, and 51.1% against 51.1%.
