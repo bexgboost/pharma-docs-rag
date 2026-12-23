@@ -1202,7 +1202,7 @@ On the Chat page, check each step of the user journey:
 1. Ask `When was Zarxio approved?`. Expected: the status line appears immediately, then 5 "Source N" lines, then the streamed answer, then the cited page images with links. A link opens the PDF at that page in a new tab.
 2. Ask `and who makes it?`. Expected: "How this answer was made" shows the rewritten question and a `rewrite` time.
 3. Ask `What is the capital of Australia?`. Expected: the answer says the documents do not hold it, and the closest pages are listed.
-4. Paste 501 characters. Expected: the length message.
+4. Paste 1,001 characters. Expected: the length message.
 5. Click "New chat". Expected: the chat clears.
 6. Open Documents, Evaluations and About. On Evaluations, select a question in the drill-down and open each model's tab. Expected: no error on any page.
 

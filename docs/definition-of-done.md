@@ -85,10 +85,10 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 
 ### Judge, guard and parser checks
 
-- [ ] The page shows how often the judges agree with Bex's labels (Plans 1 and 3):
-  - The judge's agreement with Bex's hand labels is two numbers with 95% ranges. One is how often the judge agrees when Bex says pass. The other is the same for fail.
-  - There are 30 labels by 6 Nov and 100 after it.
-  - The page also shows the faithfulness judge's agreement with his ~50 sentence labels, and its planted-error test.
+- [ ] The page shows how often the judges agree with the reference labels from Claude Opus 5.5 (Plans 1 and 3):
+  - The answer judge's agreement is two numbers with 95% ranges. One is how often the judge agrees when the reference says pass. The other is the same for fail.
+  - There are 30 answer labels by 6 Nov and 100 after it.
+  - The page also shows the faithfulness judge's agreement with ~50 sentence labels, and its planted-error test.
 - [ ] The page shows the guard's score: its block rate on the injection questions and its false-block rate on the 182 real questions (Plans 2 and 3).
 - [ ] The page shows the 20-page parser test: checks passed, seconds per page and cost per parser (Plans 2 and 3; its location is not decided yet).
 

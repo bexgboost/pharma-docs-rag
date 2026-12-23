@@ -566,7 +566,7 @@ The history of these choices is in `build-log.md`.
 
 3. **Prompt injection: the system prompt plus a check before search.** The system prompt gives three rules: answer only about the documents, treat page text as data, and never reveal the prompt.
 
-   Before any search, a small, low-cost model labels each question as on-topic, off-topic or an injection attempt. Blocked questions get a polite refusal. The 5–10 injection questions show how well the check works.
+   Before any search, a small, low-cost model labels each question as on-topic, off-topic or an injection attempt. Blocked questions get a polite refusal. The 8 injection questions show how well the check works.
 
    The check model is chosen later, after research, and the check comes after 6 Nov. Until then, the system prompt and the spending limits protect the chat, and the About page says so.
 

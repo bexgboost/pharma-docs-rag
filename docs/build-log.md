@@ -306,7 +306,7 @@ The table shows the pass rates of the three experiments beside naive RAG:
   - Cost: $0.90.
 - **Page images.** The search is naive RAG's, but the model sees the 5 pages as 1,200-pixel JPEG images instead of their text.
   - The pass rates are 1.6, 6.0 and 4.6 points above naive RAG.
-  - All 40 unanswerable answers were still refusals.
+  - All 60 answers to the unanswerable questions were still refusals.
   - The cost per question rose from about $0.0014 to $0.0020. haiku took 3.7 s per question against 2.7 s.
   - Cost: $1.29.
 - We also found that a model can put its JSON reply inside a list. `answer()` then crashed the whole run.

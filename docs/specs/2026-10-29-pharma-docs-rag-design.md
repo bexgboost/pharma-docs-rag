@@ -91,7 +91,7 @@ All calls use OpenRouter with the `openai` library.
 
 - **Judge:** `google/gemini-3.8-flash`. It gives pass or fail against the gold answer.
   - Its reasoning cannot be disabled. Its effort is fixed and saved.
-  - If the hand-label check shows poor agreement, every setup changes to `gemini-4-argon` and is judged again.
+  - If the reference-label check shows poor agreement, every setup changes to `gemini-4-argon` and is judged again.
   - Each setup has one judge, and the results hold its name. No single call uses a different judge as a fallback.
 
 - **Embeddings:** `openai/text-embedding-3-small` (1,536 dimensions, 8,192-token input limit). No page is near the limit.
@@ -261,7 +261,7 @@ The pipeline uses no LangChain or LlamaIndex. LangGraph may be added later for a
 
 8. **Speed:** a thread pool of about 8 concurrent calls. A 402 with `limit_source: openrouter_in_flight_budget` is retried after `Retry-After`.
 
-9. **Judge check:** Bex labels about 30 answers manually, and `judge.py` reports the judge's agreement. If agreement is poor, every setup changes to `gemini-4-argon`.
+9. **Judge check:** Claude Opus 5.5 gives reference labels for about 30 answers, because Bex is not a pharma expert. Then `judge.py` reports the judge's agreement. If agreement is poor, every setup changes to `gemini-4-argon`.
 
 10. **Cost control:** measure the cost of the first setup before the other setups run. The judge costs about 10 times an answer call.
 
@@ -364,7 +364,7 @@ The guard check, the refusal rule and the system prompt also apply, as described
 Drills come first each day. This work follows, in this order:
 
 1. Repo and uv configuration; `corpus_map.csv`, `doc_titles.csv`; added questions; a hello-world app deployed through GitHub Actions.
-2. Judge and the closed-book setup; Bex's hand labels (30 by 6 Nov, 100 after it).
+2. Judge and the closed-book setup; the reference labels from Claude Opus 5.5 (30 by 6 Nov, 100 after it).
 3. Naive RAG, dataset OCR and web-search setups.
 4. 20-page parser test; choice of the parser; full parse.
 5. Parser, hybrid and re-ranker setups; guard score.
