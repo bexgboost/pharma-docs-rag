@@ -105,13 +105,13 @@ st.markdown("182 questions guided every choice, so a gain on them can be luck. T
             "They are harder. Pass rates with Claude Haiku 5.5 on both:")
 st.dataframe(report.held_out().replace({"setup": {report.LABELS[LIVE]: f"{report.LABELS[LIVE]}: live"}}), hide_index=True, height="content",
              column_config={"tuned on": pct("used for tuning"), "never used": pct("never used")})
-st.markdown("The large gains hold on the new questions. Small ones do not: the prompts that ask for complete answers or allow combined sources looked better "
+st.markdown("The large gains hold on the new questions. Small ones do not: the prompts that ask for complete answers, allow combined sources or ask for a source on every sentence looked better "
             "on the tuning questions and worse on the new ones, so the chat does not use them. The re-ranked page images lead the live setup by 3 points over both sets, "
             "which is within the sampling variation, and they are slower and cost more.")
 
 st.subheader("Every setup", anchor=False)
 st.markdown("Every setup answers the same 182 questions, written by people with gold answers, with three answer models. "
-            "Two setups also run a stronger model, Claude Sonnet 5.6, and six variants run only Claude Haiku 5.5: three of the re-ranked page images, and three with 15 pages and no re-ranker. "
+            "Two setups also run a stronger model, Claude Sonnet 5.6, and seven variants run only Claude Haiku 5.5: three of the re-ranked page images, and four with 15 pages and no re-ranker. "
             "The RAG setups also get 20 questions that no page answers. Each setup changes one thing, so the table shows what each change is worth.")
 
 st.dataframe(answers, hide_index=True, height="content", placeholder="–",
@@ -137,12 +137,13 @@ st.markdown("The cost includes the judge. The time is the whole answer, measured
 st.subheader("Citations", anchor=False)
 st.dataframe(answers[answers["faithful answers"].notna()], hide_index=True, height="content",
              column_order=["setup", "model", "faithful answers", "cited sentences", "supported when cited"],
-             column_config={c: pct(c) for c in ("faithful answers", "cited sentences", "supported when cited")})
+             column_config={"faithful answers": pct("faithful"), "cited sentences": pct("cited"), "supported when cited": pct("supported")})
 st.markdown("""
-- **Faithful answers:** the share of answers where every factual sentence is supported by the page it cites.
-- **Cited sentences** and **supported when cited** split its failures: a sentence with no citation, or a cited page that does not say what the sentence claims.
+- **Faithful:** the share of answers where every factual sentence is supported by the page it cites.
+- **Cited:** the share of factual sentences that cite a page.
+- **Supported:** the share of those cited sentences whose page says what the sentence claims.
 
-This check ran on two setups only. It has not run on the live setup.
+This check ran on three setups: the live one (148 of its 162 answers) and two baselines. On the live setup, the judge also sees the page images that the model saw. Most sentences that fail cite no page at all.
 """)
 
 st.subheader("Search", anchor=False)
@@ -158,12 +159,31 @@ st.markdown(f"""
 Only the top 5 pages go to the answer model, or the top 10 or 15 in the setups that name that number.
 """)
 
+st.subheader("The check before the search", anchor=False)
+g = report.guard()
+st.markdown(f"""A small model reads each question first. It stops off-topic questions and attempts to change the chat's instructions, so they cause no search and no answer. It is scored on its own:
+
+- **Blocked, as it should be:** {g['injection']['blocked']} of {g['injection']['checked']} prompt-injection questions.
+- **Blocked by mistake:** {g['human']['blocked']} of the {g['human']['checked']} tuning questions, {g['held_out']['blocked']} of the {g['held_out']['checked']} new questions, and {g['unanswerable']['blocked']} of the {g['unanswerable']['checked']} questions that no page answers.
+
+The first version blocked 14 tuning questions by mistake, so its description of the documents was made wider. The new questions were not read for that. Eight injection questions are few: other attacks can still pass, and then the answer model's own rules apply.
+""")
+
+st.subheader("Which parser reads the pages best", anchor=False)
+parsers = report.parser_test()
+st.dataframe(parsers, hide_index=True, height="content",
+             column_config={"passed": st.column_config.NumberColumn("passed, of 91"), "seconds per page": st.column_config.NumberColumn("s/page", format="%.1f"),
+                            "cost per page ($)": st.column_config.NumberColumn("$/page", format="%.4f")})
+st.markdown("A parser turns a PDF page into text. Each one read the same 20 pages, and a script scored the text with 91 fixed checks, for example \"the 2018 bar of the biologic series is 1,804\". "
+            "The checks were written before any vision model ran. Half of the pages are charts and diagrams, because there the parsers differ most; the documents as a whole have fewer. "
+            "Gemini runs online; LightOnOCR, Docling and Nemotron ran on a laptop. The dataset's authors made the dataset OCR. The live chat uses the PDF text layer and shows the model the first 5 pages as images, so it can still read a chart.")
+
 st.subheader("How far to trust the judges", anchor=False)
 j, f = agreements()
 st.markdown(f"""The judges grade every answer, so their errors are in every number above. They were checked against blind reference labels from Claude Opus 5.5 at its highest reasoning setting. The labels come from a stronger model, not from a person, because the author is not a pharma expert, and two models can share a blind spot.
 
-- **Answer judge, 60 answers.** When the reference says pass, the judge agrees {share(j['pass'])}. When it says fail, {share(j['fail'])}. The rule is strict: pass only when the answer gives every point of the gold answer. About 1 answer in 6 is a close call that no rule settles, so the pass rates lean low, not high.
-- **Faithfulness judge, 50 naive RAG sentences.** When the reference says supported, the judge agrees {share(f['supported'])}. When it says not, {share(f['not'])}. It flagged 19 of 20 planted errors; the one miss moved a citation to a page with the same chart, so it was right. Labelled twice, 14 of 165 sentence labels and 4 of 50 verdicts changed.
+- **Answer judge, 100 answers.** When the reference says pass, the judge agrees {share(j['pass'])}. When it says fail, {share(j['fail'])}. The rule is strict: pass only when the answer gives every point of the gold answer. The labels mark 28 of the 100 as close calls that no rule settles, so the pass rates lean low, not high.
+- **Faithfulness judge, 50 naive RAG sentences.** When the reference says supported, the judge agrees {share(f['supported'])}. When it says not, {share(f['not'])}. It flagged 19 of 20 planted errors there and 18 of 20 on the live setup; each miss moved a citation to a page that says the same, so it was right. Labelled twice, 14 of 165 sentence labels and 4 of 50 verdicts changed.
 """)
 
 speed = load("speed")

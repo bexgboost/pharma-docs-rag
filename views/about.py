@@ -11,10 +11,11 @@ The code, the reason for each choice and the eval results are [on GitHub](https:
 
 1. **Parse.** The text layer of each PDF page becomes one chunk. Its first line gives the document title, the PDF page and the slide title.
 2. **Index.** Each page is embedded with `text-embedding-3-small` and stored in LanceDB.
-3. **Search.** Embedding search and keyword search run together, and their joined ranking gives the best 15 pages. A follow-up question ("and in 2019?") is first rewritten into a full question.
-4. **Answer.** The model (haiku by default) gets those 15 pages as text, and the first 5 also as images, so it can also read charts. It answers only from them and cites them as "Source N". When the pages do not hold the answer, it says so and does not answer from its own knowledge.
+3. **Check.** A small model reads the question. It stops off-topic questions and attempts to change the chat's instructions, so they cause no search.
+4. **Search.** Embedding search and keyword search run together, and their joined ranking gives the best 15 pages. A follow-up question ("and in 2019?") is first rewritten into a full question.
+5. **Answer.** The model (haiku by default) gets those 15 pages as text, and the first 5 also as images, so it can also read charts. It answers only from them and cites them as "Source N". When the pages do not hold the answer, it says so and does not answer from its own knowledge.
 
-A check that blocks off-topic questions and prompt-injection attempts before the search is not built yet. Until then, the system prompt and the spending limits protect the demo: a daily budget and 20 questions per browser session.
+Spending limits also protect the demo: a daily budget and 20 questions per browser session.
 
 ## Page numbers
 

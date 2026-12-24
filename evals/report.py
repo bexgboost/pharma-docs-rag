@@ -13,6 +13,7 @@ LABELS = {"closed_book": "Closed-book", "web_search": "Web search", "naive_rag":
           "small_images_and_text": "Re-ranked small images with text",
           "hybrid_15_pages": "Hybrid search (15 pages)", "keyword_15_pages": "Keyword search (15 pages)",
           "hybrid_15_combine": "Hybrid search (15 pages, combine sources)",
+          "hybrid_15_cited": "Hybrid search (15 pages, a source on every sentence)",
           "gold_pages": "Gold pages (text)", "gold_page_images": "Gold pages (images)"}
 
 
@@ -58,6 +59,28 @@ def held_out() -> pd.DataFrame:
     rows = [{"setup": LABELS[n], "tuned on": load(n)["summary"][HAIKU]["pass_rate"] * 100, "never used": r["summary"][HAIKU]["pass_rate"] * 100}
             for n in SETUPS if (r := load(n, "held_out"))]
     return pd.DataFrame(rows).sort_values("never used", ascending=False, ignore_index=True)
+
+
+PARSERS = {"gemini": "Gemini 3 Flash", "lighton": "LightOnOCR-3-0.8B", "docling": "Docling + Granite", "nemotron": "Nemotron-3.5-Parse",
+           "dataset_ocr": "Dataset OCR", "text_layer": "PDF text layer"}
+PAGE_KINDS = {"charts": ("chart, pixels only", "chart, printed numbers"), "tables": ("table",), "diagrams": ("diagram",), "text, books": ("text slide", "book page")}
+
+
+def parser_test() -> pd.DataFrame:
+    """One row per parser that read all 20 pages, best first: checks passed in total and per kind of page, median time and mean cost per page."""
+    rows = []
+    for name, p in load("parser_test").items():
+        s = p["summary"]
+        if s["pages"] == 20:
+            rows.append({"parser": PARSERS[name], "passed": s["passed"], **{k: "/".join(str(sum(s["by_kind"][x][n] for x in xs)) for n in (0, 1)) for k, xs in PAGE_KINDS.items()},
+                         "seconds per page": s["seconds_per_page"], "cost per page ($)": s["cost_per_page"]})
+    return pd.DataFrame(rows).sort_values("passed", ascending=False, ignore_index=True)
+
+
+def guard() -> dict:
+    """The guard's counts per question set, for the model the chat uses."""
+    res = load("guard")
+    return res["summary"][res["model"]]
 
 
 def retrieval() -> pd.DataFrame:

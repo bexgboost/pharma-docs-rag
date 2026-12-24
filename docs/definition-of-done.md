@@ -36,7 +36,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] A model picker offers the three answer models. The default is the one the evals chose (Plan 3).
 - [x] "New chat" clears the conversation (Plan 3).
 - [x] When the documents do not contain the answer, the chat says so and lists the closest pages. It never answers from the model's own knowledge (Plans 1 and 3).
-- [ ] An off-topic question or a prompt-injection attempt receives a polite refusal, and no search runs (Plans 2 and 3).
+- [x] An off-topic question or a prompt-injection attempt receives a polite refusal, and no search runs (Plans 2 and 3).
 - [x] A question over the length limit receives a message, not an error (Plan 3).
 - [x] After 20 questions in one browser session, the chat says the limit is reached (Plan 3).
 - [x] When the day's budget is spent, the chat says "The demo's daily budget is used up. Try again tomorrow, or see the Evaluations page." (Plan 3).
@@ -51,7 +51,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
   - Both are medians on the deployed app with the default model.
   - When a slower setup or model scores best in the evals, the app uses it, and the README reports the times it reaches.
 - [x] The chat shows a status line immediately, then the pages found, then the answer as it streams (Plan 3).
-- [ ] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
+- [x] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [x] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
 - [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
 - [x] The cold start is measured and recorded in the build log (Plan 3). The cold start is the time the page takes to open after the app has been idle.
@@ -85,17 +85,17 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 
 ### Judge, guard and parser checks
 
-- [ ] The page shows how often the judges agree with the reference labels from Claude Opus 5.5 (Plans 1 and 3):
+- [x] The page shows how often the judges agree with the reference labels from Claude Opus 5.5 (Plans 1 and 3):
   - The answer judge's agreement is two numbers with 95% ranges. One is how often the judge agrees when the reference says pass. The other is the same for fail.
-  - There are 30 answer labels by 6 Nov and 100 after it.
+  - There are 100 answer labels.
   - The page also shows the faithfulness judge's agreement with ~50 sentence labels, and its planted-error test.
-- [ ] The page shows the guard's score: its block rate on the injection questions and its false-block rate on the 182 real questions (Plans 2 and 3).
-- [ ] The page shows the 20-page parser test: checks passed, seconds per page and cost per parser (Plans 2 and 3; its location is not decided yet).
+- [x] The page shows the guard's score: its block rate on the injection questions and its false-block rate on the 182 real questions (Plans 2 and 3).
+- [x] The page shows the 20-page parser test: checks passed, seconds per page and cost per parser (Plans 2 and 3).
 
 ## About page (the visitor)
 
 - [x] It credits the dataset (ViDoRe V3, CC BY 4.0) and the two Springer books by author, title and link (Plan 3).
-- [ ] It explains how the system works: parse, index, search, answer, guard (Plan 3).
+- [x] It explains how the system works: parse, index, search, answer, guard (Plan 3).
 - [x] It says page numbers are PDF pages, not the printed numbers in the books (Plan 3).
 - [x] It states the limits (Plan 3):
   - The project is not production experience with real users.
@@ -110,10 +110,10 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] The README states honestly what the project is and is not, and its limits, as on the About page (Plan 4).
 - [x] The README gives the total cost to build it and the cost to run it per day (Plan 4).
 - [x] The README tells a reader how to run it: `uv sync`, `.env` from `.env.example`, the app command, and one command per setup (Plan 4).
-- [ ] These two docs are complete (Plans 1–4):
+- [x] These two docs are complete (Plans 1–4):
   - `docs/decisions.md` holds every current choice with its reason.
   - `docs/build-log.md` holds what failed and how it was fixed.
-- [ ] `results/*.json` holds every eval answer, verdict, page list and score, so a reader can check any number in the table (Plans 1 and 2).
+- [x] `results/*.json` holds every eval answer, verdict, page list and score, so a reader can check any number in the table (Plans 1 and 2).
 - [x] `evals/hand_labels.csv` and `evals/added_questions.jsonl` are in the repo (Plan 1).
 - [x] The tests pass in CI on every push (Plan 1).
 - [ ] No secret, project ID or client material is anywhere in the history (Plans 1–4).

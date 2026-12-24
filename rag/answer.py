@@ -49,6 +49,8 @@ If the question asks for one fact, give only that fact. Leave out points that do
 # Stops refusals of questions whose facts are in the sources but not in one ready sentence. A general rule, not tuned on single questions
 COMBINE = """The sources support an answer also when you must combine facts from several sources, read a chart or a diagram, or do simple arithmetic with their numbers or dates. Do that, and cite each source you use.
 If the sources answer only a part of the question, answer that part and say what is missing. Set refused to true only when they answer no part of it."""
+# Most sentences that fail the citation check cite no source (decisions.md, Approach 10)
+CITE_ALL = """Put (Source N) at the end of every sentence and every list item that states a fact, also when the sentence before it cites the same source. A list item that holds a fact needs its own (Source N); a source on the line above the list is not enough."""
 IMAGE_WIDTH = 1200  # pixels; small chart labels stay readable
 # The fast variant: a small image for the layout and the charts, and the page text for the words. The first answer word comes sooner
 SMALL_WIDTH = 600
@@ -92,10 +94,10 @@ def _image_sources(hits, question, page_text=False):
     return content + [{"type": "text", "text": f"Question: {question}"}]
 
 
-def answer(question, model, hits=None, web=False, effort="low", on_answer=None, images=False, complete=False, page_text=False, combine=False):
+def answer(question, model, hits=None, web=False, effort="low", on_answer=None, images=False, complete=False, page_text=False, combine=False, cite_all=False):
     """`on_answer` (the chat) gets the answer text so far as it streams; the evals leave it out.
     `images` sends each page as a picture instead of its text; `page_text` with it sends a smaller picture and the text. `complete` asks for every point the sources give;
-    `combine` allows an answer that joins facts, reads a chart or calculates."""
+    `combine` allows an answer that joins facts, reads a chart or calculates; `cite_all` asks for a source on every sentence."""
     if web:
         system, user = WEB_SYSTEM, question
     elif hits is None:
@@ -111,6 +113,8 @@ def answer(question, model, hits=None, web=False, effort="low", on_answer=None, 
         system += "\n" + COMPLETE
     if combine:
         system += "\n" + COMBINE
+    if cite_all:
+        system += "\n" + CITE_ALL
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     result = {"model": model, "answer": None, "refused": None, "cited": [], "invalid_citations": 0, "tokens": None,
               "reasoning_tokens": None, "cost": None, "seconds": None, "error": None, "prompt": messages}

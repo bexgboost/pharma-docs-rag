@@ -92,6 +92,8 @@ def test_evaluations_shows_the_tables_and_a_question():
     assert len(at.dataframe[2].value) == sum(len(run.models(n)) for n in ran)  # a row per model of each setup with results
     assert "51% of 182 questions" in at.markdown[0].value and "up from 36%" in at.markdown[0].value
     assert any("judge agrees" in m.value for m in at.markdown)
+    assert any("prompt-injection questions" in m.value for m in at.markdown)  # the check before the search
+    assert any("passed" in d.value.columns and "diagrams" in d.value.columns for d in at.dataframe)  # the parser test
     at.selectbox[1].set_value("f01").run()  # a question no page answers: ids mix numbers and text
     assert not at.exception and any("Refused" in m.value for m in at.markdown)
 

@@ -100,7 +100,7 @@ All calls use OpenRouter with the `openai` library.
 
 - **Parser model online:** `google/gemini-3-flash-preview`.
 
-- **Guard model:** a small, low-cost model, chosen after research. Its calls disable OpenRouter's automatic prompt compression (`plugins: [{"id": "context-compression", "enabled": false}]`).
+- **Guard model:** `openai/gpt-6-luna` with reasoning off (see `decisions.md`, Guardrails 3).
 
 ## Repo layout
 
@@ -212,7 +212,7 @@ The pipeline uses no LangChain or LlamaIndex. LangGraph may be added later for a
 
 - **Follow-ups in `answer.py`:** `rewrite(history, question) → question` changes a follow-up into a full question.
 
-- **`guard.py`:** `check(question) → "on_topic" | "off_topic" | "injection" | "error"`. It runs before search. Any result except `on_topic` gets a polite refusal with no search. In the app, `error` also blocks.
+- **`guard.py`:** `check(question) → "on_topic" | "off_topic" | "injection"`, or a `CallError`. It runs before search. Any result except `on_topic` gets a polite refusal with no search. In the app, a failed call also stops the question.
 
 - **Setup settings:** each setup is a Python dict in `evals/run.py`, for example `{"parser": "text_layer", "mode": "vector", "rerank": False, "effort": "low"}`. The project uses no YAML.
 
@@ -376,5 +376,4 @@ If the work is late, the hybrid and re-ranker setups move to after 6 Nov. The re
 ## Open items
 
 - The parser for the full run, after the 20-page test.
-- The guard model, after research.
 - The layout inside each page.

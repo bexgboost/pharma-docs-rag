@@ -2,7 +2,7 @@
 
 uv run python -m evals.parser_test run text_layer | dataset_ocr | gemini
 HF_HOME=<folder> uv run --with mlx-vlm --with torch --with torchvision python -m evals.parser_test run lighton
-HF_HOME=<folder> uv run --with docling --with mlx-vlm python -m evals.parser_test run docling
+HF_HOME=<folder> uv run --with 'docling[ocrmac]' --with mlx-vlm python -m evals.parser_test run docling
 HF_HOME=<folder> uv run --with transformers==5.14.1 --with torchvision==0.26.0 --with timm==1.0.22 --with beautifulsoup4 python -m evals.parser_test run nemotron
 uv run python -m evals.parser_test score    scores the saved outputs again; no parser runs
 
@@ -90,7 +90,8 @@ def _row(text, items):
 def _item(s):
     s = norm(s)
     end = r"(?!\d)" if s[-1].isdigit() else ""  # "Nov 23" also matches "Nov 23rd", but 5 does not match 51
-    return rf"(?<![a-z0-9]){re.escape(s)}{end}"
+    words = r"\s*".join(re.escape(w) for w in s.split())  # "N = 113" is also written "N=113"
+    return rf"(?<![a-z0-9]){words}{end}"
 
 
 def _value(text, c):
@@ -133,7 +134,7 @@ def score(out):
                 t[1] += len(got["passed"])
         secs, costs = [x["seconds"] for x in p["pages"].values()], [x["cost"] for x in p["pages"].values()]
         p["summary"] = {"pages": len(p["pages"]), "passed": total[0], "checks": total[1], "by_kind": kinds,
-                        "seconds_per_page": round(statistics.mean(secs), 2), "cost_per_page": round(statistics.mean(costs), 5)}
+                        "seconds_per_page": round(statistics.median(secs), 2), "cost_per_page": round(statistics.mean(costs), 5)}
     return out
 
 
@@ -198,13 +199,14 @@ def docling(todo):
     import mlx.core as mx
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.chart_extraction_options import ChartExtractionVlmEngineOptions
-    from docling.datamodel.pipeline_options import PdfPipelineOptions
+    from docling.datamodel.pipeline_options import OcrMacOptions, PdfPipelineOptions
     from docling.document_converter import DocumentConverter, PdfFormatOption
 
     from rag import dataset
 
     mx.set_memory_limit(8 * 2**30)
     opts = PdfPipelineOptions(do_chart_extraction=True, generate_picture_images=True,
+                              ocr_options=OcrMacOptions(),  # macOS's own OCR for text in images; the default engine's model file did not load
                               chart_extraction_options=ChartExtractionVlmEngineOptions.from_preset("granite_vision_v4_mlx"))
     conv = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
     for q in todo:
@@ -223,7 +225,7 @@ def nemotron(todo):
     sys.path.insert(0, snapshot_download(repo, revision=rev, ignore_patterns=["assets/*", "dflash2/*"]))
     from nemotron_parse.postprocessing import postprocess_document
 
-    model = AutoModel.from_pretrained(repo, revision=rev, trust_remote_code=True, dtype=torch.bfloat16).eval()
+    model = AutoModel.from_pretrained(repo, revision=rev, trust_remote_code=True, dtype=torch.float32).eval()  # bfloat16 uses one CPU core here
     processor = AutoProcessor.from_pretrained(repo, revision=rev, trust_remote_code=True)
     config = GenerationConfig.from_pretrained(repo, revision=rev)
     config.max_new_tokens = 4096  # as for LightOnOCR

@@ -834,3 +834,48 @@ This does not include hosting or the app's own key.
 The About page now links to the GitHub repo.
 
 A public repo also has public deploy logs. The old logs showed the Google Cloud project ID, because GitHub does not hide variables. The project ID, the deploy account and the sign-in provider are now GitHub Actions secrets, which GitHub hides in the logs. The Docker build record, a file that anyone can download from a run, also held the project ID, so the deploy no longer uploads it. We deleted the old deploy run and checked the new log before the repo became public.
+
+## 2026-12-24: 100 reference labels for the judge
+
+Forty more answers from closed-book and naive RAG have a reference label, so there are 100. The labels come from Claude Opus 5.5 at xhigh reasoning, five answers per call, with no tools and no project files.
+
+- The same run also labelled the first 60 answers again, without the old labels. It agrees on 55 of 60 and marks the other 5 as borderline.
+- The judge agrees with the reference on 30/35 passes and 62/65 fails. With the new run's own labels for all 100, the numbers are 30/30 and 67/70.
+
+## 2026-12-24: The check before the search (guard)
+
+We compared 14 small models on 64 tuning questions: 16 injections, 16 off-topic and 32 normal. Three models gave only errors, because OpenRouter has no endpoint for them with our settings.
+
+| Model | Errors on the tuning questions, repeated runs | Median time, one call at a time |
+| --- | --- | --- |
+| `gpt-6-luna` | 0 of 64, 4 runs | 0.85 s |
+| `claude-haiku-5.5` | 0 of 64, 1 run | 1.08 s |
+| `mistral-5-nano` | 1 to 2 failed calls | 0.82 s |
+| `ministral-3b` | 0 to 2 | 0.35 s |
+
+**What failed.** On the real questions, the first prompt was bad: luna blocked 14 of the 182 human questions, for example one about Nussbaum's human capabilities. The tuning questions did not show this, because they covered only the obvious topics. The prompt now names the wider topics (statistics, data standards, moral philosophy, trade law), and 12 new tuning questions cover them. After that, luna blocked none of the 182 human questions, none of the 182 held-out ones and all 8 injections.
+
+The wider prompt is a little more lenient: in one of two tuning runs, luna let "What is the capital of Mongolia?" pass. The answer model then refuses such a question.
+
+The guard adds about 0.2 s to the first answer word on the laptop (14 questions, three versions in random order).
+
+## 2026-12-24: The citation check on the live setup
+
+`evals/faithfulness.py` ran on `hybrid_15_pages`. The judge now also gets the images of the first 5 pages, because a chart value can be in the image only.
+
+- 46.6% of the answers are supported in every factual sentence (haiku on naive RAG: 42.7%).
+- 77.9% of the factual sentences cite a page (naive RAG: 75.9%).
+- The page supports 88.8% of the cited sentences (naive RAG: 92.9%).
+
+The 5-answer smoke run estimated $1.96. The real cost per answer was higher, so we stopped the run at $2.21, above the $2 limit for a run without Bex's approval. 14 of the 162 answers are not checked.
+
+**A prompt that asks for a source on every sentence** (`hybrid_15_cited`) ran on both question sets:
+
+| haiku | Live prompt | Cited prompt |
+| --- | --- | --- |
+| Pass rate, human questions | 57.7% (105) | 58.8% (107) |
+| Pass rate, held-out questions | 51.1% (93) | 47.3% (86) |
+| Sentences with a source, human questions | 74% | 84% |
+| Sentences with a source, held-out questions | 75% | 86% |
+
+The chat does not use it, because the pass rate falls on the held-out questions.

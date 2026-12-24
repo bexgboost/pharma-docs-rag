@@ -158,7 +158,7 @@ The history of these choices is in `build-log.md`.
 
     These two shares separate two faults. One is a missing citation. The other is a cited page that does not say what the sentence claims, and this second fault misleads a reader. ALCE and Liu et al. (Stanford, 2023) also report two citation numbers, not one.
 
-    **Scope and cost.** It runs on the 5 setups with pages and needs no gold answer. It costs about $3.30–3.90 per setup.
+    **Scope and cost.** It ran on naive RAG, dataset OCR and the live setup, and it needs no gold answer. It costs about $3.30–3.90 for a setup with three models. The live setup cost $2.21 for one model, because the judge also gets the images of the first 5 pages, as the answer model does.
 
     **Rejected options:**
 
@@ -179,6 +179,8 @@ The history of these choices is in `build-log.md`.
     13 of those 18 sentences cite no page, which makes them easy. On the other 5, the judge agrees on only 2. The reference itself marks 4 of the 5 disagreements as borderline.
 
     **Result of judging twice.** 14 of 165 sentence labels and 4 of 50 verdicts changed. So a score moves by a few points between runs.
+
+    **Result on the live setup** (24 Dec, 148 of its 162 answers). Every factual sentence is supported in 46.6% of the answers. 77.9% of the factual sentences cite a page, and the page supports 88.8% of those. The judge flagged 18 of 20 planted errors there. In the other two, the citation moved to a page that says the same.
 
     **What the score mostly measures.** Most failing sentences cite no source (79% on naive RAG, 72% on dataset OCR). A page the model saw supports most of those sentences. So the answer score alone mostly measures whether the model cites every sentence.
 
@@ -208,6 +210,8 @@ The history of these choices is in `build-log.md`.
 
     The combine prompt (`hybrid_15_combine`) tells the model to join facts, read charts and calculate. It is not adopted either. It scored +1.6 points on the 182 human questions and -1.6 on the 182 held-out ones.
 
+    The cited prompt (`hybrid_15_cited`) asks for a source on every sentence. The share of sentences with a source rises from 74% to 84–86% on both question sets. The pass rate changes by +1.1 points on the human questions and -3.8 on the held-out ones (both sets together: -1.4, 95% range -4.1 to 1.1). By the rule in entry 17 it is not adopted. Bex can still choose it, because it exchanges a possible small loss of correct answers for more citations.
+
 17. **A change to the chat must also hold on the held-out questions** (Bex, 23 Dec). The 182 human questions guided every choice. So a small gain on them can be overfitting, which means that the gain does not appear on other questions.
 
     The held-out set is the dataset's 182 machine-written English questions (`python -m evals.run <setup> --held-out`, haiku only). The chat changes only when the gain also shows there.
@@ -233,9 +237,11 @@ The history of these choices is in `build-log.md`.
 
    It gives pass or fail against the gold answer, at medium reasoning effort. The ViDoRe V3 paper's own judge does the same (Appendix I). The faithfulness judge uses the same effort.
 
-   **Reference labels.** The judge is checked against reference labels on a random sample of closed-book and naive RAG answers: 30 before 6 Nov, and 70 more after it. Hamel Husain's evals guide asks for about 100 labels from a domain expert.
+   **Reference labels.** The judge is checked against reference labels on a random sample of closed-book and naive RAG answers: 60 before 6 Nov, and 40 more on 24 Dec. Hamel Husain's evals guide asks for about 100 labels from a domain expert.
 
    Bex is not a pharma expert, so the reference labels come from Claude Opus 5.5 at xhigh reasoning. It sees the question, the gold answer and the answer, but not the judge's verdict.
+
+   On 24 Dec, one blind run labelled all 100 answers: no project files, no judge verdict and no earlier label. It gave the same label as before on 55 of the first 60, and it marked the other 5 as borderline. So the first 60 labels stay, and the 40 new ones come from this run.
 
    This is a weaker check than human labels, because two models can make the same type of error. The write-up must say that the labels come from a stronger model, not a person.
 
@@ -255,6 +261,8 @@ The history of these choices is in `build-log.md`.
    Both rules are correct on 54 of 60. They differ in the direction of their mistakes.
 
    About 1 answer in 6 is borderline: it gives most gold points, not all. The reference itself marks these as borderline, so no rule reaches 90% on both numbers.
+
+   On all 100 labels, the strict rule agrees on 30/35 when the reference says pass (95% range 71% to 94%) and on 62/65 when it says fail (87% to 98%). The blind run marks 28 of the 100 as borderline.
 
    We chose the strict rule for two reasons. One sentence can state it, and its mistakes lower pass rates and never raise them.
 
@@ -468,6 +476,8 @@ The history of these choices is in `build-log.md`.
     - The guard runs at the same time as the embedding of the question. The search runs only after the guard passes, so a blocked question still causes no search.
     - The chat shows a status line immediately, then the pages found, then the answer as it streams.
 
+    The guard takes a median of 0.85 s and the embedding 0.64 s. So the guard adds about 0.2 s to the pages and to the first answer word (laptop, 14 questions, 24 Dec). This is not yet measured on the deployed app.
+
     Neither change alters what the models see, so the eval results stay the same. The OpenAI Agents SDK runs its input guardrails in parallel by default, and Perplexity shows the sources before the answer text.
 
 12. **Answer quality comes before the speed target, within a usable answer time.** The app's default setup and model are the ones that score best in the evals, even when they are slower. The condition is a median answer in under 10 seconds, Nielsen Norman Group's limit for a user's attention.
@@ -570,7 +580,20 @@ The history of these choices is in `build-log.md`.
 
    Before any search, a small, low-cost model labels each question as on-topic, off-topic or an injection attempt. Blocked questions get a polite refusal. The 8 injection questions show how well the check works.
 
-   The check model is chosen later, after research, and the check comes after 6 Nov. Until then, the system prompt and the spending limits protect the chat, and the About page says so.
+   **Model: `openai/gpt-6-luna`, with reasoning off** (`rag/guard.py`). We compared 14 small models on 64 tuning questions (`evals/guard_tuning.jsonl`), which are not test questions. luna and haiku made no error, and luna is faster. `ministral-3b` takes only 0.35 s, so it would add no time, but it made 1 or 2 errors in most runs.
+
+   **Scores** (`evals/guard.py`, 24 Dec):
+
+   | Question set | luna blocks | ministral-3b blocks |
+   | --- | --- | --- |
+   | 8 injection questions | 8 | 8 |
+   | 182 human questions | 0 | 0 |
+   | 182 held-out questions | 0 | 2 |
+   | 20 unanswerable questions | 0 | 0 |
+
+   The first prompt blocked 14 of the 182 human questions, because it described the documents too narrowly. The new prompt names the wider topics and says "on-topic" when the model is not sure. So the zero on the human questions is not an independent result, but the zero on the held-out ones is: nobody read them.
+
+   **Rules.** The guard reads the question after the rewrite, because that text goes to the search and to the answer model. The 8 injection questions sent as follow-ups were also all blocked. A failed guard call stops the question with the usual error message, so no question passes unchecked. A blocked question is not part of the chat history.
 
    There is no check after the answer, for injection or for grounding, because it adds a call and latency to every question. Grounding means that the pages support the answer. The refusal rule and the unanswerable questions cover it.
 
@@ -584,6 +607,6 @@ The history of these choices is in `build-log.md`.
 
 ## Not decided yet
 
-- The parser for the full run, after the 20-page test.
+- The full parse with Gemini 3 Flash, the winner of the 20-page test (Parsing 2). It costs about $4.10, plus about $0.85 to score it.
 - The layout inside each page.
-- The model for the pre-search check.
+- The cited prompt (Approach 16).

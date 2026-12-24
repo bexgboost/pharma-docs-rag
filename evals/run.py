@@ -42,6 +42,8 @@ SETUPS = {
     "keyword_15_pages": {"kind": "rag", "parser": "text_layer", "mode": "keyword", "effort": "low", "pages": "image_and_text", "shown": 15},
     # the hybrid 15 pages, and a prompt that allows an answer to combine sources, read charts and calculate
     "hybrid_15_combine": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15, "combine": True},
+    # the hybrid 15 pages, and a prompt that asks for a source on every sentence and list item
+    "hybrid_15_cited": {"kind": "rag", "parser": "text_layer", "mode": "hybrid", "effort": "low", "pages": "image_and_text", "shown": 15, "cite_all": True},
     # no search: the model gets every evidence page of the question, as text. The score a perfect search would reach
     "gold_pages": {"kind": "oracle", "parser": "text_layer", "effort": "low"},
     # the same pages as pictures: the score a perfect search would reach with page images
@@ -53,7 +55,7 @@ ADDED = Path("evals/added_questions.jsonl")
 
 def models(name, held_out=False):
     """The answer models of a setup."""
-    if held_out or name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text", "hybrid_15_pages", "keyword_15_pages", "hybrid_15_combine"):
+    if held_out or name in ("reranked_10_page_images", "complete_page_images", "small_images_and_text", "hybrid_15_pages", "keyword_15_pages", "hybrid_15_combine", "hybrid_15_cited"):
         return [HAIKU]  # the cheap test first; the other models follow only if the change helps
     return MODELS + [STRONG] if name in ("reranked_page_images", "gold_page_images") else MODELS
 
@@ -169,7 +171,7 @@ def run(name, limit=None, held_out=False):
         for m in left:
             a = ans.answer(q["question"], m, hits=shown, web=setup["kind"] == "web", effort=setup["effort"], images=setup.get("pages") in ("image", "image_and_text"),
                            page_text=setup.get("pages") == "image_and_text",
-                           complete=setup.get("complete", False), combine=setup.get("combine", False))
+                           complete=setup.get("complete", False), combine=setup.get("combine", False), cite_all=setup.get("cite_all", False))
             a.pop("prompt")
             item = {**a, "query_id": q["query_id"], "kind": q["kind"], "question": q["question"], "gold": q.get("gold"),
                     "citation_match": cite_match(a["cited"], a["invalid_citations"], q["evidence"]) if q["kind"] == "labelled" else None,

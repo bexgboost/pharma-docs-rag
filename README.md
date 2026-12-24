@@ -48,11 +48,11 @@ Each cell is the pass rate: the share of answers that contain every point of the
 | Correct pages given, no search | 57.1% | 70.3% | 72.0% | +10.4 against re-ranked page images |
 
 - **A dash** means that the model did not run on that setup.
-- **Small differences are not proof.** A gain of 1 to 3 points on these questions can be random. Two prompts gained 1.6 and 2.2 points here, then lost points on the held-out questions. The chat does not use them.
+- **Small differences are not proof.** A gain of 1 to 3 points on these questions can be random. Three prompts gained 1.1 to 2.2 points here, then lost points on the held-out questions. The chat does not use them.
 - **The last row shows the limit of search.** Even with every correct page, Haiku passes only 70.3% of the questions.
 - **The live chat is not the setup with the highest score.** Re-ranked page images score 3.0 points higher over all 364 questions, but this lead is not proven (95% range -0.5 to 6.6). They also cost more and start the answer later.
 
-The [Evaluations page](https://pharma-docs-rag-mcsxaanepa-ew.a.run.app/evaluations) shows all 14 setups, the search scores, and each question with its answers.
+The [Evaluations page](https://pharma-docs-rag-mcsxaanepa-ew.a.run.app/evaluations) shows all 15 setups, the search scores, the parser test, and each question with its answers.
 
 ### Speed
 
@@ -70,9 +70,10 @@ The target for the first word is under 2 seconds, so the live app misses it by 0
 
 1. **Parse.** The text of each PDF page becomes one record, with the document title and the page number.
 2. **Index.** An embedding model converts each page into a vector. LanceDB stores the vectors and a keyword index as files.
-3. **Search.** Vector search and keyword search run together. Their combined ranking gives the 15 best pages.
-4. **Answer.** The model receives the 15 pages as text, and the first 5 also as images, so it can read charts.
-5. **Cite or refuse.** The answer cites its source pages. When the pages do not contain the answer, the chat says so and lists the closest pages.
+3. **Check.** A small model reads the question. It blocks off-topic questions and attempts to change the chat's instructions, before any search.
+4. **Search.** Vector search and keyword search run together. Their combined ranking gives the 15 best pages.
+5. **Answer.** The model receives the 15 pages as text, and the first 5 also as images, so it can read charts.
+6. **Cite or refuse.** The answer cites its source pages. When the pages do not contain the answer, the chat says so and lists the closest pages.
 
 In a conversation, the chat first rewrites a follow-up question ("and in 2019?") into a full question.
 
@@ -142,6 +143,7 @@ uv run python -m evals.run naive_rag
 | `hybrid_15_pages` | The live chat: 15 pages from vector and keyword search, no re-ranker |
 | `keyword_15_pages` | 15 pages from keyword search only |
 | `hybrid_15_combine` | The live chat with a prompt that lets the model combine sources |
+| `hybrid_15_cited` | The live chat with a prompt that asks for a source on every sentence |
 | `gold_pages` | Every correct page as text, no search |
 | `gold_page_images` | Every correct page as images, no search |
 
@@ -149,17 +151,17 @@ uv run python -m evals.run naive_rag
 
 ## Cost
 
-- **To build:** about $53 for the evaluation model calls until 23 Dec 2026. This is $45.80 on OpenRouter and $7.41 on Anthropic. It does not include hosting, development tools or questions asked in the live app.
+- **To build:** about $57 for the evaluation model calls until 24 Dec 2026. This is $49.39 on OpenRouter and $7.41 on Anthropic. It does not include hosting, development tools or questions asked in the live app.
 - **To run:** each answer in the live chat costs about $0.0012. The daily limit for model calls is about $2.
 - **Hosting:** the app stops when nobody uses it. If one instance stays active to avoid the slow first page, it costs about $0.65 per day.
 
 ## Limits
 
-- **The judges make errors.** We compared the main judge with labels from a stronger model, Claude Opus 5.5, not from a person. About 1 answer in 6 is a borderline case.
+- **The judges make errors.** We compared the main judge with labels from a stronger model, Claude Opus 5.5, not from a person. Of 100 labelled answers, 28 are borderline cases.
 - **Some of the dataset's correct answers are wrong.** We found four and did not change them, so that our scores stay comparable with the paper.
 - **Answers are not fully repeatable.** Two of the three models do not accept a fixed temperature.
-- **The citation check did not run on the live setup.** It ran only on naive RAG and dataset OCR. There, the cited pages supported every factual sentence in 43% to 53% of the answers.
-- **No separate check blocks off-topic questions or prompt injection yet.** The system prompt and the spending limits protect the app.
+- **Not every fact has a citation.** In the live chat, 78% of the factual sentences cite a page, and the page supports 89% of those. Both are true for every sentence in 47% of the answers (148 answers checked).
+- **The check before the search is tested on few attacks.** It blocked all 8 prompt-injection questions and none of the 384 normal ones. Other attacks can still pass it.
 - **The paper's best system scores 68.1% on these documents.** Our best score with the paper's judge is 62.6%, from Claude Sonnet 5.6. The comparison is not exact, because the paper uses more questions.
 
 ## Repo contents
