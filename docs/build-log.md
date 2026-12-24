@@ -890,7 +890,7 @@ What failed and what fixed it:
 - **Nemotron:** in bfloat16 on the CPU it used one core and took about 7 minutes per page. In float32 it takes a median of 27 s. So a full run takes about 31 hours, not the 160 to 250 hours that we estimated on 29 and 30 Oct.
 - **The scorer:** it first failed "N = 113" when a parser wrote "N=113". It now ignores spaces.
 
-One local model ran at a time. The lowest free memory was 39%.
+One local model ran at a time. The lowest free memory was 29%, with Docling.
 
 ## 2026-12-24: Page speed on the live app
 

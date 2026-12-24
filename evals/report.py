@@ -63,7 +63,7 @@ def held_out() -> pd.DataFrame:
 
 PARSERS = {"gemini": "Gemini 3 Flash", "lighton": "LightOnOCR-3-0.8B", "docling": "Docling + Granite", "nemotron": "Nemotron-3.5-Parse",
            "dataset_ocr": "Dataset OCR", "text_layer": "PDF text layer"}
-PAGE_KINDS = {"charts": ("chart, pixels only", "chart, printed numbers"), "tables": ("table",), "diagrams": ("diagram",), "text, books": ("text slide", "book page")}
+PAGE_KINDS = {"charts": ("chart, pixels only", "chart, printed numbers"), "tables": ("table",), "diagrams": ("diagram",), "text": ("text slide", "book page")}
 
 
 def parser_test() -> pd.DataFrame:
