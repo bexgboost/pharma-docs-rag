@@ -7,4 +7,5 @@ RUN uv sync --frozen --no-install-project
 COPY . .
 # Streamlit serves static/ as files; only PDFs go there, because it serves any file
 RUN mkdir -p static && cp -r data/vidore_pharma/pdfs static/pdfs
-CMD streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
+# No file watcher: it can show visitors a "File change" notice, and no code changes on the server
+CMD streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.fileWatcherType=none
