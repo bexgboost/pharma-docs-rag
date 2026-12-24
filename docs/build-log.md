@@ -904,3 +904,25 @@ A headless browser in Tashkent opened the pages of the live app three times, on 
 | Evaluations page, complete | 3.5 s | 1.0 to 1.2 s |
 
 On the laptop, the same steps take 0.1 to 1.7 s. So most of the wait comes from Cloud Run's one CPU and the network.
+
+## 2026-12-24: The last open items
+
+Bex made these decisions:
+
+- **Parser:** the chat keeps the PDF text layer. Gemini 3 Flash is tested, not adopted (`decisions.md`, Parsing 3).
+- **Citations:** the live prompt stays. The 78% of factual sentences with a source is a known limit.
+- **Page speed:** the first visit of about 3 s is accepted.
+
+These checks closed the other items:
+
+- **The app's key:** OpenRouter shows a $2 limit that resets each day. The deploy reads the key from Secret Manager.
+- **The git history:** Bex confirms that it has no client material. A search of all commits found no API key in the common formats and no Google Cloud project ID from Bex's account.
+- **GitHub:** secret scanning and push protection are now on.
+
+The total spend is at most $64, under the $100 limit:
+
+- $49.39 on OpenRouter for the eval key, and $0.05 for the app's key.
+- $7.41 on Anthropic.
+- About $6.72 on Google Cloud for November and December. This is the whole account, so this project's part is smaller.
+
+Two boxes in `definition-of-done.md` stay open: a citation for each fact, and pages without a visible wait.

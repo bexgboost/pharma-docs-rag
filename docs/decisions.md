@@ -210,7 +210,7 @@ The history of these choices is in `build-log.md`.
 
     The combine prompt (`hybrid_15_combine`) tells the model to join facts, read charts and calculate. It is not adopted either. It scored +1.6 points on the 182 human questions and -1.6 on the 182 held-out ones.
 
-    The cited prompt (`hybrid_15_cited`) asks for a source on every sentence. The share of sentences with a source rises from 74% to 84–86% on both question sets. The pass rate changes by +1.1 points on the human questions and -3.8 on the held-out ones (both sets together: -1.4, 95% range -4.1 to 1.1). By the rule in entry 17 it is not adopted. Bex can still choose it, because it exchanges a possible small loss of correct answers for more citations.
+    The cited prompt (`hybrid_15_cited`) asks for a source on every sentence. The share of sentences with a source rises from 74% to 84–86% on both question sets. The pass rate changes by +1.1 points on the human questions and -3.8 on the held-out ones (both sets together: -1.4, 95% range -4.1 to 1.1). By the rule in entry 17 it is not adopted (Bex, 24 Dec). The README gives the share of sentences with a source as a known limit.
 
 17. **A change to the chat must also hold on the held-out questions** (Bex, 23 Dec). The 182 human questions guided every choice. So a small gain on them can be overfitting, which means that the gain does not appear on other questions.
 
@@ -313,7 +313,7 @@ The history of these choices is in `build-log.md`.
 
    We select them without reading the qrels, so the parser is not tuned to the eval questions. The checks are written before any parser runs.
 
-   **Result** (24 Dec, `evals/parser_test.py`, 91 checks that a script scores). Claude Code selected the pages and wrote the checks; Bex has not reviewed them.
+   **Result** (24 Dec, `evals/parser_test.py`, 91 checks that a script scores). Claude Code selected the pages and wrote the checks. No person reviewed them.
 
    | Parser | Checks passed | Charts | Median time per page | Full corpus |
    | --- | --- | --- | --- | --- |
@@ -326,9 +326,17 @@ The history of these choices is in `build-log.md`.
 
    All parsers read text slides without an error. The difference is in charts and diagrams. LightOnOCR gave no text for a timeline, and Docling lost the link between labels and numbers in an infographic.
 
-3. **One parser for the whole corpus, no mixing.** The winner parses all 2,313 pages. A local model runs overnight on the Mac. Gemini runs online (about $4.60 at minimal effort).
+3. **The chat keeps the PDF text layer; Gemini 3 Flash is tested, not adopted** (Bex, 24 Dec). Gemini won the 20-page test. A full parse costs about $4.60, plus a new index and about $0.85 to score it.
 
-   A vision model on the slides with Docling on the books would save hours. But it adds steps and a second parser to track.
+   We expect only a small gain, for these reasons:
+
+   - The answer model already sees the first 5 pages as images. Better text helps only the search and the other 10 pages.
+   - Haiku passes 70.3% of the human questions when it gets every correct page as an image, against 57.7% in the live chat. So better reading and search can add about 12 points at most.
+   - Most failed answers are incomplete, not false.
+
+   This is a judgement, not a measurement. No setup shows how Gemini's text changes the answers.
+
+   One parser reads the whole corpus. A second parser for the books would add steps and more to track.
 
 4. **One markdown chunk per page, the same shape for every parser.**
 
@@ -620,6 +628,4 @@ The history of these choices is in `build-log.md`.
 
 ## Not decided yet
 
-- The full parse with Gemini 3 Flash, the winner of the 20-page test (Parsing 2). It costs about $4.60, plus about $0.85 to score it. Nemotron is the alternative: 3 checks fewer and no cost, but about 31 hours on the laptop.
 - The layout inside each page.
-- The cited prompt (Approach 16).

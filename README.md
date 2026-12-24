@@ -151,7 +151,7 @@ uv run python -m evals.run naive_rag
 
 ## Cost
 
-- **To build:** about $57 for the evaluation model calls until 24 Dec 2026. This is $49.39 on OpenRouter and $7.41 on Anthropic. It does not include hosting, development tools or questions asked in the live app.
+- **To build:** about $57 for the evaluation model calls until 24 Dec 2026. This is $49.39 on OpenRouter and $7.41 on Anthropic. With Google Cloud and the live app's questions, the total is at most $64. Development tools are not included.
 - **To run:** each answer in the live chat costs about $0.0012. The daily limit for model calls is about $2.
 - **Hosting:** the app stops when nobody uses it. If one instance stays active to avoid the slow first page, it costs about $0.65 per day.
 

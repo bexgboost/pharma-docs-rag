@@ -29,7 +29,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 
 - [x] The link opens the Chat page with no login (Plan 3).
 - [x] The visitor types a question, an instruction or a keyword phrase and receives an answer (Plan 3).
-- [ ] Each fact in the answer has a citation. A citation shows the document title and the PDF page (Plan 3).
+- [ ] Each fact in the answer has a citation. A citation shows the document title and the PDF page (Plan 3). Not met: 78% of the factual sentences cite a page. Bex accepts this as a known limit (24 Dec).
 - [x] A citation shows an image of the cited page and a link that opens the PDF at that page in a new tab (Plan 3).
 - [x] A follow-up question ("and in 2019?") works, because it is rewritten into a full question before search (Plan 3).
 - [x] "How this answer was made" shows the pages found with their rank and scores, the prompt, the model, the tokens, the cost and the time (Plan 3).
@@ -53,7 +53,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] The chat shows a status line immediately, then the pages found, then the answer as it streams (Plan 3).
 - [x] "How this answer was made" shows the time of each step: guard, rewrite, search, first word, full answer (Plan 3).
 - [x] The Evaluations page and the README report the median and the 95th-percentile time to the first word and to the full answer, measured on the deployed app (Plans 3 and 4).
-- [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3).
+- [ ] Page images and the Documents and Evaluations pages open without a visible wait (Plan 3). Not met: the first visit takes about 3 seconds. Bex accepts this (24 Dec).
 - [x] The cold start is measured and recorded in the build log (Plan 3). The cold start is the time the page takes to open after the app has been idle.
 
 ## Documents page (the visitor)
@@ -66,7 +66,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 
 ### Setups and scores
 
-- [ ] The metrics table shows one setup per change: closed-book, web search, naive RAG, dataset OCR, the chosen parser, hybrid search, the re-ranker (Plans 1 and 2). Page images come later as one more setup.
+- [x] The metrics table shows one setup per change: closed-book, web search, naive RAG, dataset OCR, hybrid search, the re-ranker (Plans 1 and 2). Page images come later as one more setup. A new parser has no setup, because the chat keeps the PDF text layer (`decisions.md`, Parsing 3).
 - [x] Each setup shows these values per answer model (Plans 1 and 3):
   - judge pass rate
   - citation match
@@ -116,7 +116,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] `results/*.json` holds every eval answer, verdict, page list and score, so a reader can check any number in the table (Plans 1 and 2).
 - [x] `evals/hand_labels.csv` and `evals/added_questions.jsonl` are in the repo (Plan 1).
 - [x] The tests pass in CI on every push (Plan 1).
-- [ ] No secret, project ID or client material is anywhere in the history (Plans 1–4).
+- [x] No secret, project ID or client material is anywhere in the history (Plans 1–4).
 - [x] The repo is public (Bex decides when).
 - [x] The code is under the MIT licence (`LICENSE`). The PDFs and the labels keep their own licences, and the README says which (Plan 1).
 - [x] The repo has a `CLAUDE.md` that tells a coding agent how to work in it (Plan 1).
@@ -126,14 +126,14 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] `uv run python -m evals.run <setup>` runs one setup; `--limit 5` runs the smoke test (Plan 1).
 - [x] A stopped run resumes with the same command and runs only unfinished and failed pairs again. If the settings changed, the run refuses to resume (Plan 1).
 - [x] Every failed call is recorded as `error`, never as a pass or a fail (Plan 1).
-- [ ] The parser test, the full parse and the index build each run with one command (Plans 1 and 2).
+- [x] The parser test, the full parse and the index build each run with one command (Plans 1 and 2).
 
 ## Running it (Bex)
 
 - [x] A push to `main` runs the tests, builds the image and deploys to Cloud Run, with no stored key (Plan 1).
-- [ ] The app's OpenRouter key comes from Secret Manager and has a daily limit of about $2 (Plan 3).
+- [x] The app's OpenRouter key comes from Secret Manager and has a daily limit of about $2 (Plan 3).
 - [x] Cloud Run has these settings (Plan 1):
   - It scales to zero, except on the days when Bex chooses to keep one instance active.
   - It runs at most 2 instances.
   - It has session affinity and a 1-hour timeout.
-- [ ] The total spend stays under $100, and the build log records it (Plans 1–4).
+- [x] The total spend stays under $100, and the build log records it (Plans 1–4).
