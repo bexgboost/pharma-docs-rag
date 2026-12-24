@@ -1,7 +1,7 @@
 """judge(question, gold, answer) → pass or fail against the gold answer.
 
-Hand-label check: `python -m evals.judge sample <setup> [<setup> ...]` writes evals/hand_labels.csv;
-Bex fills the `label` column with pass or fail; `python -m evals.judge agree` prints the two agreement numbers.
+Reference-label check: `python -m evals.judge sample <setup> [<setup> ...]` fills evals/hand_labels.csv up to 100 rows and keeps the rows it has;
+a stronger model fills the `label` column with pass or fail (decisions.md, Models 3); `python -m evals.judge agree` prints the two agreement numbers.
 """
 import csv
 import json
@@ -45,16 +45,19 @@ def _items(setup):
     return json.loads((RESULTS / f"{setup}.json").read_text())["items"]
 
 
-def sample(setups, n=30):
-    """A random sample of judged answers, so Bex's labels show the real mix. The file shows no verdict."""
-    judged = [(r, k, i) for r in setups for k, i in _items(r).items() if i["verdict"] in ("pass", "fail")]
-    pick = random.Random(0).sample(judged, min(n, len(judged)))
+def sample(setups, n=100):
+    """A random sample of judged answers, so the labels show the real mix. The file shows no verdict. Rows it already has stay as they are."""
+    old = list(csv.reader(LABELS.open()))[1:] if LABELS.exists() else []
+    have = {(row[0], row[1]) for row in old}
+    judged = [(r, k, i) for r in setups for k, i in _items(r).items() if i["verdict"] in ("pass", "fail") and (r, k) not in have]
+    pick = random.Random(0).sample(judged, min(max(0, n - len(old)), len(judged)))
     with LABELS.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["setup", "key", "question", "gold", "answer", "label"])
+        w.writerows(old)
         for r, k, i in pick:
             w.writerow([r, k, i["question"], i["gold"], i["answer"], ""])
-    print(f"wrote {len(pick)} rows to {LABELS}")
+    print(f"added {len(pick)} rows to {LABELS}, now {len(old) + len(pick)}")
 
 
 def _wilson(k, n, z=1.96):
