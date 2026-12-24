@@ -1,6 +1,7 @@
 import pytest
 
 from evals import faithfulness as fa
+from evals.run import MODELS
 from rag import llm
 
 
@@ -49,7 +50,7 @@ def test_planted_errors():
 
 
 def test_summary_per_model():
-    m = fa.MODELS[0]
+    m = MODELS[0]
     sup, none = {"label": "supported", "cites": [1]}, {"label": "no_claim", "cites": []}
     out = {"items": {
         f"1|{m}": {"faithful": True, "cost": 0.004, "error": None, "sentences": [none, sup]},

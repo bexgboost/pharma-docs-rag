@@ -6,6 +6,7 @@ python -m evals.faithfulness twice <setup>             50 answers labelled again
 python -m evals.faithfulness sample <setup>            about 50 sentences for Bex to label blind; then `agree`
 """
 import argparse
+import base64
 import concurrent.futures as cf
 import csv
 import functools
@@ -16,8 +17,10 @@ import threading
 from pathlib import Path
 
 from evals import judge as jd
-from evals.run import MODELS, RESULTS, SETUPS
+from evals.run import RESULTS, SETUPS, models
+from rag import answer as ans
 from rag import llm
+from rag.parse import page_image
 
 VERSION = 2  # bump on any prompt change; a changed version refuses to resume
 HAND = Path("evals/faithfulness_labels.csv")
@@ -62,12 +65,16 @@ def split(answer: str) -> list[dict]:
     return sents
 
 
-def label(question, sources, sents):
-    """One judge call per answer. Returns (sentences with label and quote, cost)."""
+def label(question, sources, sents, images=()):
+    """One judge call per answer. Returns (sentences with label and quote, cost). `images`: JPEGs of the first sources, for a setup that shows them to the model."""
     pages = "\n\n".join(f"[Source {i}]\n{p}" for i, p in enumerate(sources, 1))
     lines = "\n".join(f"{i}. {s['text']} [cites: {', '.join(map(str, s['cites'])) or 'none'}]" for i, s in enumerate(sents, 1))
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"Question: {question}\n\n{pages}\n\nAnswer sentences:\n{lines}"}]
+    content = f"Question: {question}\n\n{pages}\n\nAnswer sentences:\n{lines}"
+    if images:  # a chart value can be in the image only
+        content = [part for i, jpeg in enumerate(images, 1) for part in (
+            {"type": "text", "text": f"Image of Source {i}:"},
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(jpeg).decode()}"}})] + [{"type": "text", "text": content}]
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
     reply, meta, _ = llm.call(jd.JUDGE, messages, schema=SCHEMA, effort=jd.JUDGE_EFFORT)  # the same output limit as the judge
     ns = sorted(x["n"] for x in reply["sentences"])
     if ns != list(range(1, len(sents) + 1)):
@@ -87,7 +94,7 @@ def _share(n, d):
 def summarize(out):
     """Per model: the answer score, plus two sentence shares that split its failures: a missing citation, or a cited page that does not support the sentence."""
     s = {}
-    for m in MODELS:
+    for m in models(out.get("setup")):
         its = [v for k, v in out["items"].items() if k.endswith("|" + m)]
         ok = [v for v in its if not v.get("error")]
         claims = [x for v in ok for x in v["sentences"] if x["label"] != "no_claim"]
@@ -106,8 +113,14 @@ def _pages(parser):
 
 
 def _sources(res, item):
-    """The 5 pages the answer model saw, in Source order."""
+    """The pages the answer model saw, in Source order."""
     return [_pages(SETUPS[res["setup"]]["parser"])[tuple(p)] for p in item["pages"]]
+
+
+def _images(res, item):
+    """The pages the answer model saw as images: every page, only the first ones, or none. In full size, so the judge can check a small label."""
+    shown = {"image": len(item["pages"]), "image_and_text": ans.PICTURES}.get(SETUPS[res["setup"]].get("pages"), 0)
+    return [page_image(d, p, ans.IMAGE_WIDTH) for d, p in item["pages"][:shown]]
 
 
 def _load(name):
@@ -132,7 +145,7 @@ def run(name, limit=None):
     def one(k):
         i = res["items"][k]
         try:
-            sents, cost = label(i["question"], _sources(res, i), split(i["answer"]))
+            sents, cost = label(i["question"], _sources(res, i), split(i["answer"]), _images(res, i))
             rec = {"answer": i["answer"], "sentences": sents, "faithful": faithful(sents), "cost": cost, "error": None}
         except llm.CallError as e:
             rec = {"error": str(e)}
@@ -165,7 +178,7 @@ def mutate(s, kind, n_sources):
 def _relabel(res, k, sents):
     i = res["items"][k]
     try:
-        return label(i["question"], _sources(res, i), [{"text": s["text"], "cites": s["cites"]} for s in sents])[0]
+        return label(i["question"], _sources(res, i), [{"text": s["text"], "cites": s["cites"]} for s in sents], _images(res, i))[0]
     except llm.CallError as e:
         print(f"{k}: {e}")
         return None
