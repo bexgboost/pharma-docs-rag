@@ -19,7 +19,7 @@ def fake_ask(question, history, model, on_rewritten=None, on_pages=None, on_answ
         on_rewritten(question + " (full)")
     on_pages([HIT])
     on_answer("Approved in 2015 (Source 1).")
-    return {"question": question, "search_question": question, "model": model, "hits": [HIT], "rewrite_cost": None, "error": None,
+    return {"question": question, "search_question": question, "model": model, "hits": [HIT], "rewrite_cost": None, "guard": "on_topic", "guard_cost": 0.0001, "error": None,
             "times": {"search": 0.3, "first_word": 1.0, "full_answer": 1.5},
             "result": {"answer": "Approved in 2015 (Source 1).", "refused": False, "cited": [["AAMkeynoteChoe2021", 1]],
                        "tokens": 900, "cost": 0.001, "prompt": [{"role": "user", "content": "x"}]}}
@@ -100,3 +100,19 @@ def test_about_credits_the_books():
     at = page("about").run()
     assert not at.exception
     assert any("10.1007/978-3-030-27874-8" in m.value for m in at.markdown)
+
+
+def test_a_blocked_question_shows_the_message_and_does_not_reach_the_history(monkeypatch):
+    seen = []
+
+    def block(question, history, model, **kw):
+        seen.append(history)
+        return {"question": question, "search_question": question, "model": model, "hits": [], "rewrite_cost": None, "guard": "off_topic",
+                "guard_cost": 0.0001, "error": None, "times": {"guard": 0.4}, "result": None}
+
+    monkeypatch.setattr(chat, "ask", block)
+    at = page("chat").run()
+    at.chat_input[0].set_value("Best pizza?").run()
+    assert not at.exception and at.info[0].value == chat.BLOCKED_MESSAGE
+    at.chat_input[0].set_value("And pasta?").run()  # the first turn is drawn again from the session
+    assert not at.exception and seen == [[], []]

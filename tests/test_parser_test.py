@@ -34,6 +34,7 @@ def test_a_row_keeps_its_cells_together():
     assert pt.passes("| Dermatologic Surgery | 9 (3–20) | 4 | 1 | 5 |", c)
     assert pt.passes("<tr><td>Dermatologic Surgery</td><td>9 (3-20)</td><td>4</td><td>1</td><td>5</td></tr>", c)
     assert not pt.passes("Partial Mastectomy\nDermatologic Surgery\n21 (0-50)\n9 (3-20)\n3\n4", c)  # column by column
+    assert pt.passes("| RARE (N=113) | 19% |", {"row": ["RARE (N = 113)", "19%"]})
     assert pt.passes("Nov 23rd\nREGEN-COV", {"row": ["Nov 23", "REGEN-COV"]})
     assert not pt.passes("Boxed Warnings | 251 | 28 | 51", {"row": ["Boxed Warnings", "25", "28", "51"]})
 

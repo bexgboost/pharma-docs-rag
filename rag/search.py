@@ -15,11 +15,12 @@ def _table(name):
     return lancedb.connect(index.INDEX_DIR).open_table(name)  # one table object is safe across threads
 
 
-def search(question, table, mode="vector", rerank=False, n=10):
+def search(question, table, mode="vector", rerank=False, n=10, vector=None):
+    """`vector`: the embedding of the question, when the caller already has it."""
     if mode == "keyword":  # no embedding call
         q = _table(table).search(question, query_type="fts")
     elif mode in ("vector", "hybrid"):
-        qv = np.asarray(llm.embed([question])[0], dtype=np.float32)
+        qv = np.asarray(vector if vector is not None else llm.embed([question])[0], dtype=np.float32)
         q = _table(table).search(qv) if mode == "vector" else (
             _table(table).search(query_type="hybrid").vector(qv).text(question).rerank(RRFReranker(K=60, return_score="all")))
         q = q.distance_type("cosine")

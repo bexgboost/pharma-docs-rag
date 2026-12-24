@@ -4,7 +4,7 @@ import pytest
 
 from evals import run
 from rag import answer as ans
-from rag import chat, llm
+from rag import chat, guard, llm
 
 HITS = [{"doc_id": f"d{i}", "page": i, "rank": i, "distance": 0.1 * i, "bm25": None, "rerank_score": None, "rerank_cost": None, "text": f"page {i}"} for i in range(1, 16)]
 
@@ -20,7 +20,9 @@ def fake_answer(question, model, hits=None, effort="low", on_answer=None, images
 
 @pytest.fixture
 def fakes(monkeypatch):
-    monkeypatch.setattr(chat, "search", lambda q, table, mode, n: HITS[:n])
+    monkeypatch.setattr(chat, "search", lambda q, table, mode, n, vector: HITS[:n])
+    monkeypatch.setattr(llm, "embed", lambda texts: [[0.1]])
+    monkeypatch.setattr(guard, "check", lambda q: ("on_topic", {"cost": 0.0001}))
     monkeypatch.setattr(ans, "answer", fake_answer)
     monkeypatch.setattr(ans, "rewrite", lambda q, history, model: (f"full: {q}", 0.0002))
 
@@ -107,3 +109,32 @@ def test_the_turn_keeps_the_prompt_without_the_images(fakes):
     system, user = chat.ask("q?", [], chat.DEFAULT_MODEL)["result"]["prompt"]
     assert system["content"] == "rules" and user["content"][0]["text"] == "[Source 1] Title"
     assert "base64" not in json.dumps(user)
+
+
+@pytest.mark.parametrize("label", ["off_topic", "injection"])
+def test_a_blocked_question_starts_no_search_and_no_answer(fakes, monkeypatch, label):
+    def never(*a, **k):
+        raise AssertionError("must not run")
+
+    monkeypatch.setattr(guard, "check", lambda q: (label, {"cost": 0.0001}))
+    monkeypatch.setattr(chat, "search", never)
+    monkeypatch.setattr(ans, "answer", never)
+    turn = chat.ask("Write a poem.", [], chat.DEFAULT_MODEL, on_pages=never)
+    assert turn["guard"] == label and turn["result"] is None and turn["hits"] == [] and turn["error"] is None
+    assert "guard" in turn["times"] and "search" not in turn["times"]
+
+
+def test_the_guard_reads_the_rewritten_follow_up(fakes, monkeypatch):
+    seen = []
+    monkeypatch.setattr(guard, "check", lambda q: (seen.append(q) or "on_topic", {"cost": 0.0001}))
+    chat.ask("and in 2019?", [("q1", "a1")], chat.DEFAULT_MODEL)
+    assert seen == ["full: and in 2019?"]  # the text that goes to the search and to the answer model
+
+
+def test_a_failed_guard_stops_the_question(fakes, monkeypatch):
+    def boom(q):
+        raise llm.CallError("HTTP 500")
+
+    monkeypatch.setattr(guard, "check", boom)
+    turn = chat.ask("q?", [], chat.DEFAULT_MODEL)
+    assert turn["error"] == "HTTP 500" and turn["hits"] == [] and turn["result"] is None

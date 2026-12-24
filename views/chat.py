@@ -58,7 +58,7 @@ def how(turn):
                        "document": dataset.doc_titles()[h["doc_id"]]} for n, h in enumerate(turn["hits"], 1)], hide_index=True,
                      placeholder="–",  # a page that only one of the two searches found has one score
                      column_config={c: st.column_config.NumberColumn(format="%.3f") for c in ("cosine distance", "keyword score")})
-        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0)
+        cost = (r["cost"] or 0) + (turn["rewrite_cost"] or 0) + (turn["guard_cost"] or 0)
         st.caption(f"**Model:** {short(turn['model'])} · **tokens:** {r['tokens']} · **cost:** \\${cost:.4f}")
         st.caption(" · ".join(f"**{k.replace('_', ' ')}:** {v:.2f} s" for k, v in t.items()))
         st.json(r["prompt"], expanded=False)
@@ -69,9 +69,16 @@ def found_lines(hits, box=st):
         box.markdown(f"{n}. {dataset.doc_titles()[h['doc_id']]}, PDF page {h['page']}")
 
 
+def blocked(turn):
+    return not turn["error"] and turn["guard"] != "on_topic"
+
+
 def folded_steps(turn):
     """The steps of a finished turn, folded into one line; a click opens them."""
     t = turn["times"]
+    if blocked(turn):
+        st.status(f"Checked the question in {t['guard']:.1f} s · no search", state="complete", type="compact")
+        return
     if turn["error"]:
         st.status("Stopped", state="error", type="compact")
         return
@@ -86,6 +93,9 @@ def folded_steps(turn):
 def answer_part(i, turn):
     if turn["error"]:
         st.warning(chat.FAILED_MESSAGE)
+        return
+    if blocked(turn):
+        st.info(chat.BLOCKED_MESSAGE)
         return
     r = turn["result"]
     if r["refused"]:
@@ -109,7 +119,7 @@ def draw(i, turn):
 def ask_live(question, model):
     """One turn. One status line names the step now running; its body lists the steps done; the answer streams below.
     When the turn ends, the status folds into the same line that draw() shows, so the next rerun changes nothing."""
-    history = [(t["question"], t["result"]["answer"]) for t in st.session_state.turns if not t["error"]]
+    history = [(t["question"], t["result"]["answer"]) for t in st.session_state.turns if t["result"] and not t["error"]]
     with st.chat_message("assistant", avatar=AVATARS["assistant"]):
         status = st.status("Rewriting your follow-up…" if history else f"Searching {N_DOCS} documents…", type="compact")
         body = st.empty()  # the answer streams here; until then the status line is the only progress sign
@@ -139,6 +149,8 @@ def ask_live(question, model):
         t = turn["times"]
         if turn["error"]:
             status.update(label="Stopped", state="error")
+        elif blocked(turn):
+            status.update(label=f"Checked the question in {t['guard']:.1f} s · no search", state="complete")
         else:
             status.update(label=f"Answered in {t['full_answer']:.1f} s · {len(turn['hits'])} pages read", state="complete")
             status.markdown(f"The first answer word came after {t['first_word']:.1f} s.")
