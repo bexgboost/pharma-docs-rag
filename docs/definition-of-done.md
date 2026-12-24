@@ -102,7 +102,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
   - Answers are not fully repeatable.
   - Some gold answers are wrong.
   - The judge makes errors.
-- [ ] It links to the GitHub repo (Plan 3).
+- [x] It links to the GitHub repo (Plan 3).
 
 ## The repo (the reader)
 
@@ -117,7 +117,7 @@ Everything else below can be finished after 6 Nov. If the work is late, the hybr
 - [x] `evals/hand_labels.csv` and `evals/added_questions.jsonl` are in the repo (Plan 1).
 - [x] The tests pass in CI on every push (Plan 1).
 - [ ] No secret, project ID or client material is anywhere in the history (Plans 1–4).
-- [ ] The repo is public (Bex decides when).
+- [x] The repo is public (Bex decides when).
 - [x] The code is under the MIT licence (`LICENSE`). The PDFs and the labels keep their own licences, and the README says which (Plan 1).
 - [x] The repo has a `CLAUDE.md` that tells a coding agent how to work in it (Plan 1).
 

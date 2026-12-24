@@ -5,6 +5,8 @@ st.title("About", anchor=False)
 st.markdown("""
 This demo answers questions about 50 FDA presentations and 2 open-access books. It is a portfolio project, built and measured like a production system. It is not production experience with real users.
 
+The code, the reason for each choice and the eval results are [on GitHub](https://github.com/bexgboost/pharma-docs-rag).
+
 ## How it works
 
 1. **Parse.** The text layer of each PDF page becomes one chunk. Its first line gives the document title, the PDF page and the slide title.

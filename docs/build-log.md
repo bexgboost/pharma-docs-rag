@@ -828,3 +828,9 @@ The spend on evaluation model calls until now is $53.21:
 - $7.41 on Anthropic, for the two Claude Sonnet 5.6 runs.
 
 This does not include hosting or the app's own key.
+
+## 2026-12-24: The repo becomes public
+
+The About page now links to the GitHub repo.
+
+A public repo also has public deploy logs. The old logs showed the Google Cloud project ID, because GitHub does not hide variables. The project ID, the deploy account and the sign-in provider are now GitHub Actions secrets, which GitHub hides in the logs. The Docker build record, a file that anyone can download from a run, also held the project ID, so the deploy no longer uploads it. We deleted the old deploy run and checked the new log before the repo became public.

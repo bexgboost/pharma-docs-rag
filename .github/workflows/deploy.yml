@@ -6,7 +6,8 @@ permissions:
   contents: read
   id-token: write
 env:
-  IMAGE: ${{ vars.REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT }}/pharma-docs-rag/app:${{ github.sha }}
+  IMAGE: ${{ vars.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/pharma-docs-rag/app:${{ github.sha }}
+  DOCKER_BUILD_RECORD_UPLOAD: false  # the build record holds the project ID, and anyone can download it
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -16,8 +17,8 @@ jobs:
       - run: uv run pytest -q
       - uses: google-github-actions/auth@v3
         with:
-          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
-          service_account: ${{ vars.DEPLOY_SA }}
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.DEPLOY_SA }}
       - uses: google-github-actions/setup-gcloud@v3
       - run: gcloud auth configure-docker ${{ vars.REGION }}-docker.pkg.dev --quiet
       - uses: docker/setup-buildx-action@v4
@@ -30,7 +31,7 @@ jobs:
         with:
           service: pharma-docs-rag
           region: ${{ vars.REGION }}
-          project_id: ${{ vars.GCP_PROJECT }}
+          project_id: ${{ secrets.GCP_PROJECT }}
           image: ${{ env.IMAGE }}
           # the app's own key, with its daily limit; the eval key never leaves the laptop
-          flags: --session-affinity --timeout=3600 --max-instances=2 --allow-unauthenticated --set-secrets=OPENROUTER_API_KEY=openrouter-app-key:latest --service-account=app-runtime@${{ vars.GCP_PROJECT }}.iam.gserviceaccount.com --memory=2Gi
+          flags: --session-affinity --timeout=3600 --max-instances=2 --allow-unauthenticated --set-secrets=OPENROUTER_API_KEY=openrouter-app-key:latest --service-account=app-runtime@${{ secrets.GCP_PROJECT }}.iam.gserviceaccount.com --memory=2Gi

@@ -424,6 +424,8 @@ The history of these choices is in `build-log.md`.
 
    GitHub signs in to Google Cloud through Workload Identity Federation, configured with the `gcloud` CLI. So no service-account key is stored anywhere.
 
+   The project ID, the deploy account and the sign-in provider are GitHub Actions secrets, not variables. The deploy logs are public, and GitHub hides only secrets in them.
+
    The app's own OpenRouter key, with its daily limit, is in Google Secret Manager, never in the image or the repo. The app runs as its own service account, which can read only that secret.
 
 8. **Answers stream word by word** in the chat, and the answer stays strict JSON (`answer`, `cited_sources`, `refused`).
