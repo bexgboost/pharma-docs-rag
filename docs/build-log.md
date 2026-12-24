@@ -879,3 +879,28 @@ The 5-answer smoke run estimated $1.96. The real cost per answer was higher, so 
 | Sentences with a source, held-out questions | 75% | 86% |
 
 The chat does not use it, because the pass rate falls on the held-out questions.
+
+## 2026-12-24: The 20-page parser test
+
+The 20 pages and 91 checks were committed before any vision model ran (`evals/parser_checks.jsonl`). The results are in `decisions.md`, Parsing 2. The Gemini run cost $0.04.
+
+What failed and what fixed it:
+
+- **Docling:** its default text recognition (RapidOCR) could not load its model file. The test uses the text recognition of macOS instead.
+- **Nemotron:** in bfloat16 on the CPU it used one core and took about 7 minutes per page. In float32 it takes a median of 27 s. So a full run takes about 31 hours, not the 160 to 250 hours that we estimated on 29 and 30 Oct.
+- **The scorer:** it first failed "N = 113" when a parser wrote "N=113". It now ignores spaces.
+
+One local model ran at a time. The lowest free memory was 39%.
+
+## 2026-12-24: Page speed on the live app
+
+A headless browser in Tashkent opened the pages of the live app three times, on the version before the guard:
+
+| Step | First visit | Later visits |
+| --- | --- | --- |
+| Documents page with its first image | 2.8 s | 0.4 to 1.1 s |
+| Another page image | 1.1 s | 0.5 to 1.0 s |
+| Evaluations page, top | 2.5 s | 0.5 to 0.8 s |
+| Evaluations page, complete | 3.5 s | 1.0 to 1.2 s |
+
+On the laptop, the same steps take 0.1 to 1.7 s. So most of the wait comes from Cloud Run's one CPU and the network.

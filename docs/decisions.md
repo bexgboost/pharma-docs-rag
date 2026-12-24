@@ -313,6 +313,19 @@ The history of these choices is in `build-log.md`.
 
    We select them without reading the qrels, so the parser is not tuned to the eval questions. The checks are written before any parser runs.
 
+   **Result** (24 Dec, `evals/parser_test.py`, 91 checks that a script scores). Claude Code selected the pages and wrote the checks; Bex has not reviewed them.
+
+   | Parser | Checks passed | Charts | Median time per page | Full corpus |
+   | --- | --- | --- | --- | --- |
+   | Gemini 3 Flash | 91 | 39/39 | 4.3 s | about $4.60 |
+   | Nemotron-3.5-Parse, on the CPU | 88 | 38/39 | 27 s | about 31 hours, no cost |
+   | LightOnOCR-3-0.8B | 80 | 34/39 | 6.9 s | about 5 hours, no cost |
+   | Docling with Granite Vision 4.1 | 74 | 29/39 | 2.0 s | about 1.5 hours, no cost |
+   | Dataset OCR | 49 | 8/39 | not timed | already in the repo |
+   | PDF text layer, the live chat | 46 | 6/39 | not timed | already in the repo |
+
+   All parsers read text slides without an error. The difference is in charts and diagrams. LightOnOCR gave no text for a timeline, and Docling lost the link between labels and numbers in an infographic.
+
 3. **One parser for the whole corpus, no mixing.** The winner parses all 2,313 pages. A local model runs overnight on the Mac. Gemini runs online (about $4.60 at minimal effort).
 
    A vision model on the slides with Docling on the books would save hours. But it adds steps and a second parser to track.
@@ -607,6 +620,6 @@ The history of these choices is in `build-log.md`.
 
 ## Not decided yet
 
-- The full parse with Gemini 3 Flash, the winner of the 20-page test (Parsing 2). It costs about $4.10, plus about $0.85 to score it.
+- The full parse with Gemini 3 Flash, the winner of the 20-page test (Parsing 2). It costs about $4.60, plus about $0.85 to score it. Nemotron is the alternative: 3 checks fewer and no cost, but about 31 hours on the laptop.
 - The layout inside each page.
 - The cited prompt (Approach 16).

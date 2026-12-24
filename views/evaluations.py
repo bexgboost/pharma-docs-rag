@@ -171,7 +171,7 @@ The first version blocked 14 tuning questions by mistake, so its description of 
 
 st.subheader("Which parser reads the pages best", anchor=False)
 parsers = report.parser_test()
-st.dataframe(parsers, hide_index=True, height="content",
+st.dataframe(parsers, hide_index=True, height="content", placeholder="–",
              column_config={"passed": st.column_config.NumberColumn("passed, of 91"), "seconds per page": st.column_config.NumberColumn("s/page", format="%.1f"),
                             "cost per page ($)": st.column_config.NumberColumn("$/page", format="%.4f")})
 st.markdown("A parser turns a PDF page into text. Each one read the same 20 pages, and a script scored the text with 91 fixed checks, for example \"the 2018 bar of the biologic series is 1,804\". "

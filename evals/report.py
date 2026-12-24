@@ -73,7 +73,8 @@ def parser_test() -> pd.DataFrame:
         s = p["summary"]
         if s["pages"] == 20:
             rows.append({"parser": PARSERS[name], "passed": s["passed"], **{k: "/".join(str(sum(s["by_kind"][x][n] for x in xs)) for n in (0, 1)) for k, xs in PAGE_KINDS.items()},
-                         "seconds per page": s["seconds_per_page"], "cost per page ($)": s["cost_per_page"]})
+                         "seconds per page": s["seconds_per_page"] or None,  # 0: a saved parse that the test did not time
+                         "cost per page ($)": s["cost_per_page"] if s["seconds_per_page"] else None})
     return pd.DataFrame(rows).sort_values("passed", ascending=False, ignore_index=True)
 
 

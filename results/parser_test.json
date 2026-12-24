@@ -1341,30 +1341,6 @@
  },
  "nemotron": {
   "pages": {
-   "FinalFDACMSSummit1_10_18KSCorrected|17": {
-    "text": "## **Development Phase Work Continued to**\n**Grow in 2018**\n\nFDA\n\n<chart type=\"stacked_bar\">\nlegend[color]: items=Drug INDs ; Biologic INDs\nbind: Drug INDs ;  ; y\nbind: Biologic INDs ;  ; y\nnote: Data are from the PDUFA Workload Adjuster and represent a 12 month period of July 1st - June 30th\n\n| Year | Drug INDs | Biologic INDs |\n| --- | --- | --- |\n| 2004 | 3773 | 588 |\n| 2005 | 4023 | 586 |\n| 2006 | 4281 | 695 |\n| 2007 | 4516 | 672 |\n| 2008 | 4808 | 713 |\n| 2009 | 5002 | 726 |\n| 2010 | 5026 | 732 |\n| 2011 | 5067 | 808 |\n| 2012 | 5278 | 824 |\n| 2013 | 5258 | 879 |\n| 2014 | 5186 | 1218 |\n| 2015 | 5412 | 1367 |\n| 2016 | 5261 | 1480 |\n| 2017 | 5358 | 1662 |\n| 2018 | 5397 | 1804 |\n</chart>\n\nData are from the PDUFA Workload Adjuster and represent a 12 month period of July 1st - June 30th\n\n17",
-    "seconds": 441.53,
-    "cost": 0.0,
-    "passed": [
-     true,
-     true,
-     true,
-     true,
-     true
-    ]
-   },
-   "FDA_Office_of_Generic_Drugs_OGD_Keynote_Address_GDUFA_Past_Present_and_Future|27": {
-    "text": "FDA\n\n# **Outstanding Challenge:**\n**Multiple Review Cycles**\n\nChart 20. First Cycle Approval Rate Cyber PDFA\nCDER NME NDAs/PI As First Action Approval Rate\nFirst Action Approval Rate\n\n<chart type=\"bar\">\naxis[x]: Fiscal Year of Receipt\naxis[y]: First Cycle Approvals\nbind: First Cycle Approvals ;  ; y\nannotation: callout ; label=Lesson Learned from PDUFA: If submission is “right the first time,” FDA can approve in the first cycle.\n\n| Fiscal Year of Receipt | First Cycle Approvals |\n| --- | --- |\n| 1993 | 36% |\n| 1994 | 23% |\n| 1995 | 30% |\n| 1996 | 50% |\n| 1997 | 35% |\n| 1998 | 25% |\n| 1999 | 54% |\n| 2000 | 31% |\n| 2001 | 25% |\n| 2002 | 50% |\n| 2003 | 48% |\n| 2004 | 42% |\n| 2005 | 45% |\n| 2006 | 52% |\n| 2007 | 52% |\n| 2008 | 46% |\n| 2009 | 43% |\n| 2010 | 56% |\n| 2011 | 70% |\n| 2012 | 72% |\n| 2013 | 78% |\n| 2014 | 89% |\n| 2015* | 95% |\n</chart>\n\n27",
-    "seconds": 424.92,
-    "cost": 0.0,
-    "passed": [
-     true,
-     true,
-     true,
-     true,
-     true
-    ]
-   },
    "global_pharmaceutical_quality_summit|2": {
     "text": "## **Quality Issues Lead to Drug Shortages**\n\n& HUMAN SERVICES - USA\nDEPARTMENT OF\n\n<chart type=\"horizontal_bar\">\nbind: Value ;  ; x\nnote: Most drugs in shortage were experiencing supply disruptions, specifically quality issues.\nsource: Internal FDA Data\n\n<table><caption>Percentage of Drugs Newly in Shortage by Reason, Calendar Years 2013-2017</caption><thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><td>Quality Issues</td><td>62%</td></tr><tr><td>Unknown</td><td>18%</td></tr><tr><td>Increase in Demand</td><td>12%</td></tr><tr><td>Natural Disaster</td><td>5%</td></tr><tr><td>Production Discontinuation</td><td>3%</td></tr></tbody></table>\n</chart>",
     "seconds": 17.1,
@@ -1446,12 +1422,161 @@
      true,
      true
     ]
+   },
+   "Presentation_CDER_2016_Update_for_Rare_Diseases|11": {
+    "text": "FDA\n\n## Expedited Clinical Development Programs\n\nCDER NME approvals 2008-2016\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">EXPEDITED PROGRAMS</th><th colspan=\"1\" rowspan=\"1\">Breakthrough N=30</th><th colspan=\"1\" rowspan=\"1\">Fast Track N=105</th><th colspan=\"1\" rowspan=\"1\">Priority N=146</th><th colspan=\"1\" rowspan=\"1\">Accelerated Approval N=34</th></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>RARE (N = 113)</b></td><td colspan=\"1\" rowspan=\"1\"><b>19%</b></td><td colspan=\"1\" rowspan=\"1\"><b>55%</b></td><td colspan=\"1\" rowspan=\"1\"><b>77%</b></td><td colspan=\"1\" rowspan=\"1\"><b>27%</b></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>Oncology</b></td><td colspan=\"1\" rowspan=\"1\"><b>28%</b></td><td colspan=\"1\" rowspan=\"1\"><b>58%</b></td><td colspan=\"1\" rowspan=\"1\"><b>84%</b></td><td colspan=\"1\" rowspan=\"1\"><b>48%</b></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>Non-Oncology</b></td><td colspan=\"1\" rowspan=\"1\"><b>13%</b></td><td colspan=\"1\" rowspan=\"1\"><b>52%</b></td><td colspan=\"1\" rowspan=\"1\"><b>71%</b></td><td colspan=\"1\" rowspan=\"1\"><b>11%</b></td></tr><tr><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td><td colspan=\"1\" rowspan=\"1\"></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>NON-RARE (N = 195)</b></td><td colspan=\"1\" rowspan=\"1\"><b>4%</b></td><td colspan=\"1\" rowspan=\"1\"><b>22%</b></td><td colspan=\"1\" rowspan=\"1\"><b>30%</b></td><td colspan=\"1\" rowspan=\"1\"><b>2%</b></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>Oncology</b></td><td colspan=\"1\" rowspan=\"1\"><b>11%</b></td><td colspan=\"1\" rowspan=\"1\"><b>42%</b></td><td colspan=\"1\" rowspan=\"1\"><b>68%</b></td><td colspan=\"1\" rowspan=\"1\"><b>11%</b></td></tr><tr><td colspan=\"1\" rowspan=\"1\"><b>Non-Oncology</b></td><td colspan=\"1\" rowspan=\"1\"><b>3%</b></td><td colspan=\"1\" rowspan=\"1\"><b>20%</b></td><td colspan=\"1\" rowspan=\"1\"><b>26%</b></td><td colspan=\"1\" rowspan=\"1\"><b>1%</b></td></tr></table>\n\n11",
+    "seconds": 26.36,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "CDER_Office_of_Surveillance_and_Epidemiology_2018_Update|5": {
+    "text": "## **Results**\n\nFDA\n\n## **Total: 278 Drugs**\n\n<chart type=\"stacked_bar\">\nbind: Drugs ;  ; y\nbind: Label Updates ;  ; y\nbind: Safety Issues ;  ; y\nsource: Source: Pinnow et al. Clin Pharmacol Ther 2017 Dec 20 doi: 10.1002/cpt.994 [Epub ahead of print]\n\n| Category | Drugs | Label Updates | Safety Issues |\n| --- | --- | --- | --- |\n| Total (Any of the 5 sections of the label) | 278 | 703 | 2505 |\n| Boxed Warnings | 25 | 28 | 51 |\n| Warnings & Precautions | 165 | 388 | 842 |\n| Contraindications | 71 | 92 | 123 |\n| Adverse Reactions | 160 | 441 | 1635 |\n| Drug Interactions | 47 | 78 | 108 |\n</chart>\n\nSource: Pinnow et al. _Clin Pharmacol Ther_ 2017 Dec 20 doi: 10.1002/cpt.994 [Epub ahead of print]\n\n5",
+    "seconds": 25.12,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "NASEUAworkshop21_PCavazzoni_forposting|8": {
+    "text": "<chart type=\"other\">\nsource: CRRT - Continuous Renal Replacement Therapy\n\n<table><caption>Timeline of Major EUA Actions</caption><thead><tr><th scope=\"col\">column_1</th><th scope=\"col\">column_2</th></tr></thead><tbody><tr><td>May 8th</td><td>Fresenius Kabi Propoven 2% Emulsion</td></tr><tr><td>Nov 9th</td><td>Bamlanivimab</td></tr><tr><td>Apr 16th</td><td>Bamlanivimab</td></tr><tr><td>July 28th</td><td>Baricitinib (alone)</td></tr><tr><td>May 1st</td><td>Remdesivir</td></tr><tr><td>Aug 28th</td><td>Remdesivir</td></tr><tr><td>Oct 22nd</td><td>Veklury (Remdesivir)</td></tr><tr><td>Mar 12th</td><td>Propofol-Lipuro</td></tr><tr><td>July 30th</td><td>REGEN-COV</td></tr></tbody></table>\n</chart>",
+    "seconds": 25.22,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "Update_Biosimilar_Program_in_the_US|4": {
+    "text": "# **Development of Future Guidance**\n\nFDA\n\n FDA has committed to publish draft, revised draft, or final guidance describing the\nfollowing:\n\n- _Statistical Approaches to Evaluate Analytical Similarity (draft guidance published September 2017;_\n_revised draft or final guidance by 5/21/19)_\n\n- _Considerations in Demonstrating Interchangeability With a Reference Product (draft_\n_guidance published January 2017; revised draft or final guidance by 5/19/19)_\n\n- _Labeling for Biosimilar Biological Products_ (draft guidance published March 2016; revised draft or final\nguidance by 5/31/19)\n\n- _Formal Meetings Between the FDA and Biosimilar Biological Product Sponsors or_\n_Applicants_ (final guidance published November 2015; revised draft by 9/30/18)\n\n- _Good Review Management Practices_ (revised draft by 9/30/18)\n\n- Processes and further considerations related to post-approval manufacturing\nchanges for biosimilar biological products (draft guidance by 3/31/19)\n\n4",
+    "seconds": 25.83,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "SearchforBalanceFDAsApproachtotheOpioidsCrisis_79|7": {
+    "text": "FDA\n\n## **Sources of the Opioid Crisis**\n\n- Prescribed opioids pose a risk beyond the patient\nwho receives the prescription\n\n- Among people who abuse prescription opioids,\nmost get them\n\n– From a friend or relative for free (55%)\n\n– Prescribed by a physician (20%)\n\n– Bought from a friend or relative (11%)\n\n- Among new heroin users, about **three out of**\n**four** report abusing prescription opioids before\nusing heroin.\n\nhttps://www.cdc.gov/drugoverdose/data/prescribing.html\n\n**www.fda.gov**\n\n7 7",
+    "seconds": 25.81,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "TmortonFDA_CMS1218update_50|1": {
+    "text": "FDA\n\n# **Addressing Opioids:**\n**The FDA Response to Challenges in Public Health**\n\nDouglas C. Throckmorton, MD\nDeputy Director for Regulatory Programs\nCenter for Drug Evaluation and Research\nFDA\n\nFDA-CMS Summit\nDecember 12, 2018\n\n1",
+    "seconds": 23.25,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "global_pharmaceutical_quality_summit|13": {
+    "text": "## **Example of Transformation from OAI to\nSustainable Compliance**\n\nHUMAN SERVICES USA\nFDA\n\n- Large, multinational manufacturer of generics\n\n- Produces critical sterile drugs for vulnerable patients\n\n- Multiple VAI inspections \\(\\rightarrow\\) emerging concerns conveyed during regulatory meetings, firm\ncommits to systemic CGMP remediation\n\n- Ineffective remediation, recurring problems \\(\\rightarrow\\) Recalls, WL, 3<sup>rd</sup> party audit\n\n- Firm made long term investments in transformational change. This required\nfundamental changes in the:\n\n- **Quality System**: Key management changes. Improved quality system governance at\nsite. Increased QA oversight of facility, process, and quality performance.\n\n- **Facility Design:** Replaced old lines with modern processing lines. Converted low-\ncapability inefficient facility to highly capable isolator technology.\n\n- Outcome: Sustainable Compliance (approaching 10 years)",
+    "seconds": 24.51,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "medicine_vaccine_book|168": {
+    "text": "162 S. K. Rathod\n\n**Table 4** Ceritinib opposition\n\n<table><tr><th colspan=\"1\" rowspan=\"1\">Drug:</th><th colspan=\"1\" rowspan=\"1\">Ceritinib</th></tr><tr><td colspan=\"1\" rowspan=\"1\">Therapeutic area:</td><td colspan=\"1\" rowspan=\"1\">Oncology</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Patent/Application #</td><td colspan=\"1\" rowspan=\"1\">IN276026 (from 3951/DELNP/2009)</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Opponent:</td><td colspan=\"1\" rowspan=\"1\">Natco Pharma</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Dates of decision(s):</td><td colspan=\"1\" rowspan=\"1\">16/Aug/2019</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Expiry, if patent remains standing:</td><td colspan=\"1\" rowspan=\"1\">08/Dec/2026</td></tr><tr><td colspan=\"1\" rowspan=\"1\">Unique points:</td><td colspan=\"1\" rowspan=\"1\">Anticipation—<i>Markush</i> disclosure versus specific compound; Lack of inventive step and S.3(d)</td></tr></table>\n\nNatco at the Delhi High Court. The opposition decision allowed Natco to continue to be present in market, but with the risk of payment of damages in future.\n\nFor the opposition, Natco used 3 main arguments--lack of novelty (anticipation), lack of inventive step and not an invention u/s 3(d).\n\nFor anticipation, Natco argued that two separate prior document(s): IN232653 (application 2241/CHENP/2005, coming from WO2004080980) and IN240560 (application 553/CHENP/2006, coming from WO2005016894)--both disclosed Markush<sup>26</sup> group of compounds which individually destroyed novelty for Ceritinib molecule i.e. one would get/find the Ceritinib molecule in either of these documents, if one used the right substitutions. WO2005016894 had been cited in the original prosecution but the Controller, at that time, had allowed the claims during examination.\n\nThe Opponent also used these 2 documents and additionally 4999/KOLNP/2007 (coming from WO2007006926) to argue that the Ceritinib molecule lacked an inventive step.\n\nFinally, the Opponent also argued that the Patentee did not provide any in vivo efficacy data for Ceritinib in comparison to compounds disclosed in these 2 documents and hence it failed the threshold of S.3(d) as Ceritinib would be a new form of known compounds in either of these filings.\n\nThe Controller’s approval of the Markush filing destroying the novelty of later specific compounds in his decision is very interesting to this author since there are many other compound patent filings which fall in this template of an earlier Markush patent disclosing a large number of compounds and a later specific patent filing for the compound. This decision could potentially imply that the earlier broad Markush patent disclosures can be used to invalidate later specific compound patent filings.\n\nNote: The Patentee filed an appeal against the Controller’s revocation decision, at the IPAB. In July 2020, the IPAB has issued a ‘stay’ on the Controller’s revocation order<sup>27</sup> as an interim order in the appeal proceedings.\n\n26Refer earlier note for definition of ‘Markush’ claims.\n\n27A copy of the IPAB Order is available at https://ipab.gov.in/ipab\\_orders/delhi/MP.NO.8.2019- OA.20.2019.PT.DEL.pdf.",
+    "seconds": 82.83,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "medicine_vaccine_book|232": {
+    "text": "226 C. S. Filho and V. H. P. Ido\n\n**Table 2** (Extract from Law and Poverty Research Group report) Effect of Introduction of\nGeneric Sofosbuvir (Blanver/Farmanguinhos) in National Market\n\n<chart type=\"dual_axis_combo\">\naxis[y2]: \nlegend[color]: items=Sofosbuvir units sold by Gilead to the Brazilian State during the period ; Average unitary price of Sofosbuvir sold by Gilead during the period\nlayer: bars ; bar ; primary ; y ;  ; \nlayer: line ; line ; comparison ; y2 ;  ; \nbind: Sofosbuvir units sold by Gilead to the Brazilian State during the period ;  ; y\nbind: Average unitary price of Sofosbuvir sold by Gilead during the period ;  ; y2\n\n<table><caption>Effect of Introduction of Generic Sofosbuvir (Blanver/Farmanguinhos) in Brazilian Market</caption><thead><tr><th scope=\"col\">column_1</th><th scope=\"col\">Sofosbuvir units sold by Gilead to the Brazilian State during the period</th><th scope=\"col\">Average unitary price of Sofosbuvir sold by Gilead during the period</th></tr></thead><tbody><tr><td>2015</td><td>2,708.328</td><td>256,34</td></tr><tr><td>2016</td><td>2,983.458</td><td>179,41</td></tr><tr><td>2017</td><td>1,140.272</td><td>190,59</td></tr><tr><td>01/01/2018 ate 02/07/2018</td><td>1.588</td><td></td></tr><tr><td>02/07/2018 ate 31/12/2018</td><td>4,420</td><td></td></tr><tr><td>01/01/2019 Ate 16/01/2019</td><td>949.800</td><td>64,84</td></tr><tr><td>16/01/2019 ate 22/06/2019</td><td></td><td>986,57</td></tr></tbody></table>\n</chart>\n\nrepresenting an overwhelming extra budget toll for the public sector.<sup>89</sup> Furthermore,\nbetween the legal monopoly phase in 2019 (patented market) and the _de facto_\nmonopoly from 2015-2018, there is also a major difference in pricing. For instance,\nin 2016, where a large number of Sofosbuvir units were purchased, the average unit\nprice was R$179,41, compared to R$986,57 charged in 2019 during the new patent\nmonopoly.\n\nThis complex intertwinement in the case calls for antitrust scrutiny. In light of the\nsituation, a group of nine different Brazilian civil society organizations, representing\nboth patient, consumer and human rights groups, as well as the Public Defenders of\nBrazil, filed a joint formal notification to the competition authority (CADE<sup>90</sup>) in\norder to request the launch of an investigation for abusive anti-competitive practices\n(both excessive pricing as abuse of dominant position and abuse of patents) and\nasking for adequate remedies to be taken, including issuing a compulsory licensing\n\n89 Grupo Direito e Pobreza (2019). Importantly, Even though they refer to different public entities,\nas noted in the case of Trastuzumab, from a competition perspective, this is the same relevant\nmarket (public national health market, as essentially all procurements discussed here are made by\nthe public sector, even if sometimes via different entities--e.g. Ministry of Health and Health\nDepartments of States of Municipalities). The research also aggregated not only Sofosbuvir\n(Sovaldi), but also a combination of medicines: Harvoni (Sofosbuvir + ledipasvir) and Epclusa\n(sofosbuvir + velpatasvir).\n\n90 CADE—Conselho Administrativo de Defesa Econômica (Brazilian Administrative Council for\nEconomic Defence).",
+    "seconds": 83.26,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "drug_resistance_book|224": {
+    "text": "214 M. F. Byskov et al.\n\n**Table 13.1** Ethical domains and normatively relevant capabilities and functionings for the\nevaluation of the impact of MDRO control measures on (potential) carriers, partly adapted from\nNussbaum (2000). Additional items and specifications in **bold**\n\n<table>\n<tr>\n<th>Domain</th>\n<th>Category</th>\n<th>Specific capability</th>\n</tr>\n<tr>\n<td rowspan=\"10\">Personal</td>\n<td rowspan=\"2\">Life</td>\n<td>Not having one’s life reduced to not worth living <b>(especially for elderly)</b></td>\n</tr>\n<tr>\n<td><b>Proper social, physical, and cognitive development (especially for children and adolescents)</b></td>\n</tr>\n<tr>\n<td rowspan=\"4\">Bodily health</td>\n<td>Adequate health <b>(e.g., to fight off infections)</b></td>\n</tr>\n<tr>\n<td>Nourishment</td>\n</tr>\n<tr>\n<td>Shelter</td>\n</tr>\n<tr>\n<td>Reproductive health</td>\n</tr>\n<tr>\n<td rowspan=\"5\"><b>Mental health</b></td>\n<td><b>Happiness and peace of mind</b></td>\n</tr>\n<tr>\n<td>Self-respect <b>and self-esteem (e.g., being able not to see oneself as sick or as merely a patient)</b></td>\n</tr>\n<tr>\n<td><b>Protection against internalized pathologization</b></td>\n</tr>\n<tr>\n<td><b>Future prospects (e.g., of a speedy recovery)</b></td>\n</tr>\n<tr>\n<td></td>\n<td rowspan=\"5\">Bodily integrity</td>\n<td>Sovereignty over one’s body <b>(e.g., not being subjected to unnecessary, intrusive, or excessively costly examinations and intensive eradication therapy)</b></td>\n</tr>\n<tr>\n<td></td>\n<td><b>Appearance (i.e., being able to appear in public without shame)</b></td>\n</tr>\n<tr>\n<td></td>\n<td><b>Freedom of choice and opportunity, both in life and in relation to one’s body</b></td>\n</tr>\n<tr>\n<td></td>\n<td>Choice in matters of reproduction</td>\n</tr>\n<tr>\n<td></td>\n<td><b>Protection against internalized pathologization</b></td>\n</tr>\n<tr>\n<td></td>\n<td>Play</td>\n<td>Ability to enjoy social and recreational activities</td>\n</tr>\n</table>\n\n(continued)",
+    "seconds": 56.49,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "medicine_vaccine_book|300": {
+    "text": "Intellectual Property Rights (IPRs), Competition Law and Excessive Pricing... 295\n\nto encourage the application of competition law in the pharmaceutical sector in\ncombination to the TRIPS flexibilities.\n\n## References\n\n570 _U.S._ 133 S. Ct. 2233 (2013). Judgment of the US Supreme Court available at: http://www. supremecourt.gov/opinions/12pdf/12-416_m5n0.pdf. Accessed 24 Feb 2021\n\nBakhoum M (2018) Abuse without dominance in competition law: abuse of economic dependence\nand its interface with abuse of dominance. In: Di Porto F, Podszun R (eds) Abusive practices in\ncompetition law (ASCOLA Competition Law series). Edward Elgar Publishing, Cheltenham,\nUK; Northampton, MA, USA, pp 157–186\n\nBakhoum M, Gallego BC (2016) TRIPS and competition rules: from transfer of technology to\ninnovation policy. In: Ullrich H, Hilty RM, Lamping M, Drexl J (eds) TRIPS plus 20 – from\ntrade rules to market principles, p 9\n\nBerger J (2004) Advancing public health by other means: using competition policy, pp 197–201\n\nBerger J (2006) Advancing public health by other means: using competition policy. In: Roffe P,\nTansey G, Vivas-Eugui D (eds) Negotiating health: intellectual property and access to medicine.\nEarthscan, London, p 182\n\nCase T-472/13, Lundbeck v. Commission, infra, box n° 1; Case C-142/18, J&J\net al. vs. Commission (“Fentanyl”), infra, box n° 2; Case U.S. Supreme Court No. 12-416,\nFTC v. Actavis, infra, box 3\n\nCase T-691/14, Servier and others v. Commission (still pending)\n\nCook A (2001) Pharmaceutical patent litigation settlements: balancing patent & antitrust policy\nthrough institutional choice. Mich Telecommun Technol Law Rev 17(2):417–458\n\nDirective 2001/29/EC of the European Parliament and of the Council of 22 May 2001 on the\nharmonization of certain aspects of copyright and related rights in the information society, OJ L\n167, pp 10–19\n\nDirective 2004/48/EC of the European Parliament and of the Council of 29 April 2004 on the\nenforcement of intellectual property rights, OJ L 195, 2 June 2004, pp 16–25\n\nDirective 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal\nprotection of databases, OJ L 77, 27 March 1996, pp 20–28\n\nDirective of the European Parliament and of the Council of 27 September 2011 amending Directive\n2006/116/EC on the term of protection of copyright and certain related rights, OJ L\n265, 11 October 2011, pp. 1–5; Sonny Bono Copyright Term Extension Act,\nPub. L. No.105–298, 112 Stat. 2827 (1998)\n\nDrexl J (2004) International competition policy after Cancún: placing a Singapore issue on the\nWTO development agenda. World Compet 27(3):419–457\n\nDrexl J (2013) Astra Zeneca and the EU sector inquiry: when do filings violate competition law? In:\nDrexl J, Lee N (eds) Pharmaceutical innovation, competition and patent law – a trilateral\nperspective. Edward Elgar, Cheltenham, pp 290–322\n\nEuropean Commission (2009) Pharmaceutical Sector Inquiry – Final Report. http://ec.europa.eu/\ncompetition/sectors/pharmaceuticals/inquiry/staff_working_paper_part1.pdf. Accessed 24 Feb\n2021, pp 16 and 19\n\nEuropean Commission, Competition enforcement in the pharmaceutical sector (2009–2017), avail-\nable at: https://ec.europa.eu/competition/sectors/pharmaceuticals/report2019/report_en.pdf\n\nEuropean Commission, Antitrust: Commission welcomes improved market entry for lung disease\ntreatments. Press Release of 6 July 2011, IP/11/842. http://europa.eu/rapid/press-release_IP-11-\n842_en.htm. Accessed 24 Feb 2021\n\nEuropean Commission, Press Release, Antitrust: Commission opens formal investigation into\nAspen Pharma’s pricing practices for cancer medicines, 15 May 2017. http://europa.eu/rapid/\npress-release_IP-17-1323_en.htm. Accessed 24 Feb 2021",
+    "seconds": 105.87,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "FinalFDACMSSummit1_10_18KSCorrected|17": {
+    "text": "## **Development Phase Work Continued to**\n**Grow in 2018**\n\nFDA\n\n<chart type=\"stacked_bar\">\nlegend[color]: items=Drug INDs ; Biologic INDs\nbind: Drug INDs ;  ; y\nbind: Biologic INDs ;  ; y\nnote: Data are from the PDUFA Workload Adjuster and represent a 12 month period of July 1st - June 30th\n\n| Year | Drug INDs | Biologic INDs |\n| --- | --- | --- |\n| 2004 | 3773 | 588 |\n| 2005 | 4023 | 586 |\n| 2006 | 4281 | 695 |\n| 2007 | 4516 | 672 |\n| 2008 | 4808 | 713 |\n| 2009 | 5002 | 726 |\n| 2010 | 5026 | 732 |\n| 2011 | 5067 | 808 |\n| 2012 | 5278 | 824 |\n| 2013 | 5258 | 879 |\n| 2014 | 5186 | 1218 |\n| 2015 | 5412 | 1367 |\n| 2016 | 5261 | 1480 |\n| 2017 | 5358 | 1662 |\n| 2018 | 5397 | 1804 |\n</chart>\n\nData are from the PDUFA Workload Adjuster and represent a 12 month period of July 1st - June 30th\n\n17",
+    "seconds": 36.07,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "FDA_Office_of_Generic_Drugs_OGD_Keynote_Address_GDUFA_Past_Present_and_Future|27": {
+    "text": "FDA\n\n# **Outstanding Challenge:**\n**Multiple Review Cycles**\n\n## Chart 20. First Cycle Approval Rate Cyber PDUFA\n\nCDER NME NDAs/PI As First Action Approval Rate\n\n<chart type=\"bar\">\naxis[x]: Fiscal Year of Receipt\naxis[y]: First Cycle Approvals\nbind: First Cycle Approvals ;  ; y\nannotation: callout ; label=Lesson Learned from PDUFA: If submission is “right the first time,” FDA can approve in the first cycle.\n\n<table><caption>First Action Approval Rate</caption><thead><tr><th scope=\"col\">Fiscal Year of Receipt</th><th scope=\"col\">First Cycle Approvals</th></tr></thead><tbody><tr><td>1993</td><td>36%</td></tr><tr><td>1994</td><td>23%</td></tr><tr><td>1995</td><td>30%</td></tr><tr><td>1996</td><td>50%</td></tr><tr><td>1997</td><td>35%</td></tr><tr><td>1998</td><td>25%</td></tr><tr><td>1999</td><td>54%</td></tr><tr><td>2000</td><td>31%</td></tr><tr><td>2001</td><td>25%</td></tr><tr><td>2002</td><td>50%</td></tr><tr><td>2003</td><td>48%</td></tr><tr><td>2004</td><td>42%</td></tr><tr><td>2005</td><td>45%</td></tr><tr><td>2006</td><td>52%</td></tr><tr><td>2007</td><td>52%</td></tr><tr><td>2008</td><td>46%</td></tr><tr><td>2009</td><td>43%</td></tr><tr><td>2010</td><td>56%</td></tr><tr><td>2011</td><td>70%</td></tr><tr><td>2012</td><td>72%</td></tr><tr><td>2013</td><td>78%</td></tr><tr><td>2014</td><td>89%</td></tr><tr><td>2015*</td><td>95%</td></tr></tbody></table>\n</chart>\n\n27",
+    "seconds": 36.42,
+    "cost": 0.0,
+    "passed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
    }
   },
   "summary": {
-   "pages": 9,
-   "passed": 42,
-   "checks": 43,
+   "pages": 20,
+   "passed": 88,
+   "checks": 91,
    "by_kind": {
     "chart, pixels only": [
      30,
@@ -1462,11 +1587,23 @@
      9
     ],
     "table": [
-     4,
-     4
+     8,
+     8
+    ],
+    "diagram": [
+     8,
+     10
+    ],
+    "text slide": [
+     16,
+     16
+    ],
+    "book page": [
+     18,
+     18
     ]
    },
-   "seconds_per_page": 31.59,
+   "seconds_per_page": 27.13,
    "cost_per_page": 0.0
   }
  }

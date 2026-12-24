@@ -1,4 +1,4 @@
-"""check(question) → "on_topic", "off_topic" or "injection", before any search (decisions.md, Guardrails 2). A failed call raises llm.CallError."""
+"""check(question) → "on_topic", "off_topic" or "injection", before any search (decisions.md, Guardrails 3). A failed call raises llm.CallError."""
 from rag import llm
 
 MODEL = "openai/gpt-6-luna"
